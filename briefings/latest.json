@@ -1,42 +1,31 @@
 {
   "version": 1,
-  "date": "2026-11-28",
-  "generatedAt": "2026-11-28T06:48:10-05:00",
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T06:58:00-05:00",
   "readingTime": 2,
   "headlines": [
-    "Rust 1.100.1 : corrige une régression d'inférence sur Iterator",
-    "Cloudflare Rules : HMAC et SigV4 pour signer vers S3/GCS privés"
+    "Cloudflare : listes IP/ASN réutilisables dans plus de règles"
   ],
   "items": [
     {
-      "topic": "rust",
-      "kind": "release",
-      "title": "Rust 1.100.1 : correctif de régression sur les impls d'Iterator",
-      "summary": "Version corrective de la 1.100.0 sortie le 12 novembre. Un changement sur la version const (instable) du trait Iterator faisait que certains types possédant une impl Iterator valide n'étaient plus reconnus comme tels par le compilateur (issue rust-lang/rust#166229). Le changement est annulé ; la mise à jour se fait avec rustup update stable.",
-      "whyItMatters": "Si tu as testé la 1.100.0 sur un side project Rust et vu des erreurs de trait bound inexpliquées sur des itérateurs, c'était ce bug : passe en 1.100.1 plutôt que de contourner dans ton code.",
-      "source": "blog.rust-lang.org",
-      "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
-      "publishedAt": "2026-11-27"
-    },
-    {
       "topic": "cloudflare",
       "kind": "release",
-      "title": "Rules : fonctions HMAC, SigV4 et format_date() pour signer des requêtes vers le stockage",
-      "summary": "Les expressions Rules gagnent des fonctions HMAC, une fonction de dérivation de clé SigV4, format_date() et encode_hex(), de quoi signer directement à l'edge des requêtes vers des buckets S3 ou GCS privés. HMAC et SigV4 demandent un plan Pro, Business ou Enterprise ; format_date() est disponible sur tous les plans. Le même jour, Cloudflare a aussi ajouté le champ http.response.set_cookies pour matcher les cookies de réponse par nom.",
-      "whyItMatters": "Pour servir des assets depuis un bucket S3 privé derrière ton domaine sans Worker ni bucket public, c'est maintenant faisable en règles pures, à condition d'avoir au moins un plan Pro.",
+      "title": "Listes IP et ASN dans les filtres côté réponse et les autres règles CDN",
+      "summary": "Les listes personnalisées d'IP et d'ASN peuvent désormais être utilisées dans les filtres côté réponse, notamment les Response Header Transform Rules et les expressions de comptage des réponses du rate limiting. Elles s'étendent aussi aux règles WAF custom, Cache Rules, Redirect Rules et Request Header Transform Rules. La disponibilité par plan ne change pas : les listes ASN restent réservées à l'Enterprise.",
+      "whyItMatters": "Tu peux maintenir une seule liste d'IP (par exemple ton IP maison ou celle de Nimbus) et la réutiliser partout dans tes règles Cloudflare au lieu de dupliquer les adresses dans chaque expression.",
       "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-11-27-sigv4-hmac-date-functions/",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-11-27-ip-asn-lists-cdn-phases/",
       "publishedAt": "2026-11-27"
     },
     {
       "topic": "system-design",
       "kind": "article",
-      "title": "How Figma's databases team lived to tell the scale (Figma Engineering)",
-      "summary": "Problème : la base Postgres de Figma a grossi d'environ 100x depuis 2020 ; après le cache, les read replicas et une douzaine de bases partitionnées verticalement, certaines tables devenaient trop grosses pour une seule instance. Le design : un sharding horizontal maison, avec des « colos » (groupes de tables partageant la même clé de shard, donc joignables entre elles) et un proxy écrit en Go, DBProxy, qui parse chaque requête en AST pour la router vers le bon shard ou faire un scatter-gather. La migration passe d'abord par un sharding logique (des vues Postgres filtrées sur des plages de hash(shard_key), toujours sur une seule base) avant le sharding physique. Le compromis : garder Postgres et un contrôle total, au prix d'un sous-ensemble de SQL restreint et de requêtes multi-shards coûteuses.",
-      "whyItMatters": "À retenir pour un backend Go : sépare « router comme si c'était shardé » de « déplacer les données », et choisis la clé de shard pour que les jointures fréquentes restent sur un seul shard ; c'est un excellent sujet de discussion en entretien Senior.",
-      "source": "figma.com",
-      "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
-      "publishedAt": "2024-03-14"
+      "title": "Why Discord is switching from Go to Rust (Discord Engineering)",
+      "summary": "Problème : le service Read States de Discord, écrit en Go, garde en mémoire un énorme cache LRU d'états de lecture par utilisateur et par salon, et il subissait des pics de latence réguliers toutes les deux minutes environ. La cause : le garbage collector de Go, forcé à tourner périodiquement, devait parcourir tout le cache même quand peu d'objets étaient libérés ; agrandir ou réduire le cache ne réglait rien. Le design : réécrire le service en Rust, où la mémoire est libérée dès qu'une entrée est évincée du LRU, sans pause de GC, puis passer à l'async avec Tokio. Le compromis : des gains nets en latence, CPU et mémoire, au prix d'un langage plus exigeant et d'un écosystème async alors moins mûr.",
+      "whyItMatters": "À retenir pour tes backends Go : un gros cache en mémoire à longue durée de vie est le pire cas pour un GC, donc mesure les pauses (GODEBUG=gctrace=1, GOMEMLIMIT, structures sans pointeurs) avant de conclure qu'il faut changer de langage ; et c'est un bon cas concret pour comparer Go et Rust en entretien.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
+      "publishedAt": "2020-02-04"
     }
   ]
 }

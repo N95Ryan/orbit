@@ -1,53 +1,53 @@
 {
   "version": 1,
-  "date": "2026-11-30",
-  "generatedAt": "2026-11-30T07:05:00-05:00",
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T07:05:00-05:00",
   "readingTime": 3,
   "headlines": [
-    "Emploi Canada : chômage à 6,7 %, marché « peu d'embauches »",
-    "Intel : nouvelles coupes, effectif en baisse de 7 300 sur un an",
-    "Cloudflare : matcher les cookies de réponse par nom dans les Rules"
+    "Claude Code 2.1.333 : --allowedTools change, scripts à vérifier",
+    "NVIDIA GTC DC : OpenShell et clusters DGX Spark pour l'IA locale",
+    "Astro : bilan de novembre, Starlight 0.43"
   ],
   "items": [
     {
-      "topic": "cloudflare",
-      "kind": "release",
-      "title": "Rules : lire les cookies de réponse par nom",
-      "summary": "Deux nouveaux champs, http.response.set_cookies et raw.http.response.set_cookies, exposent les cookies posés par la réponse sous forme de map nom → tableau de valeurs, sans avoir à parser les en-têtes Set-Cookie à la main. Le premier reflète les modifications faites par les phases précédentes, le second garde les cookies d'origine ; les attributs (Path, HttpOnly…) sont exclus. Exemple : http.response.set_cookies[\"app\"][0] eq \"preview\" dans une Response Header Transform Rule.",
-      "whyItMatters": "Pratique pour ryan-pina.dev ou LYVATH sur Cloudflare : tu peux ajuster des en-têtes (cache, sécurité) selon un cookie posé par ton Worker sans toucher au code.",
-      "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-11-27-parsed-response-cookies/",
-      "publishedAt": "2026-11-27"
+      "topic": "claude",
+      "kind": "breaking",
+      "title": "Claude Code 2.1.333 : changements de comportement sur --allowedTools et la compaction",
+      "summary": "Publiée le 30 novembre, la version 2.1.333 fait échouer le lancement quand --allowedTools ou --tools reçoivent certaines listes en plusieurs valeurs : il faut passer la liste en une seule valeur, par exemple --allowedTools \"Read,Edit,Write\". La compaction ne ré-attache plus les fichiers uploadés, téléchargements et résultats d'outils sauvegardés, et les sessions SDK coupent les commandes en arrière-plan quand l'hôte disparaît (CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 pour désactiver). Côté nouveautés : support d'un fichier REVIEW.md pour /code-review et possibilité d'arrêter un seul agent d'un workflow ; 163 correctifs au total.",
+      "whyItMatters": "Si tu lances Claude Code en headless dans des scripts ou en CI avec --allowedTools, vérifie le format de la liste avant que tes jobs ne cassent ; un REVIEW.md peut aussi cadrer les revues sur Midbec.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-11-30"
     },
     {
-      "topic": "jobs",
+      "topic": "nvidia",
       "kind": "article",
-      "title": "Canada : le marché du travail cale en fin d'année",
-      "summary": "En octobre, l'emploi a reculé de 4 700 postes au Canada, dont 53 000 dans le privé, et le chômage est monté à 6,7 %. Le taux de mise à pied reste stable à 0,7 %, mais seulement 18,9 % des chômeurs ont retrouvé un emploi dans le mois, contre 24,6 % en moyenne en 2017-2019. La Banque du Canada a relevé son taux à 2,5 % fin octobre avec une inflation à 3,1 %, et les salaires progressent moins vite que les prix.",
-      "whyItMatters": "Un marché « peu d'embauches, peu de licenciements » rallonge les recherches : d'ici mars 2027, mise sur un profil Go backend très ciblé et un réseau torontois actif plutôt que sur le volume de candidatures.",
-      "source": "hcamag.com",
-      "url": "https://www.hcamag.com/ca/specialization/leadership/canadas-economy-stalls-into-year-end-as-hiring-freezes-take-hold-report/598412",
-      "publishedAt": "2026-11-23"
+      "title": "GTC Washington : NVIDIA pousse l'IA locale avec OpenShell et DGX Spark",
+      "summary": "À la GTC de Washington, NVIDIA a présenté sa pile d'IA locale : OpenShell, un environnement de sandboxing pour faire tourner des agents sur la machine, et des clusters DGX Spark pouvant regrouper jusqu'à 8 systèmes pour exécuter des modèles ouverts sans passer par le cloud. L'annonce met l'accent sur la confidentialité des données et l'exécution sur appareil, RTX compris. Les prix et la disponibilité détaillée ne sont pas précisés dans l'annonce.",
+      "whyItMatters": "Pour ton futur PC, la direction est claire : la VRAM et l'écosystème logiciel local de NVIDIA deviennent un critère aussi important que les performances en jeu si tu veux faire tourner des agents en local.",
+      "source": "blogs.nvidia.com",
+      "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+      "publishedAt": "2026-12-01"
     },
     {
-      "topic": "jobs",
+      "topic": "astro",
       "kind": "article",
-      "title": "Intel continue de réduire ses effectifs malgré un trimestre en hausse",
-      "summary": "Un nouvel avis WARN en Californie (16 novembre) supprime environ 57 postes sur quatre sites de Santa Clara, ce qui porte à 279 les postes coupés dans l'État depuis juillet. L'effectif mondial d'Intel est passé à environ 81 100 personnes fin septembre, soit 7 300 de moins en un an. En parallèle, le chiffre d'affaires du T3 a progressé de 21 % à 16,5 G$, porté par le data center et l'IA (+78 %).",
-      "whyItMatters": "Signal typique de 2026 : même les entreprises en croissance taillent hors des secteurs IA, donc vise les équipes backend liées aux produits qui génèrent du revenu.",
-      "source": "thestreet.com",
-      "url": "https://www.thestreet.com/technology/intel-announces-more-layoffs-as-workforce-shrinks-by-7300",
-      "publishedAt": "2026-11-22"
+      "title": "What's new in Astro – novembre 2026",
+      "summary": "Le bilan mensuel d'Astro met en avant Starlight 0.43 : support de toutes les stratégies de scoping de styles d'Astro, plus de contrôle sur l'indexation Pagefind, un sélecteur de thème simplifié et le passage à i18next v27. Le billet invite aussi les auteurs de thèmes à migrer vers Astro 7 et relaie les vidéos de la ViteConf 2026. Aucune dépréciation ni changement de l'adaptateur Cloudflare n'est annoncé.",
+      "whyItMatters": "Rien d'urgent pour ryan-pina.dev ; si tu ajoutes une doc Starlight à LYVATH ou un projet perso, 0.43 est la base à prendre.",
+      "source": "astro.build",
+      "url": "https://astro.build/blog/whats-new-november-2026/",
+      "publishedAt": "2026-11-30"
     },
     {
       "topic": "system-design",
       "kind": "article",
-      "title": "How we built Pingora, the proxy that connects Cloudflare to the Internet",
-      "summary": "Problème : NGINX, au cœur du CDN de Cloudflare, attache chaque requête à un worker (processus) et chaque worker a son propre pool de connexions vers les origines ; ajouter des workers fragmente les pools, multiplie les handshakes TCP/TLS et déséquilibre la charge CPU. Le design : Pingora, un proxy maison en Rust, multithreadé sur Tokio avec work stealing, où le pool de connexions est partagé entre tous les threads, et une pile HTTP écrite en interne pour tolérer le trafic non conforme. Résultat annoncé : plus d'un billion de requêtes par jour, environ un tiers du CPU et de la mémoire de l'ancien système, et une réutilisation des connexions passée de 87,1 % à 99,92 % pour un gros client. Le compromis : construire plutôt que forker NGINX ou adopter Envoy coûte cher au départ et oblige à maintenir sa propre pile HTTP.",
-      "whyItMatters": "À retenir pour tes API Go : le modèle threads + état partagé (un seul pool de connexions, comme le http.Transport ou le pgxpool partagé dans un process) bat souvent le scale-out en processus isolés, et la réutilisation des connexions est un levier de latence majeur à mesurer avant d'optimiser le code.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/",
-      "publishedAt": "2022-09-14"
+      "title": "Designing robust and predictable APIs with idempotency (Stripe)",
+      "summary": "Problème : sur un réseau peu fiable, une requête peut échouer avant d'atteindre le serveur, mourir en plein traitement, ou réussir sans que la réponse revienne ; dans les deux derniers cas, le client ne sait pas si un retry est sûr. Le design de Stripe : le client génère une clé d'idempotence unique par opération (en-tête Idempotency-Key sur les POST), la renvoie à chaque retry, et le serveur associe la clé à l'état de la requête : traitement normal, reprise ou rollback ACID si l'appel a échoué en route, ou renvoi du résultat mis en cache s'il avait réussi. Côté client, les retries utilisent un backoff exponentiel avec jitter aléatoire pour éviter qu'une horde de clients synchronisés n'achève un serveur qui redémarre. Le compromis : des retries sûrs pour le client, au prix d'un état serveur à stocker par clé et d'une logique de reprise qui dépend fortement de l'implémentation.",
+      "whyItMatters": "Pattern à maîtriser pour un poste backend Go senior : un middleware Chi qui lit Idempotency-Key et stocke clé + réponse dans PostgreSQL dans la même transaction que l'effet de bord rendrait les écritures de Flip et Midbec sûres face aux retries mobiles.",
+      "source": "stripe.com",
+      "url": "https://stripe.com/blog/idempotency",
+      "publishedAt": "2017-02-22"
     }
   ]
 }

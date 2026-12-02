@@ -1,6 +1,16 @@
-# 🪐 Orbit
+<p align="center">
+  <img alt="Orbit — A personal daily tech briefing, delivered as an iOS widget." src=".github/assets/orbit-readme-banner.png">
+</p>
 
-A personal daily tech briefing, delivered as an iOS widget.
+<p align="center">
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#topics">Topics</a> ·
+  <a href="#briefing-format">Briefing format</a> ·
+  <a href="#install-the-widget">Install</a> ·
+  <a href="#design-decisions">Design decisions</a>
+</p>
+
+**Orbit** is a personal daily tech briefing, delivered as an iOS widget.
 
 Every morning, an AI agent scans the news for the technologies I actually use, keeps only what matters, writes a ~10-minute briefing, and commits it to this repo. A [Scriptable](https://scriptable.app) widget on my iPhone reads it.
 
@@ -50,6 +60,7 @@ Validated against [`schema/briefing.schema.json`](schema/briefing.schema.json).
 
 ```
 orbit/
+├── .github/assets/              # README assets
 ├── briefings/latest.json        # Today's briefing (updated daily)
 ├── schema/briefing.schema.json  # JSON Schema contract
 ├── widget/orbit.js              # Scriptable script

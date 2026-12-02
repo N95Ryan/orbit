@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Orbit — A personal daily tech briefing, delivered as an iOS widget." src=".github/assets/orbit-readme-banner.png">
+  <img alt="Orbit — A personal daily tech briefing, delivered as an iOS widget." src="./assets/orbit-readme-banner.png">
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Validated against [`schema/briefing.schema.json`](schema/briefing.schema.json).
 
 ```
 orbit/
-├── .github/assets/              # README assets
+├── assets/                      # README assets
 ├── briefings/latest.json        # Today's briefing (updated daily)
 ├── schema/briefing.schema.json  # JSON Schema contract
 ├── widget/orbit.js              # Scriptable script

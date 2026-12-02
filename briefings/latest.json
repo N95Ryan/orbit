@@ -1,53 +1,53 @@
 {
   "version": 1,
-  "date": "2026-12-01",
-  "generatedAt": "2026-12-01T07:05:00-05:00",
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T06:56:17-05:00",
   "readingTime": 3,
   "headlines": [
-    "Claude Code 2.1.333 : --allowedTools change, scripts à vérifier",
-    "NVIDIA GTC DC : OpenShell et clusters DGX Spark pour l'IA locale",
-    "Astro : bilan de novembre, Starlight 0.43"
+    "Next.js : patch sécu le 15 déc. sur la ligne 16.5 seulement",
+    "Expo Router 58 : Native Tabs et loaders stables, migration légère",
+    "Workers : API Temporal native avec la compat date 2026-12-01"
   ],
   "items": [
     {
-      "topic": "claude",
-      "kind": "breaking",
-      "title": "Claude Code 2.1.333 : changements de comportement sur --allowedTools et la compaction",
-      "summary": "Publiée le 30 novembre, la version 2.1.333 fait échouer le lancement quand --allowedTools ou --tools reçoivent certaines listes en plusieurs valeurs : il faut passer la liste en une seule valeur, par exemple --allowedTools \"Read,Edit,Write\". La compaction ne ré-attache plus les fichiers uploadés, téléchargements et résultats d'outils sauvegardés, et les sessions SDK coupent les commandes en arrière-plan quand l'hôte disparaît (CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 pour désactiver). Côté nouveautés : support d'un fichier REVIEW.md pour /code-review et possibilité d'arrêter un seul agent d'un workflow ; 163 correctifs au total.",
-      "whyItMatters": "Si tu lances Claude Code en headless dans des scripts ou en CI avec --allowedTools, vérifie le format de la liste avant que tes jobs ne cassent ; un REVIEW.md peut aussi cadrer les revues sur Midbec.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-11-30"
-    },
-    {
-      "topic": "nvidia",
-      "kind": "article",
-      "title": "GTC Washington : NVIDIA pousse l'IA locale avec OpenShell et DGX Spark",
-      "summary": "À la GTC de Washington, NVIDIA a présenté sa pile d'IA locale : OpenShell, un environnement de sandboxing pour faire tourner des agents sur la machine, et des clusters DGX Spark pouvant regrouper jusqu'à 8 systèmes pour exécuter des modèles ouverts sans passer par le cloud. L'annonce met l'accent sur la confidentialité des données et l'exécution sur appareil, RTX compris. Les prix et la disponibilité détaillée ne sont pas précisés dans l'annonce.",
-      "whyItMatters": "Pour ton futur PC, la direction est claire : la VRAM et l'écosystème logiciel local de NVIDIA deviennent un critère aussi important que les performances en jeu si tu veux faire tourner des agents en local.",
-      "source": "blogs.nvidia.com",
-      "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+      "topic": "nextjs",
+      "kind": "security",
+      "title": "Next.js annonce une release de sécurité pour le 15 décembre",
+      "summary": "Vercel prévoit une release de sécurité le mardi 15 décembre corrigeant huit vulnérabilités de sévérité haute, une moyenne et une basse dans Next.js, plus une moyenne dans l'intégration Next.js de Vercel. Next.js 16.5.0 sort le 2 décembre et le correctif sera publié sur la ligne 16.5.x : il faudra donc passer la mineure pour être patché. Les avis détaillés (versions touchées, impact) ne seront publiés qu'avec la release ; l'équipe donne exceptionnellement deux semaines de préavis au lieu d'une.",
+      "whyItMatters": "Si un de tes projets tourne encore sur Next.js, prévois cette semaine le passage à 16.5 pour pouvoir appliquer le patch dès le 15, ou profites-en pour accélérer la bascule vers TanStack Start.",
+      "source": "nextjs.org",
+      "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026",
       "publishedAt": "2026-12-01"
     },
     {
-      "topic": "astro",
-      "kind": "article",
-      "title": "What's new in Astro – novembre 2026",
-      "summary": "Le bilan mensuel d'Astro met en avant Starlight 0.43 : support de toutes les stratégies de scoping de styles d'Astro, plus de contrôle sur l'indexation Pagefind, un sélecteur de thème simplifié et le passage à i18next v27. Le billet invite aussi les auteurs de thèmes à migrer vers Astro 7 et relaie les vidéos de la ViteConf 2026. Aucune dépréciation ni changement de l'adaptateur Cloudflare n'est annoncé.",
-      "whyItMatters": "Rien d'urgent pour ryan-pina.dev ; si tu ajoutes une doc Starlight à LYVATH ou un projet perso, 0.43 est la base à prendre.",
-      "source": "astro.build",
-      "url": "https://astro.build/blog/whats-new-november-2026/",
+      "topic": "expo",
+      "kind": "release",
+      "title": "Expo Router 58 : Native Tabs, loaders et rendu serveur passent en stable",
+      "summary": "Avec le SDK 58, Native Tabs et Stack.Toolbar deviennent stables (import à changer de expo-router/unstable-native-tabs vers expo-router/native-tabs), et le header de stack adopte le rendu Liquid Glass natif sur iOS 26+ (enableLegacyHeaderAppearance() pour revenir à l'ancien). Data loaders, rendu serveur et middleware n'ont plus besoin des flags unstable_, et web.output: \"server\" rend désormais le HTML à chaque requête. Le cœur de navigation a été réécrit autour d'un état global unique, l'API publique ne bouge quasiment pas, et le bundle Hermes + assets passe de 3,63 Mo à 2,45 Mo. Seule vraie casse : l'API expérimentale de modales web est supprimée.",
+      "whyItMatters": "Pour Flip, la migration vers le SDK 58 est surtout mécanique : mets à jour l'import des Native Tabs et vérifie le nouveau header iOS 26 avant de livrer.",
+      "source": "expo.dev",
+      "url": "https://expo.dev/blog/expo-router-sdk-58-even-more-native",
       "publishedAt": "2026-11-30"
+    },
+    {
+      "topic": "cloudflare",
+      "kind": "release",
+      "title": "L'API Temporal est disponible nativement dans Workers",
+      "summary": "Cloudflare active Temporal, le nouveau standard JavaScript pour les dates et heures, dans Workers : conversion de fuseaux, arithmétique de dates correcte selon le calendrier et types « plain » sans bibliothèque comme date-fns ou Luxon. C'est activé par défaut avec une compatibility date au 2026-12-01 ou plus récente ; sinon, il suffit d'ajouter le flag \"temporal\" dans compatibility_flags du wrangler.jsonc. L'exemple officiel convertit une heure de réunion vers le fuseau du visiteur via request.cf.timezone.",
+      "whyItMatters": "Pour ryan-pina.dev sur Workers, tu peux virer une dépendance de dates du bundle en montant la compatibility date ; c'est aussi l'occasion de te faire la main sur Temporal, qui arrive partout côté JS.",
+      "source": "developers.cloudflare.com",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-01-temporal-api/",
+      "publishedAt": "2026-12-01"
     },
     {
       "topic": "system-design",
       "kind": "article",
-      "title": "Designing robust and predictable APIs with idempotency (Stripe)",
-      "summary": "Problème : sur un réseau peu fiable, une requête peut échouer avant d'atteindre le serveur, mourir en plein traitement, ou réussir sans que la réponse revienne ; dans les deux derniers cas, le client ne sait pas si un retry est sûr. Le design de Stripe : le client génère une clé d'idempotence unique par opération (en-tête Idempotency-Key sur les POST), la renvoie à chaque retry, et le serveur associe la clé à l'état de la requête : traitement normal, reprise ou rollback ACID si l'appel a échoué en route, ou renvoi du résultat mis en cache s'il avait réussi. Côté client, les retries utilisent un backoff exponentiel avec jitter aléatoire pour éviter qu'une horde de clients synchronisés n'achève un serveur qui redémarre. Le compromis : des retries sûrs pour le client, au prix d'un état serveur à stocker par clé et d'une logique de reprise qui dépend fortement de l'implémentation.",
-      "whyItMatters": "Pattern à maîtriser pour un poste backend Go senior : un middleware Chi qui lit Idempotency-Key et stocke clé + réponse dans PostgreSQL dans la même transaction que l'effet de bord rendrait les écritures de Flip et Midbec sûres face aux retries mobiles.",
-      "source": "stripe.com",
-      "url": "https://stripe.com/blog/idempotency",
-      "publishedAt": "2017-02-22"
+      "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "summary": "Problème : le panier d'Amazon devait accepter des écritures en permanence, même pendant des pannes de disques, de réseau ou de datacenter, à une échelle où quelque chose casse toujours. Le design : partitionnement par hachage cohérent avec nœuds virtuels, réplication sur N nœuds avec quorums R/W réglables, « sloppy quorum » et hinted handoff pour continuer à écrire quand des répliques sont down, vector clocks pour versionner les objets, arbres de Merkle pour resynchroniser les répliques, et gossip pour l'appartenance au cluster sans registre central. Le compromis central : Dynamo choisit la disponibilité en écriture plutôt que la cohérence forte, ce qui crée des versions divergentes que le client doit réconcilier à la lecture (par exemple en fusionnant les paniers).",
+      "whyItMatters": "Le papier fondateur derrière Cassandra, Riak et DynamoDB : savoir expliquer N/R/W, la cohérence éventuelle et qui porte la résolution de conflits est un classique des entretiens backend senior, et t'aide à justifier pourquoi PostgreSQL reste le bon choix pour Flip et Midbec.",
+      "source": "allthingsdistributed.com",
+      "url": "https://allthingsdistributed.com/2007/10/amazons_dynamo.html",
+      "publishedAt": "2007-10-02"
     }
   ]
 }

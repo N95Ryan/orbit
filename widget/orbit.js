@@ -24,6 +24,7 @@ const TOPICS = {
   storage: { label: "Stockage", color: "#6366F1" },
   ugreen: { label: "UGREEN", color: "#38BDF8" },
   jobs: { label: "Jobs", color: "#EAB308" },
+  keyboards: { label: "Claviers", color: "#E879F9" },
 };
 
 const KINDS = {

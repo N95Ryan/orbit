@@ -34,7 +34,7 @@ flowchart TD
 ## Topics
 
 - **Stack**: Go · Rust · React · TanStack · Expo · Next.js · Astro · Supabase · Bun · Cloudflare · Claude
-- **Hardware**: NVIDIA · AMD · Hardware · Storage · UGREEN
+- **Hardware**: NVIDIA · AMD · Hardware · Storage · UGREEN · Keyboards (Royal Kludge, Keychron)
 - **Learning**: one System Design article every day
 - **Career**: IT job market in Canada & the US, as a weekly roundup on Mondays
 

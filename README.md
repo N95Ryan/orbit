@@ -41,7 +41,7 @@ Based on my [skills](https://ryan-pina.dev/skills/).
 | `back` | Go · Rust · Gleam · PostgreSQL · Resend |
 | `mobile` | Expo · React Native · NitroUI |
 | `ia` | Claude / Anthropic · OpenAI · DeepSeek · Cursor |
-| `cloud` | Cloudflare · Supabase · Render · Docker · Tailscale · GitHub Actions · GitLab CI/CD |
+| `cloud` | Cloudflare · Supabase · Neon · Render · Docker · Tailscale · GitHub Actions · GitLab CI/CD |
 | `tools` | Bun · Node.js · Vite · Vitest · Playwright |
 | `hardware` | NVIDIA · AMD · PC components · Storage · UGREEN · Keyboards (Royal Kludge, Keychron) |
 | `system-design` | One in-depth article every day |

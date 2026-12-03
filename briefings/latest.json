@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "date": "2026-12-03",
   "generatedAt": "2026-12-03T06:49:39-05:00",
   "readingTime": 4,
@@ -10,7 +10,8 @@
   ],
   "items": [
     {
-      "topic": "nextjs",
+      "category": "front",
+      "tech": "Next.js",
       "kind": "release",
       "title": "Next.js 16.5 sort avec des Route Handlers en Go et un next start réécrit en Go",
       "summary": "Next.js 16.5 est disponible : builds Turbopack à froid ~4x plus rapides, cache 'use cache: remote' réutilisable entre déploiements, garbage collector du cache disque activé par défaut. En expérimental (experimental.goRoutes, Turbopack obligatoire, Go 1.24+), un fichier route.go dans app/ expose des fonctions GET/POST… sur net/http standard ; next build compile toutes les routes Go en un seul binaire, sans toolchain Go en prod. Un nouveau serveur next start en Go (--experimental-new-server) appelle ces routes sans repasser par Node.js : 4,3x plus de débit dans leur benchmark. Limites : pas d'ISR ni d'export statique pour les routes Go, CGO désactivé.",
@@ -20,7 +21,8 @@
       "publishedAt": "2026-12-02"
     },
     {
-      "topic": "claude",
+      "category": "ia",
+      "tech": "Claude",
       "kind": "release",
       "title": "Claude Code 2.1.333 à 2.1.335 : changement sur --allowedTools, REVIEW.md, connecteurs MCP",
       "summary": "Depuis la 2.1.333 (30 nov.), --allowedTools et --tools peuvent échouer avec certaines listes multi-valeurs : il faut passer la liste en une seule valeur, par exemple --allowedTools \"Read,Edit,Write\". /code-review suit maintenant un REVIEW.md à la racine (2.1.333) puis aussi dans les dossiers parents d'un changement (2.1.334). La 2.1.334 ajoute une fenêtre d'auto-compact configurable dans /config et des tâches planifiées cloud ponctuelles ou en cron ; la 2.1.335 (3 déc.) permet claude mcp add --web pour ajouter un serveur MCP distant comme connecteur claude.ai.",
@@ -30,7 +32,8 @@
       "publishedAt": "2026-12-03"
     },
     {
-      "topic": "cloudflare",
+      "category": "cloud",
+      "tech": "Cloudflare",
       "kind": "article",
       "title": "Cloudflare : la cryptographie post-quantique reste sûre malgré les papiers d'Anthropic",
       "summary": "Le 30 novembre, Anthropic a publié quatre papiers (plus une formalisation Lean) proposant de nouvelles approches quantiques contre les problèmes de réseaux euclidiens sous-jacents à ML-KEM et ML-DSA. Cloudflare répond que c'est purement théorique : il faudrait des milliards de qubits logiques, et l'algorithme est « galactique », bien plus lent que les meilleures attaques classiques aux tailles réelles. Aucun changement n'est nécessaire sur les déploiements PQ actuels ; 73 % du trafic humain vers Cloudflare est déjà chiffré en post-quantique.",
@@ -40,7 +43,8 @@
       "publishedAt": "2026-12-01"
     },
     {
-      "topic": "cloudflare",
+      "category": "cloud",
+      "tech": "Cloudflare",
       "kind": "article",
       "title": "Varlock, l'outil de gestion des variables d'environnement, rejoint Cloudflare",
       "summary": "Cloudflare acquiert Varlock, un toolkit open source (MIT) qui remplace le .env.example par un .env.schema versionné, avec types, règles de validation en commentaires-décorateurs et chargement des secrets depuis des coffres externes ou des fichiers chiffrés. Le projet reste open source et neutre vis-à-vis des fournisseurs ; l'offre hébergée prévue est abandonnée au profit de Secrets Store et d'une meilleure gestion de config sur la plateforme développeur. Cloudflare veut faire du format .env.schema un standard ouvert ; les changements concrets côté Workers/Wrangler sont annoncés « dans les prochains mois ».",
@@ -50,7 +54,8 @@
       "publishedAt": "2026-12-02"
     },
     {
-      "topic": "system-design",
+      "category": "system-design",
+      "tech": "System Design",
       "kind": "article",
       "title": "How Discord Stores Trillions of Messages",
       "summary": "Problème : le cluster Cassandra de 177 nœuds qui stockait les messages souffrait de « hot partitions » (messages partitionnés par salon et tranche de temps, un salon très actif ralentissait tout le monde via les lectures en quorum), de pauses GC et de backlogs de compaction. Le design : des « data services » en Rust entre l'API et la base, sans logique métier, qui font du request coalescing (N requêtes identiques simultanées = 1 requête DB) et un routage par hachage cohérent sur l'ID du salon pour concentrer ces requêtes sur la même instance ; puis migration vers ScyllaDB (sans GC), passant à 72 nœuds et à un p99 de lecture de 15 ms. Le compromis : une couche de plus à construire et opérer, qui atténue les hot partitions sans les supprimer, et une bascule d'un coup plutôt que progressive, sécurisée par des lectures comparées entre les deux bases.",

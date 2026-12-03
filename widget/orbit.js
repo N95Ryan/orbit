@@ -5,27 +5,29 @@ const DATA_URL = "https://raw.githubusercontent.com/N95Ryan/orbit/main/briefings
 const CACHE_FILE = "orbit-latest.json";
 const REFRESH_MINUTES = 60;
 
-const TOPICS = {
-  go: { label: "Go", color: "#00ADD8" },
-  rust: { label: "Rust", color: "#CE422B" },
-  react: { label: "React", color: "#58C4DC" },
-  tanstack: { label: "TanStack", color: "#F59E0B" },
-  expo: { label: "Expo", color: "#A78BFA" },
-  nextjs: { label: "Next.js", color: "#9CA3AF" },
-  astro: { label: "Astro", color: "#FF5D01" },
-  supabase: { label: "Supabase", color: "#3ECF8E" },
-  bun: { label: "Bun", color: "#F9A8D4" },
-  cloudflare: { label: "Cloudflare", color: "#F38020" },
-  claude: { label: "Claude", color: "#D97757" },
+const CATEGORIES = {
+  front: { label: "Front", color: "#F472B6" },
+  back: { label: "Back", color: "#00ADD8" },
+  mobile: { label: "Mobile", color: "#A78BFA" },
+  ia: { label: "IA", color: "#D97757" },
+  cloud: { label: "Cloud", color: "#F38020" },
+  tools: { label: "Tools", color: "#A3A3A3" },
+  hardware: { label: "Hardware", color: "#76B900" },
   "system-design": { label: "System Design", color: "#14B8A6" },
-  nvidia: { label: "NVIDIA", color: "#76B900" },
-  amd: { label: "AMD", color: "#ED1C24" },
-  hardware: { label: "Hardware", color: "#94A3B8" },
-  storage: { label: "Stockage", color: "#6366F1" },
-  ugreen: { label: "UGREEN", color: "#38BDF8" },
   jobs: { label: "Jobs", color: "#EAB308" },
-  keyboards: { label: "Claviers", color: "#E879F9" },
 };
+
+const FALLBACK_CATEGORY = { label: "Tech", color: "#888888" };
+
+// v1 briefings used a single "topic" slug: map it to a category for backward compatibility
+const LEGACY_TOPICS = {
+  go: "back", rust: "back", react: "front", tanstack: "front", expo: "mobile", nextjs: "front",
+  astro: "front", supabase: "cloud", bun: "tools", cloudflare: "cloud", claude: "ia",
+  nvidia: "hardware", amd: "hardware", hardware: "hardware", storage: "hardware", ugreen: "hardware",
+  keyboards: "hardware", "system-design": "system-design", jobs: "jobs",
+};
+
+const SUPPORTED_VERSIONS = [1, 2];
 
 const KINDS = {
   security: { label: "Sécurité", color: "#EF4444" },
@@ -47,7 +49,9 @@ async function loadBriefing() {
     const req = new Request(`${DATA_URL}?t=${Date.now()}`);
     req.timeoutInterval = 10;
     const data = await req.loadJSON();
-    if (data.version !== 1) throw new Error(`Unsupported briefing version: ${data.version}`);
+    if (!SUPPORTED_VERSIONS.includes(data.version)) {
+      throw new Error(`Unsupported briefing version: ${data.version}`);
+    }
     fm.writeString(path, JSON.stringify(data));
     return { data, offline: false };
   } catch (e) {
@@ -63,9 +67,17 @@ function formatDate(isoDate) {
   return d.toLocaleDateString("fr-CA", { weekday: "short", day: "numeric", month: "short" });
 }
 
-function topicsOf(data) {
-  const seen = [...new Set(data.items.map((i) => i.topic))];
-  return seen.map((t) => (TOPICS[t] ? TOPICS[t].label : t));
+function categoryOf(item) {
+  const key = item.category || LEGACY_TOPICS[item.topic];
+  return CATEGORIES[key] || FALLBACK_CATEGORY;
+}
+
+function techOf(item) {
+  return item.tech || item.topic || "";
+}
+
+function categoriesOf(data) {
+  return [...new Set(data.items.map((i) => categoryOf(i).label))];
 }
 
 // ---------- Widget ----------
@@ -108,7 +120,7 @@ function buildWidget(data, offline) {
   w.addSpacer();
 
   if (!isSmall) {
-    const footer = w.addText(`${data.items.length} news · ${topicsOf(data).join(", ")}`);
+    const footer = w.addText(`${data.items.length} news · ${categoriesOf(data).join(", ")}`);
     footer.font = Font.regularSystemFont(10);
     footer.textColor = Color.gray();
     footer.lineLimit = 1;
@@ -145,12 +157,14 @@ function esc(str) {
 function buildHTML(data, offline) {
   const cards = data.items
     .map((item) => {
-      const topic = TOPICS[item.topic] || { label: item.topic, color: "#888888" };
+      const category = categoryOf(item);
+      const tech = techOf(item);
+      const label = tech && tech !== category.label ? `${category.label} · ${tech}` : category.label;
       const kind = KINDS[item.kind] || KINDS.article;
       return `
       <article class="card">
         <div class="tags">
-          <span class="tag" style="--c:${topic.color}">${esc(topic.label)}</span>
+          <span class="tag" style="--c:${category.color}">${esc(label)}</span>
           <span class="tag" style="--c:${kind.color}">${esc(kind.label)}</span>
         </div>
         <h2>${esc(item.title)}</h2>

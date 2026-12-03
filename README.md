@@ -33,12 +33,21 @@ flowchart TD
 
 ## Topics
 
-- **Stack**: Go · Rust · React · TanStack · Expo · Next.js · Astro · Supabase · Bun · Cloudflare · Claude
-- **Hardware**: NVIDIA · AMD · Hardware · Storage · UGREEN · Keyboards (Royal Kludge, Keychron)
-- **Learning**: one System Design article every day
-- **Career**: IT job market in Canada & the US, as a weekly roundup on Mondays
+Based on my [skills](https://ryan-pina.dev/skills/).
 
-A topic only appears when there is real news. No filler.
+| Category | Covers |
+|---|---|
+| `front` | React · TanStack · Next.js · Astro · TypeScript · Tailwind CSS · Zustand |
+| `back` | Go · Rust · Gleam · PostgreSQL · Resend |
+| `mobile` | Expo · React Native · NitroUI |
+| `ia` | Claude / Anthropic · OpenAI · DeepSeek · Cursor |
+| `cloud` | Cloudflare · Supabase · Render · Docker · Tailscale · GitHub Actions · GitLab CI/CD |
+| `tools` | Bun · Node.js · Vite · Vitest · Playwright |
+| `hardware` | NVIDIA · AMD · PC components · Storage · UGREEN · Keyboards (Royal Kludge, Keychron) |
+| `system-design` | One in-depth article every day |
+| `jobs` | IT job market in Canada & the US, weekly on Mondays |
+
+A technology only appears when there is real news. No filler.
 
 ## Briefing format
 
@@ -50,7 +59,8 @@ Validated against [`schema/briefing.schema.json`](schema/briefing.schema.json).
 | `date` | Briefing date |
 | `readingTime` | Estimated reading time, in minutes |
 | `headlines` | Up to 3 short lines, ready for the widget |
-| `items[].topic` | One of the topic slugs above |
+| `items[].category` | One of the categories above |
+| `items[].tech` | The technology or brand, e.g. `TanStack`, `Go`, `NVIDIA` |
 | `items[].kind` | `release`, `breaking`, `security` or `article` |
 | `items[].summary` | What changed, in a few sentences |
 | `items[].whyItMatters` | The concrete impact on my projects |

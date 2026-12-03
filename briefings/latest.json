@@ -1,53 +1,63 @@
 {
   "version": 1,
-  "date": "2026-12-02",
-  "generatedAt": "2026-12-02T06:56:17-05:00",
-  "readingTime": 3,
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T06:49:39-05:00",
+  "readingTime": 4,
   "headlines": [
-    "Next.js : patch sécu le 15 déc. sur la ligne 16.5 seulement",
-    "Expo Router 58 : Native Tabs et loaders stables, migration légère",
-    "Workers : API Temporal native avec la compat date 2026-12-01"
+    "Next.js 16.5 : route.go, des Route Handlers en Go (expérimental)",
+    "Claude Code 2.1.333 : --allowedTools en une seule valeur désormais",
+    "Cloudflare : les papiers lattice d'Anthropic ne cassent pas ML-KEM"
   ],
   "items": [
     {
       "topic": "nextjs",
-      "kind": "security",
-      "title": "Next.js annonce une release de sécurité pour le 15 décembre",
-      "summary": "Vercel prévoit une release de sécurité le mardi 15 décembre corrigeant huit vulnérabilités de sévérité haute, une moyenne et une basse dans Next.js, plus une moyenne dans l'intégration Next.js de Vercel. Next.js 16.5.0 sort le 2 décembre et le correctif sera publié sur la ligne 16.5.x : il faudra donc passer la mineure pour être patché. Les avis détaillés (versions touchées, impact) ne seront publiés qu'avec la release ; l'équipe donne exceptionnellement deux semaines de préavis au lieu d'une.",
-      "whyItMatters": "Si un de tes projets tourne encore sur Next.js, prévois cette semaine le passage à 16.5 pour pouvoir appliquer le patch dès le 15, ou profites-en pour accélérer la bascule vers TanStack Start.",
+      "kind": "release",
+      "title": "Next.js 16.5 sort avec des Route Handlers en Go et un next start réécrit en Go",
+      "summary": "Next.js 16.5 est disponible : builds Turbopack à froid ~4x plus rapides, cache 'use cache: remote' réutilisable entre déploiements, garbage collector du cache disque activé par défaut. En expérimental (experimental.goRoutes, Turbopack obligatoire, Go 1.24+), un fichier route.go dans app/ expose des fonctions GET/POST… sur net/http standard ; next build compile toutes les routes Go en un seul binaire, sans toolchain Go en prod. Un nouveau serveur next start en Go (--experimental-new-server) appelle ces routes sans repasser par Node.js : 4,3x plus de débit dans leur benchmark. Limites : pas d'ISR ni d'export statique pour les routes Go, CGO désactivé.",
+      "whyItMatters": "Validation forte de Go comme langage backend côté écosystème JS, et c'est aussi la ligne 16.5 qui recevra le patch de sécurité du 15 décembre si un de tes projets tourne encore sur Next.js.",
       "source": "nextjs.org",
-      "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026",
-      "publishedAt": "2026-12-01"
+      "url": "https://nextjs.org/blog/native-languages-in-nextjs",
+      "publishedAt": "2026-12-02"
     },
     {
-      "topic": "expo",
+      "topic": "claude",
       "kind": "release",
-      "title": "Expo Router 58 : Native Tabs, loaders et rendu serveur passent en stable",
-      "summary": "Avec le SDK 58, Native Tabs et Stack.Toolbar deviennent stables (import à changer de expo-router/unstable-native-tabs vers expo-router/native-tabs), et le header de stack adopte le rendu Liquid Glass natif sur iOS 26+ (enableLegacyHeaderAppearance() pour revenir à l'ancien). Data loaders, rendu serveur et middleware n'ont plus besoin des flags unstable_, et web.output: \"server\" rend désormais le HTML à chaque requête. Le cœur de navigation a été réécrit autour d'un état global unique, l'API publique ne bouge quasiment pas, et le bundle Hermes + assets passe de 3,63 Mo à 2,45 Mo. Seule vraie casse : l'API expérimentale de modales web est supprimée.",
-      "whyItMatters": "Pour Flip, la migration vers le SDK 58 est surtout mécanique : mets à jour l'import des Native Tabs et vérifie le nouveau header iOS 26 avant de livrer.",
-      "source": "expo.dev",
-      "url": "https://expo.dev/blog/expo-router-sdk-58-even-more-native",
-      "publishedAt": "2026-11-30"
+      "title": "Claude Code 2.1.333 à 2.1.335 : changement sur --allowedTools, REVIEW.md, connecteurs MCP",
+      "summary": "Depuis la 2.1.333 (30 nov.), --allowedTools et --tools peuvent échouer avec certaines listes multi-valeurs : il faut passer la liste en une seule valeur, par exemple --allowedTools \"Read,Edit,Write\". /code-review suit maintenant un REVIEW.md à la racine (2.1.333) puis aussi dans les dossiers parents d'un changement (2.1.334). La 2.1.334 ajoute une fenêtre d'auto-compact configurable dans /config et des tâches planifiées cloud ponctuelles ou en cron ; la 2.1.335 (3 déc.) permet claude mcp add --web pour ajouter un serveur MCP distant comme connecteur claude.ai.",
+      "whyItMatters": "Si tu as des scripts ou des workflows CI qui appellent claude avec --allowedTools répété, vérifie-les ; un REVIEW.md dans Flip ou Midbec cadrerait les reviews automatiques sur tes conventions Go/Chi.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-03"
     },
     {
       "topic": "cloudflare",
-      "kind": "release",
-      "title": "L'API Temporal est disponible nativement dans Workers",
-      "summary": "Cloudflare active Temporal, le nouveau standard JavaScript pour les dates et heures, dans Workers : conversion de fuseaux, arithmétique de dates correcte selon le calendrier et types « plain » sans bibliothèque comme date-fns ou Luxon. C'est activé par défaut avec une compatibility date au 2026-12-01 ou plus récente ; sinon, il suffit d'ajouter le flag \"temporal\" dans compatibility_flags du wrangler.jsonc. L'exemple officiel convertit une heure de réunion vers le fuseau du visiteur via request.cf.timezone.",
-      "whyItMatters": "Pour ryan-pina.dev sur Workers, tu peux virer une dépendance de dates du bundle en montant la compatibility date ; c'est aussi l'occasion de te faire la main sur Temporal, qui arrive partout côté JS.",
-      "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-01-temporal-api/",
+      "kind": "article",
+      "title": "Cloudflare : la cryptographie post-quantique reste sûre malgré les papiers d'Anthropic",
+      "summary": "Le 30 novembre, Anthropic a publié quatre papiers (plus une formalisation Lean) proposant de nouvelles approches quantiques contre les problèmes de réseaux euclidiens sous-jacents à ML-KEM et ML-DSA. Cloudflare répond que c'est purement théorique : il faudrait des milliards de qubits logiques, et l'algorithme est « galactique », bien plus lent que les meilleures attaques classiques aux tailles réelles. Aucun changement n'est nécessaire sur les déploiements PQ actuels ; 73 % du trafic humain vers Cloudflare est déjà chiffré en post-quantique.",
+      "whyItMatters": "Pas d'action pour ryan-pina.dev ni tes APIs ; retiens surtout l'argument de crypto-agilité (pouvoir changer d'algorithme sans tout refaire), utile à défendre en entretien backend.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
       "publishedAt": "2026-12-01"
+    },
+    {
+      "topic": "cloudflare",
+      "kind": "article",
+      "title": "Varlock, l'outil de gestion des variables d'environnement, rejoint Cloudflare",
+      "summary": "Cloudflare acquiert Varlock, un toolkit open source (MIT) qui remplace le .env.example par un .env.schema versionné, avec types, règles de validation en commentaires-décorateurs et chargement des secrets depuis des coffres externes ou des fichiers chiffrés. Le projet reste open source et neutre vis-à-vis des fournisseurs ; l'offre hébergée prévue est abandonnée au profit de Secrets Store et d'une meilleure gestion de config sur la plateforme développeur. Cloudflare veut faire du format .env.schema un standard ouvert ; les changements concrets côté Workers/Wrangler sont annoncés « dans les prochains mois ».",
+      "whyItMatters": "Un .env.schema validé serait un gain simple pour tes projets Workers et Supabase solo, où les variables d'env mal configurées sont une source classique de bugs en déploiement.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "publishedAt": "2026-12-02"
     },
     {
       "topic": "system-design",
       "kind": "article",
-      "title": "Dynamo: Amazon's Highly Available Key-value Store",
-      "summary": "Problème : le panier d'Amazon devait accepter des écritures en permanence, même pendant des pannes de disques, de réseau ou de datacenter, à une échelle où quelque chose casse toujours. Le design : partitionnement par hachage cohérent avec nœuds virtuels, réplication sur N nœuds avec quorums R/W réglables, « sloppy quorum » et hinted handoff pour continuer à écrire quand des répliques sont down, vector clocks pour versionner les objets, arbres de Merkle pour resynchroniser les répliques, et gossip pour l'appartenance au cluster sans registre central. Le compromis central : Dynamo choisit la disponibilité en écriture plutôt que la cohérence forte, ce qui crée des versions divergentes que le client doit réconcilier à la lecture (par exemple en fusionnant les paniers).",
-      "whyItMatters": "Le papier fondateur derrière Cassandra, Riak et DynamoDB : savoir expliquer N/R/W, la cohérence éventuelle et qui porte la résolution de conflits est un classique des entretiens backend senior, et t'aide à justifier pourquoi PostgreSQL reste le bon choix pour Flip et Midbec.",
-      "source": "allthingsdistributed.com",
-      "url": "https://allthingsdistributed.com/2007/10/amazons_dynamo.html",
-      "publishedAt": "2007-10-02"
+      "title": "How Discord Stores Trillions of Messages",
+      "summary": "Problème : le cluster Cassandra de 177 nœuds qui stockait les messages souffrait de « hot partitions » (messages partitionnés par salon et tranche de temps, un salon très actif ralentissait tout le monde via les lectures en quorum), de pauses GC et de backlogs de compaction. Le design : des « data services » en Rust entre l'API et la base, sans logique métier, qui font du request coalescing (N requêtes identiques simultanées = 1 requête DB) et un routage par hachage cohérent sur l'ID du salon pour concentrer ces requêtes sur la même instance ; puis migration vers ScyllaDB (sans GC), passant à 72 nœuds et à un p99 de lecture de 15 ms. Le compromis : une couche de plus à construire et opérer, qui atténue les hot partitions sans les supprimer, et une bascule d'un coup plutôt que progressive, sécurisée par des lectures comparées entre les deux bases.",
+      "whyItMatters": "Le request coalescing se fait en quelques lignes en Go avec golang.org/x/sync/singleflight : c'est un pattern concret à connaître et à citer pour protéger PostgreSQL des lectures concurrentes sur une même clé chaude.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+      "publishedAt": "2023-03-06"
     }
   ]
 }

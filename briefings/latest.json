@@ -1,68 +1,57 @@
 {
   "version": 2,
-  "date": "2026-12-03",
-  "generatedAt": "2026-12-03T06:49:39-05:00",
-  "readingTime": 4,
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T06:54:49-05:00",
+  "readingTime": 3,
   "headlines": [
-    "Next.js 16.5 : route.go, des Route Handlers en Go (expérimental)",
-    "Claude Code 2.1.333 : --allowedTools en une seule valeur désormais",
-    "Cloudflare : les papiers lattice d'Anthropic ne cassent pas ML-KEM"
+    "Cloudflare avance son passage 100 % post-quantique à 2027",
+    "Tailscale 1.106.3 : échange de clés WireGuard post-quantique",
+    "Render : PostgreSQL 19 disponible pour les nouvelles bases"
   ],
   "items": [
     {
-      "category": "front",
-      "tech": "Next.js",
-      "kind": "release",
-      "title": "Next.js 16.5 sort avec des Route Handlers en Go et un next start réécrit en Go",
-      "summary": "Next.js 16.5 est disponible : builds Turbopack à froid ~4x plus rapides, cache 'use cache: remote' réutilisable entre déploiements, garbage collector du cache disque activé par défaut. En expérimental (experimental.goRoutes, Turbopack obligatoire, Go 1.24+), un fichier route.go dans app/ expose des fonctions GET/POST… sur net/http standard ; next build compile toutes les routes Go en un seul binaire, sans toolchain Go en prod. Un nouveau serveur next start en Go (--experimental-new-server) appelle ces routes sans repasser par Node.js : 4,3x plus de débit dans leur benchmark. Limites : pas d'ISR ni d'export statique pour les routes Go, CGO désactivé.",
-      "whyItMatters": "Validation forte de Go comme langage backend côté écosystème JS, et c'est aussi la ligne 16.5 qui recevra le patch de sécurité du 15 décembre si un de tes projets tourne encore sur Next.js.",
-      "source": "nextjs.org",
-      "url": "https://nextjs.org/blog/native-languages-in-nextjs",
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "category": "ia",
-      "tech": "Claude",
-      "kind": "release",
-      "title": "Claude Code 2.1.333 à 2.1.335 : changement sur --allowedTools, REVIEW.md, connecteurs MCP",
-      "summary": "Depuis la 2.1.333 (30 nov.), --allowedTools et --tools peuvent échouer avec certaines listes multi-valeurs : il faut passer la liste en une seule valeur, par exemple --allowedTools \"Read,Edit,Write\". /code-review suit maintenant un REVIEW.md à la racine (2.1.333) puis aussi dans les dossiers parents d'un changement (2.1.334). La 2.1.334 ajoute une fenêtre d'auto-compact configurable dans /config et des tâches planifiées cloud ponctuelles ou en cron ; la 2.1.335 (3 déc.) permet claude mcp add --web pour ajouter un serveur MCP distant comme connecteur claude.ai.",
-      "whyItMatters": "Si tu as des scripts ou des workflows CI qui appellent claude avec --allowedTools répété, vérifie-les ; un REVIEW.md dans Flip ou Midbec cadrerait les reviews automatiques sur tes conventions Go/Chi.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
+      "category": "cloud",
+      "tech": "Cloudflare",
+      "kind": "article",
+      "title": "Project Quantum Leap : Cloudflare sera entièrement post-quantique dès 2027",
+      "summary": "Cloudflare avance de 2029 à 2027 l'objectif de migrer tout ce qui repose sur RSA ou les courbes elliptiques, en citant la recherche cryptanalytique accélérée par l'IA et une déclaration commune NSA/CISA/ONCD. Calendrier : certificats post-quantiques Merkle Tree (MTC) émis gratuitement à partir du T1 2027, puis JWT, TLS et SSH post-quantiques sur les interfaces internes et clients au T2 2027. Côté visiteurs, le chiffrement PQ est déjà actif par défaut ; vers l'origine, il est supporté, et Cloudflare Tunnel est recommandé comme passerelle pour les origines pas encore prêtes. Aucune action obligatoire ni date butoir côté clients.",
+      "whyItMatters": "Rien à faire pour ryan-pina.dev sur Workers, mais si tu exposes Nimbus via Cloudflare Tunnel, tu profites déjà du chiffrement PQ jusqu'au homelab.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
       "publishedAt": "2026-12-03"
     },
     {
       "category": "cloud",
-      "tech": "Cloudflare",
-      "kind": "article",
-      "title": "Cloudflare : la cryptographie post-quantique reste sûre malgré les papiers d'Anthropic",
-      "summary": "Le 30 novembre, Anthropic a publié quatre papiers (plus une formalisation Lean) proposant de nouvelles approches quantiques contre les problèmes de réseaux euclidiens sous-jacents à ML-KEM et ML-DSA. Cloudflare répond que c'est purement théorique : il faudrait des milliards de qubits logiques, et l'algorithme est « galactique », bien plus lent que les meilleures attaques classiques aux tailles réelles. Aucun changement n'est nécessaire sur les déploiements PQ actuels ; 73 % du trafic humain vers Cloudflare est déjà chiffré en post-quantique.",
-      "whyItMatters": "Pas d'action pour ryan-pina.dev ni tes APIs ; retiens surtout l'argument de crypto-agilité (pouvoir changer d'algorithme sans tout refaire), utile à défendre en entretien backend.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
-      "publishedAt": "2026-12-01"
+      "tech": "Tailscale",
+      "kind": "release",
+      "title": "Tailscale 1.106.3 : handshake WireGuard avec ML-KEM-768 post-quantique",
+      "summary": "Entre deux pairs en 1.106 ou plus, le handshake WireGuard inclut désormais un échange de clés post-quantique ML-KEM-768 ; la 1.106.4 (3 déc.) l'affiche via le label hybrid-pq dans tailscale status --verbose et le champ Protocol en --json. La version améliore aussi le débit sous Linux avec plusieurs pairs et ajoute Azure à la fédération d'identité de workload. L'image conteneur expose /livez et /readyz avec TS_ENABLE_HEALTH_CHECK=true et s'arrête désormais si l'appareil est supprimé du tailnet (attention aux auth keys à usage unique ou expirées au redémarrage).",
+      "whyItMatters": "Mets à jour le client sur Nimbus et tes machines pour avoir le PQ de bout en bout, et vérifie l'auth key si tu fais tourner Tailscale en conteneur sur le NAS.",
+      "source": "tailscale.com",
+      "url": "https://tailscale.com/changelog/#2026-12-02-client",
+      "publishedAt": "2026-12-02"
     },
     {
       "category": "cloud",
-      "tech": "Cloudflare",
-      "kind": "article",
-      "title": "Varlock, l'outil de gestion des variables d'environnement, rejoint Cloudflare",
-      "summary": "Cloudflare acquiert Varlock, un toolkit open source (MIT) qui remplace le .env.example par un .env.schema versionné, avec types, règles de validation en commentaires-décorateurs et chargement des secrets depuis des coffres externes ou des fichiers chiffrés. Le projet reste open source et neutre vis-à-vis des fournisseurs ; l'offre hébergée prévue est abandonnée au profit de Secrets Store et d'une meilleure gestion de config sur la plateforme développeur. Cloudflare veut faire du format .env.schema un standard ouvert ; les changements concrets côté Workers/Wrangler sont annoncés « dans les prochains mois ».",
-      "whyItMatters": "Un .env.schema validé serait un gain simple pour tes projets Workers et Supabase solo, où les variables d'env mal configurées sont une source classique de bugs en déploiement.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "tech": "Render",
+      "kind": "release",
+      "title": "Render Postgres propose PostgreSQL 19 pour les nouvelles bases",
+      "summary": "PostgreSQL 19 peut maintenant être choisi à la création d'une base Render Postgres, mais PostgreSQL 18 reste la version par défaut. Render conseille de garder la 18 pour les charges critiques jusqu'à la première version mineure de la 19. La mise à jour en place vers la 19 n'est pas encore supportée (il faut migrer vers une nouvelle instance), la réplication logique passe par le support, et TimescaleDB ne supporte pas encore la 19.",
+      "whyItMatters": "Bonne occasion de tester PG19 sur un projet perso jetable, mais pas de raison de migrer une base de prod avant la 19.1.",
+      "source": "render.com",
+      "url": "https://render.com/changelog/postgresql-19-is-available-for-new-render-postgres-databases",
       "publishedAt": "2026-12-02"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "How Discord Stores Trillions of Messages",
-      "summary": "Problème : le cluster Cassandra de 177 nœuds qui stockait les messages souffrait de « hot partitions » (messages partitionnés par salon et tranche de temps, un salon très actif ralentissait tout le monde via les lectures en quorum), de pauses GC et de backlogs de compaction. Le design : des « data services » en Rust entre l'API et la base, sans logique métier, qui font du request coalescing (N requêtes identiques simultanées = 1 requête DB) et un routage par hachage cohérent sur l'ID du salon pour concentrer ces requêtes sur la même instance ; puis migration vers ScyllaDB (sans GC), passant à 72 nœuds et à un p99 de lecture de 15 ms. Le compromis : une couche de plus à construire et opérer, qui atténue les hot partitions sans les supprimer, et une bascule d'un coup plutôt que progressive, sécurisée par des lectures comparées entre les deux bases.",
-      "whyItMatters": "Le request coalescing se fait en quelques lignes en Go avec golang.org/x/sync/singleflight : c'est un pattern concret à connaître et à citer pour protéger PostgreSQL des lectures concurrentes sur une même clé chaude.",
-      "source": "discord.com",
-      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
-      "publishedAt": "2023-03-06"
+      "title": "How Figma's Databases Team Lived to Tell the Scale",
+      "summary": "Problème : la base Postgres de Figma a grossi d'environ 100x depuis 2020 ; le partitionnement vertical ne suffisait plus, certaines tables atteignaient plusieurs To et des milliards de lignes, avec des soucis de vacuum et des limites d'IOPS sur RDS. Le design : sharding horizontal maison sur RDS, avec des clés existantes (UserID, FileID, OrgID) hachées, des « colos » de tables partageant la même clé pour garder jointures et transactions sur une seule clé, un sharding d'abord logique via des vues Postgres (rollout et rollback par feature flag) avant le sharding physique, et DBProxy, un service Go qui parse le SQL en AST, route vers les shards et fait du scatter-gather. Le compromis : plus de transactions atomiques inter-shards, ni de clés étrangères ou d'index uniques globaux hors clé de shard, en échange d'un risque de migration bien moindre qu'un passage à CockroachDB, Vitess ou Spanner.",
+      "whyItMatters": "Retiens la séparation sharding logique / physique pour dérisquer une migration, et que le routeur de requêtes central de Figma est écrit en Go : un exemple concret à citer en entretien backend.",
+      "source": "figma.com",
+      "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+      "publishedAt": "2024-03-14"
     }
   ]
 }

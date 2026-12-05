@@ -1,57 +1,57 @@
 {
   "version": 2,
-  "date": "2026-12-04",
-  "generatedAt": "2026-12-04T06:54:49-05:00",
-  "readingTime": 3,
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T07:20:00-05:00",
+  "readingTime": 2,
   "headlines": [
-    "Cloudflare avance son passage 100 % post-quantique à 2027",
-    "Tailscale 1.106.3 : échange de clés WireGuard post-quantique",
-    "Render : PostgreSQL 19 disponible pour les nouvelles bases"
+    "Next.js 16.5 : routes en Go (route.go), patch sécu le 15 déc.",
+    "Claude Code 2.1.337 : plugins via git, skills en arrière-plan",
+    "Neon : egress à 0,09 $/Go et nouvel éditeur de tables"
   ],
   "items": [
     {
-      "category": "cloud",
-      "tech": "Cloudflare",
-      "kind": "article",
-      "title": "Project Quantum Leap : Cloudflare sera entièrement post-quantique dès 2027",
-      "summary": "Cloudflare avance de 2029 à 2027 l'objectif de migrer tout ce qui repose sur RSA ou les courbes elliptiques, en citant la recherche cryptanalytique accélérée par l'IA et une déclaration commune NSA/CISA/ONCD. Calendrier : certificats post-quantiques Merkle Tree (MTC) émis gratuitement à partir du T1 2027, puis JWT, TLS et SSH post-quantiques sur les interfaces internes et clients au T2 2027. Côté visiteurs, le chiffrement PQ est déjà actif par défaut ; vers l'origine, il est supporté, et Cloudflare Tunnel est recommandé comme passerelle pour les origines pas encore prêtes. Aucune action obligatoire ni date butoir côté clients.",
-      "whyItMatters": "Rien à faire pour ryan-pina.dev sur Workers, mais si tu exposes Nimbus via Cloudflare Tunnel, tu profites déjà du chiffrement PQ jusqu'au homelab.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "publishedAt": "2026-12-03"
-    },
-    {
-      "category": "cloud",
-      "tech": "Tailscale",
+      "category": "front",
+      "tech": "Next.js",
       "kind": "release",
-      "title": "Tailscale 1.106.3 : handshake WireGuard avec ML-KEM-768 post-quantique",
-      "summary": "Entre deux pairs en 1.106 ou plus, le handshake WireGuard inclut désormais un échange de clés post-quantique ML-KEM-768 ; la 1.106.4 (3 déc.) l'affiche via le label hybrid-pq dans tailscale status --verbose et le champ Protocol en --json. La version améliore aussi le débit sous Linux avec plusieurs pairs et ajoute Azure à la fédération d'identité de workload. L'image conteneur expose /livez et /readyz avec TS_ENABLE_HEALTH_CHECK=true et s'arrête désormais si l'appareil est supprimé du tailnet (attention aux auth keys à usage unique ou expirées au redémarrage).",
-      "whyItMatters": "Mets à jour le client sur Nimbus et tes machines pour avoir le PQ de bout en bout, et vérifie l'auth key si tu fais tourner Tailscale en conteneur sur le NAS.",
-      "source": "tailscale.com",
-      "url": "https://tailscale.com/changelog/#2026-12-02-client",
+      "title": "Next.js 16.5 : builds Turbopack 4× plus rapides et Route Handlers en Go",
+      "summary": "Next.js 16.5 accélère fortement les builds Turbopack (compilation à froid ~4,2× plus rapide, 38 % de mémoire en moins) et active par défaut le nettoyage du cache disque. En expérimental, un fichier route.go dans app/ est compilé en exécutable natif via net/http (flag experimental.goRoutes, Go 1.24+, CGO désactivé, pas d'ISR), et next start commence à être réécrit en Go (--experimental-new-server). Vercel a aussi annoncé une release de sécurité le 15 décembre (8 failles high) publiée uniquement sur la ligne 16.5.x.",
+      "whyItMatters": "Pour Midbec, prévois de passer en 16.5 avant le 15 décembre pour recevoir le patch de sécurité, et route.go est une piste à tester pour héberger de petites routes Go sans service séparé.",
+      "source": "nextjs.org",
+      "url": "https://nextjs.org/blog/next-16-5",
       "publishedAt": "2026-12-02"
     },
     {
-      "category": "cloud",
-      "tech": "Render",
+      "category": "ia",
+      "tech": "Claude Code",
       "kind": "release",
-      "title": "Render Postgres propose PostgreSQL 19 pour les nouvelles bases",
-      "summary": "PostgreSQL 19 peut maintenant être choisi à la création d'une base Render Postgres, mais PostgreSQL 18 reste la version par défaut. Render conseille de garder la 18 pour les charges critiques jusqu'à la première version mineure de la 19. La mise à jour en place vers la 19 n'est pas encore supportée (il faut migrer vers une nouvelle instance), la réplication logique passe par le support, et TimescaleDB ne supporte pas encore la 19.",
-      "whyItMatters": "Bonne occasion de tester PG19 sur un projet perso jetable, mais pas de raison de migrer une base de prod avant la 19.1.",
-      "source": "render.com",
-      "url": "https://render.com/changelog/postgresql-19-is-available-for-new-render-postgres-databases",
-      "publishedAt": "2026-12-02"
+      "title": "Claude Code 2.1.335 à 2.1.337 : plugins depuis git, skills en arrière-plan",
+      "summary": "La 2.1.337 permet /plugin install avec une adresse git (git@, https:// ou owner/repo) et ajoute « Run in background » pour lancer des skills hors de la conversation. claude -p et le SDK sortent désormais en erreur (code 1) quand le mode auto n'a pas pu vérifier une action, sauf avec CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1. Les versions précédentes ajoutent claude mcp add --web, un hook Interrupt et l'autocomplétion des arguments de /model et /effort.",
+      "whyItMatters": "Si tu scriptes claude -p (CI ou tâches planifiées comme Orbit), un run peut maintenant échouer là où il passait silencieusement : surveille les codes de sortie.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "category": "cloud",
+      "tech": "Neon",
+      "kind": "release",
+      "title": "Neon : egress moins cher, nouvel éditeur de tables et Durable Streams",
+      "summary": "Depuis le 1er décembre, l'egress des plans payants passe à 0,09 $/Go, avec toujours 500 Go de transfert public inclus par projet et par mois. La console reçoit un éditeur de tables refait, plus rapide, activé par défaut. Neon publie aussi la librairie @neon/durable-streams pour reprendre un flux de sortie d'agent après une coupure, et déprécie l'extension pg_mooncake.",
+      "whyItMatters": "Rien à faire sur tes side projects Neon, sauf si tu utilises pg_mooncake, mais l'egress moins cher réduit le coût d'une API Go hébergée ailleurs qui interroge Neon.",
+      "source": "neon.com",
+      "url": "https://neon.com/docs/changelog",
+      "publishedAt": "2026-12-04"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "How Figma's Databases Team Lived to Tell the Scale",
-      "summary": "Problème : la base Postgres de Figma a grossi d'environ 100x depuis 2020 ; le partitionnement vertical ne suffisait plus, certaines tables atteignaient plusieurs To et des milliards de lignes, avec des soucis de vacuum et des limites d'IOPS sur RDS. Le design : sharding horizontal maison sur RDS, avec des clés existantes (UserID, FileID, OrgID) hachées, des « colos » de tables partageant la même clé pour garder jointures et transactions sur une seule clé, un sharding d'abord logique via des vues Postgres (rollout et rollback par feature flag) avant le sharding physique, et DBProxy, un service Go qui parse le SQL en AST, route vers les shards et fait du scatter-gather. Le compromis : plus de transactions atomiques inter-shards, ni de clés étrangères ou d'index uniques globaux hors clé de shard, en échange d'un risque de migration bien moindre qu'un passage à CockroachDB, Vitess ou Spanner.",
-      "whyItMatters": "Retiens la séparation sharding logique / physique pour dérisquer une migration, et que le routeur de requêtes central de Figma est écrit en Go : un exemple concret à citer en entretien backend.",
-      "source": "figma.com",
-      "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
-      "publishedAt": "2024-03-14"
+      "title": "Implémenter des clés d'idempotence à la Stripe dans Postgres (Brandur Leach)",
+      "summary": "Problème : une API qui mélange écritures locales et appels externes (paiement, e-mail) doit supporter les retries sans doubler les effets de bord. Design : une table idempotency_keys unique par (user_id, clé) stocke les paramètres, un verrou locked_at et un recovery_point ; le travail est découpé en phases atomiques ACID séparées par chaque appel externe, et un retry reprend au dernier checkpoint. Un completer termine les requêtes abandonnées, un reaper purge les clés après ~72 h. Compromis : beaucoup de complexité, réservée aux endpoints avec effets externes ; les appels externes non idempotents restent impossibles à rejouer sans risque.",
+      "whyItMatters": "Un motif à savoir coder en Go + PostgreSQL (transactions serializable, machine à états de recovery points) : il revient souvent en entretien Senior backend et s'applique directement aux webhooks et envois Resend.",
+      "source": "brandur.org",
+      "url": "https://brandur.org/idempotency-keys",
+      "publishedAt": "2017-10-27"
     }
   ]
 }

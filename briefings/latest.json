@@ -1,57 +1,34 @@
 {
   "version": 2,
-  "date": "2026-12-05",
-  "generatedAt": "2026-12-05T07:20:00-05:00",
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-06T06:50:00-05:00",
   "readingTime": 2,
   "headlines": [
-    "Next.js 16.5 : routes en Go (route.go), patch sécu le 15 déc.",
-    "Claude Code 2.1.337 : plugins via git, skills en arrière-plan",
-    "Neon : egress à 0,09 $/Go et nouvel éditeur de tables"
+    "Anthropic et OpenAI : failles crypto trouvées par IA, cap sur le PQC",
+    "Post-quantique : inventorie TLS, JWT et SSH de tes API Go"
   ],
   "items": [
     {
-      "category": "front",
-      "tech": "Next.js",
-      "kind": "release",
-      "title": "Next.js 16.5 : builds Turbopack 4× plus rapides et Route Handlers en Go",
-      "summary": "Next.js 16.5 accélère fortement les builds Turbopack (compilation à froid ~4,2× plus rapide, 38 % de mémoire en moins) et active par défaut le nettoyage du cache disque. En expérimental, un fichier route.go dans app/ est compilé en exécutable natif via net/http (flag experimental.goRoutes, Go 1.24+, CGO désactivé, pas d'ISR), et next start commence à être réécrit en Go (--experimental-new-server). Vercel a aussi annoncé une release de sécurité le 15 décembre (8 failles high) publiée uniquement sur la ligne 16.5.x.",
-      "whyItMatters": "Pour Midbec, prévois de passer en 16.5 avant le 15 décembre pour recevoir le patch de sécurité, et route.go est une piste à tester pour héberger de petites routes Go sans service séparé.",
-      "source": "nextjs.org",
-      "url": "https://nextjs.org/blog/next-16-5",
-      "publishedAt": "2026-12-02"
-    },
-    {
       "category": "ia",
-      "tech": "Claude Code",
-      "kind": "release",
-      "title": "Claude Code 2.1.335 à 2.1.337 : plugins depuis git, skills en arrière-plan",
-      "summary": "La 2.1.337 permet /plugin install avec une adresse git (git@, https:// ou owner/repo) et ajoute « Run in background » pour lancer des skills hors de la conversation. claude -p et le SDK sortent désormais en erreur (code 1) quand le mode auto n'a pas pu vérifier une action, sauf avec CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1. Les versions précédentes ajoutent claude mcp add --web, un hook Interrupt et l'autocomplétion des arguments de /model et /effort.",
-      "whyItMatters": "Si tu scriptes claude -p (CI ou tâches planifiées comme Orbit), un run peut maintenant échouer là où il passait silencieusement : surveille les codes de sortie.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "category": "cloud",
-      "tech": "Neon",
-      "kind": "release",
-      "title": "Neon : egress moins cher, nouvel éditeur de tables et Durable Streams",
-      "summary": "Depuis le 1er décembre, l'egress des plans payants passe à 0,09 $/Go, avec toujours 500 Go de transfert public inclus par projet et par mois. La console reçoit un éditeur de tables refait, plus rapide, activé par défaut. Neon publie aussi la librairie @neon/durable-streams pour reprendre un flux de sortie d'agent après une coupure, et déprécie l'extension pg_mooncake.",
-      "whyItMatters": "Rien à faire sur tes side projects Neon, sauf si tu utilises pg_mooncake, mais l'egress moins cher réduit le coût d'une API Go hébergée ailleurs qui interroge Neon.",
-      "source": "neon.com",
-      "url": "https://neon.com/docs/changelog",
-      "publishedAt": "2026-12-04"
+      "tech": "Anthropic",
+      "kind": "security",
+      "title": "Anthropic et OpenAI confirment des faiblesses dans la cryptographie d'Internet, découvertes par leurs modèles",
+      "summary": "Dans une déclaration commune du 5 décembre, Anthropic et OpenAI indiquent que leurs chercheurs ont trouvé, chacun de leur côté et en testant des modèles non publiés, des faiblesses dans une partie de la cryptographie utilisée sur Internet : elles tiennent aux mathématiques sous-jacentes, ne touchent pas les standards post-quantiques du NIST et ne sont pas présentées comme une menace immédiate. Les deux labs ont prévenu le gouvernement américain, qui y faisait allusion dans ses annonces du 2 et 3 décembre (la NSA demande d'accélérer « immédiatement » le passage au post-quantique et de repérer, lors de l'inventaire, les courbes elliptiques autres que P-384/P-521). Ils avancent la migration de leurs propres systèmes au premier semestre 2027, restreignent l'accès aux résultats et ajoutent des garde-fous pour que leurs modèles n'aident pas à attaquer la crypto existante.",
+      "whyItMatters": "Pour tes API Go (Flip, Midbec), c'est le moment d'inventorier où tu dépends d'ECDH/ECDSA/Ed25519 (TLS, JWT, SSH vers Nimbus) et de vérifier que tes binaires sont compilés avec un Go récent, dont crypto/tls négocie déjà l'échange hybride X25519MLKEM768 par défaut.",
+      "source": "anthropic.com",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "publishedAt": "2026-12-05"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Implémenter des clés d'idempotence à la Stripe dans Postgres (Brandur Leach)",
-      "summary": "Problème : une API qui mélange écritures locales et appels externes (paiement, e-mail) doit supporter les retries sans doubler les effets de bord. Design : une table idempotency_keys unique par (user_id, clé) stocke les paramètres, un verrou locked_at et un recovery_point ; le travail est découpé en phases atomiques ACID séparées par chaque appel externe, et un retry reprend au dernier checkpoint. Un completer termine les requêtes abandonnées, un reaper purge les clés après ~72 h. Compromis : beaucoup de complexité, réservée aux endpoints avec effets externes ; les appels externes non idempotents restent impossibles à rejouer sans risque.",
-      "whyItMatters": "Un motif à savoir coder en Go + PostgreSQL (transactions serializable, machine à états de recovery points) : il revient souvent en entretien Senior backend et s'applique directement aux webhooks et envois Resend.",
-      "source": "brandur.org",
-      "url": "https://brandur.org/idempotency-keys",
-      "publishedAt": "2017-10-27"
+      "title": "PGKeeper : le pooler Postgres en Go que Figma a écrit pour remplacer PgBouncer",
+      "summary": "Problème : PgBouncer, mono-thread, sans priorisation ni backpressure, ne tenait plus la croissance de Figma, et chaque surcharge provoquait une tempête de reconnexions qui aggravait la panne. Design : un service Go basé sur pgx, placé entre DBProxy et Postgres, qui expose du gRPC (chaque requête porte son niveau de trafic et sa source) et enchaîne contrôle d'admission, pool de connexions géré (préchauffage, token bucket sur la création/fermeture de connexions, ROLLBACK automatique au relâchement, annulation via pg_cancel_backend) puis exécution. L'admission est passée d'un sémaphore à priorités avec CoDel et LIFO adaptatif à un arbre de partage équitable pondéré, et les clients reçoivent des erreurs de surcharge pour reculer. Compromis : posséder et opérer un composant critique, plus une petite latence gRPC (moins d'1 ms à 3× le pic), en échange de plus de 20 incidents évités au T4 2025 et d'un SLO base au-dessus de 99,99 %.",
+      "whyItMatters": "Un cas concret de load shedding (CoDel, files à priorité, backpressure côté client) écrit en Go avec pgx : exactement le genre de raisonnement attendu en entretien Senior backend, et des idées réutilisables pour protéger le PostgreSQL de Midbec derrière ton API Chi.",
+      "source": "figma.com",
+      "url": "https://www.figma.com/blog/pgkeeper-building-the-bouncer-we-needed-for-postgres/",
+      "publishedAt": "2026-05-09"
     }
   ]
 }

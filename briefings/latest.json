@@ -1,34 +1,90 @@
 {
   "version": 2,
-  "date": "2026-12-06",
-  "generatedAt": "2026-12-06T06:50:00-05:00",
-  "readingTime": 2,
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T06:55:00-05:00",
+  "readingTime": 5,
   "headlines": [
-    "Anthropic et OpenAI : failles crypto trouvées par IA, cap sur le PQC",
-    "Post-quantique : inventorie TLS, JWT et SSH de tes API Go"
+    "Cursor : agents cloud multijoueurs via @Build (Slack, GitHub, Jira)",
+    "Neon : Durable Streams compatibles TanStack AI, egress moins cher",
+    "Canada : +24 000 emplois en novembre, chômage à 6,4 %"
   ],
   "items": [
     {
       "category": "ia",
+      "tech": "Cursor",
+      "kind": "release",
+      "title": "Cursor rend ses Cloud Agents multijoueurs dans Slack, Teams, Linear, GitHub et Jira",
+      "summary": "En mentionnant @Build dans un canal, un fil, une epic ou une PR, on lance un Cloud Agent que les coéquipiers peuvent guider pendant qu'il travaille, sans l'interrompre ; il publie son statut en direct et demande les validations à la bonne personne. Ces agents tournent sous un compte de service d'équipe, sans secrets, fichiers ni skills personnels, mais agissent avec l'authentification de la personne qui les pilote (commits, PR et facturation à son nom). Les « Team Followups » doivent être activés dans les réglages Cloud Agents, et les workflows qui dépendaient de secrets personnels doivent passer par une config d'équipe ou d'environnement.",
+      "whyItMatters": "Si tu lances des agents Cursor depuis GitHub sur tes projets perso, vérifie que les secrets dont ils ont besoin sont définis au niveau environnement, sinon ils échoueront silencieusement.",
+      "source": "cursor.com",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "category": "ia",
+      "tech": "Claude Code",
+      "kind": "release",
+      "title": "Claude Code 2.1.337 : installation de plugins depuis Git et skills en arrière-plan",
+      "summary": "La commande /plugin install accepte désormais une adresse Git, une URL https:// ou un simple owner/repo. Une option « Run in background » permet de lancer une skill sans bloquer la session, et la version embarque 85 correctifs. La 2.1.336 de la veille avait ajouté le support d'URL de base pour Bedrock, Google Cloud et Foundry, et un délai de 30 s pour WebFetch.",
+      "whyItMatters": "Tu peux versionner tes propres plugins (conventions Go/Chi de Midbec, par exemple) dans un repo Git et les installer en une commande sur chaque machine.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "category": "cloud",
+      "tech": "Neon",
+      "kind": "release",
+      "title": "Neon : Durable Streams pour agents, egress à 0,09 $/Go et pg_mooncake déprécié",
+      "summary": "La nouvelle bibliothèque @neon/durable-streams donne à chaque flux de sortie d'agent sa propre URL rejouable après un rafraîchissement ou une coupure ; elle tourne dans une Neon Function (Postgres, Neon Realtime, Object Storage) et s'intègre au Vercel AI SDK et à TanStack AI. L'egress des plans payants passe de 0,10 à 0,09 $/Go au-delà des 500 Go inclus, depuis le 1er décembre. L'extension pg_mooncake ne peut plus être installée sur de nouvelles bases, et le CLI remplace --project-id par NEON_PROJECT_ID.",
+      "whyItMatters": "Pour un side project TanStack + Neon avec du chat IA, Durable Streams règle la reprise de flux sans backend dédié ; et si tes scripts utilisent --project-id, passe à la variable d'environnement.",
+      "source": "neon.com",
+      "url": "https://neon.com/docs/changelog/2026-12-04",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "category": "ia",
       "tech": "Anthropic",
-      "kind": "security",
-      "title": "Anthropic et OpenAI confirment des faiblesses dans la cryptographie d'Internet, découvertes par leurs modèles",
-      "summary": "Dans une déclaration commune du 5 décembre, Anthropic et OpenAI indiquent que leurs chercheurs ont trouvé, chacun de leur côté et en testant des modèles non publiés, des faiblesses dans une partie de la cryptographie utilisée sur Internet : elles tiennent aux mathématiques sous-jacentes, ne touchent pas les standards post-quantiques du NIST et ne sont pas présentées comme une menace immédiate. Les deux labs ont prévenu le gouvernement américain, qui y faisait allusion dans ses annonces du 2 et 3 décembre (la NSA demande d'accélérer « immédiatement » le passage au post-quantique et de repérer, lors de l'inventaire, les courbes elliptiques autres que P-384/P-521). Ils avancent la migration de leurs propres systèmes au premier semestre 2027, restreignent l'accès aux résultats et ajoutent des garde-fous pour que leurs modèles n'aident pas à attaquer la crypto existante.",
-      "whyItMatters": "Pour tes API Go (Flip, Midbec), c'est le moment d'inventorier où tu dépends d'ECDH/ECDSA/Ed25519 (TLS, JWT, SSH vers Nimbus) et de vérifier que tes binaires sont compilés avec un Go récent, dont crypto/tls négocie déjà l'échange hybride X25519MLKEM768 par défaut.",
+      "kind": "article",
+      "title": "Anthropic publie sa courbe de perte de pré-entraînement et propose d'autres mesures pour rythmer la frontière",
+      "summary": "Dans un essai de Jared Kaplan, Anthropic répond à la proposition d'OpenAI d'utiliser la perte de pré-entraînement pour encadrer le rythme du développement des modèles de pointe. Anthropic partage sa propre courbe mais juge la perte insuffisante seule : elle ignore les gains venant du RL, peut être manipulée et pousserait les labs vers plus de RL. Il recommande de combiner capacité globale (Epoch Capabilities Index), contournement des moniteurs et accélération de la recherche IA par l'IA, avec des évaluateurs indépendants. Aucune annonce produit ou API.",
+      "whyItMatters": "Pas d'impact direct sur ton usage de Claude, mais c'est un bon repère sur la manière dont les labs pourraient bientôt cadencer les sorties de modèles.",
       "source": "anthropic.com",
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-      "publishedAt": "2026-12-05"
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "category": "jobs",
+      "tech": "Canada",
+      "kind": "article",
+      "title": "Emploi au Canada : +24 000 postes en novembre, chômage en baisse à 6,4 %",
+      "summary": "Selon l'Enquête sur la population active de Statistique Canada publiée le 4 décembre, l'emploi a progressé de 24 000 postes en novembre et le taux de chômage est passé de 6,7 % à 6,4 %. Les économistes y voient une reprise partielle après plusieurs mois faibles ; Capital Economics et BMO estiment que cela ouvre la voie à une hausse de taux de la Banque du Canada à sa prochaine réunion.",
+      "whyItMatters": "Un marché canadien qui se stabilise est plutôt bon signe pour tes candidatures Senior Go à Toronto en mars 2027, mais une hausse de taux pourrait freiner les levées de fonds des startups qui recrutent.",
+      "source": "ctvnews.ca",
+      "url": "https://www.ctvnews.ca/business/article/unemployment-falls-to-64-amid-gain-of-24000-jobs-in-november/",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "category": "jobs",
+      "tech": "USA",
+      "kind": "article",
+      "title": "États-Unis : 6 000 emplois perdus en novembre et fortes révisions à la baisse",
+      "summary": "Le rapport du département du Travail publié le 4 décembre montre une perte nette de 6 000 emplois non agricoles en novembre, malgré des gains dans la santé (+17 000) et l'industrie (+13 000). Septembre a été révisé de 60 000 à 3 000 et octobre de 165 000 à 144 000. Le chômage est à 4 %, mais 28 % des chômeurs le sont depuis six mois ou plus, contre 24,4 % un an plus tôt.",
+      "whyItMatters": "Un marché américain qui ralentit pousse davantage de profils seniors vers le Canada : la concurrence sur les postes backend à Toronto risque de se durcir d'ici ton calendrier de candidatures.",
+      "source": "stateline.org",
+      "url": "https://stateline.org/2026/12/04/repub/jobs-shed-nationwide-last-month-government-report-shows/",
+      "publishedAt": "2026-12-04"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "PGKeeper : le pooler Postgres en Go que Figma a écrit pour remplacer PgBouncer",
-      "summary": "Problème : PgBouncer, mono-thread, sans priorisation ni backpressure, ne tenait plus la croissance de Figma, et chaque surcharge provoquait une tempête de reconnexions qui aggravait la panne. Design : un service Go basé sur pgx, placé entre DBProxy et Postgres, qui expose du gRPC (chaque requête porte son niveau de trafic et sa source) et enchaîne contrôle d'admission, pool de connexions géré (préchauffage, token bucket sur la création/fermeture de connexions, ROLLBACK automatique au relâchement, annulation via pg_cancel_backend) puis exécution. L'admission est passée d'un sémaphore à priorités avec CoDel et LIFO adaptatif à un arbre de partage équitable pondéré, et les clients reçoivent des erreurs de surcharge pour reculer. Compromis : posséder et opérer un composant critique, plus une petite latence gRPC (moins d'1 ms à 3× le pic), en échange de plus de 20 incidents évités au T4 2025 et d'un SLO base au-dessus de 99,99 %.",
-      "whyItMatters": "Un cas concret de load shedding (CoDel, files à priorité, backpressure côté client) écrit en Go avec pgx : exactement le genre de raisonnement attendu en entretien Senior backend, et des idées réutilisables pour protéger le PostgreSQL de Midbec derrière ton API Chi.",
-      "source": "figma.com",
-      "url": "https://www.figma.com/blog/pgkeeper-building-the-bouncer-we-needed-for-postgres/",
-      "publishedAt": "2026-05-09"
+      "title": "Comment Discord stocke des milliers de milliards de messages : de Cassandra à ScyllaDB",
+      "summary": "Problème : le cluster Cassandra de 177 nœuds souffrait de partitions chaudes (un canal très actif sur une même tranche de temps), de retards de compaction et de longues pauses de GC qui faisaient grimper la latence de tout le cluster. Design : migration vers ScyllaDB (compatible Cassandra, en C++, sans GC) et ajout de « data services » en Rust entre l'API et la base, qui fusionnent les requêtes identiques simultanées en une seule et routent par ID de canal via hachage cohérent. La migration, en double écriture, a été accélérée de trois mois estimés à neuf jours en réécrivant le migrateur en Rust. Résultat : 72 nœuds au lieu de 177, p99 de lecture historique de 40-125 ms à 15 ms. Compromis : plus de stockage par nœud (9 To) et une couche de service supplémentaire à opérer, en échange d'une latence stable.",
+      "whyItMatters": "Le request coalescing est trivial à reproduire en Go avec golang.org/x/sync/singleflight devant PostgreSQL : un réflexe à connaître pour absorber les pics de lecture sur une même clé et à savoir défendre en entretien.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+      "publishedAt": "2023-03-06"
     }
   ]
 }

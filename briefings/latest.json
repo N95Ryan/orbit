@@ -1,90 +1,57 @@
 {
   "version": 2,
-  "date": "2026-12-07",
-  "generatedAt": "2026-12-07T06:55:00-05:00",
-  "readingTime": 5,
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T07:25:00-05:00",
+  "readingTime": 3,
   "headlines": [
-    "Cursor : agents cloud multijoueurs via @Build (Slack, GitHub, Jira)",
-    "Neon : Durable Streams compatibles TanStack AI, egress moins cher",
-    "Canada : +24 000 emplois en novembre, chômage à 6,4 %"
+    "Node.js : correctifs de sécurité attendus dès le 9 décembre",
+    "RAM DDR5 : 32 Go autour de 440 $, baisse pas avant 2028",
+    "Render : les cron jobs exigent un deploy pour les variables d'env"
   ],
   "items": [
     {
-      "category": "ia",
-      "tech": "Cursor",
-      "kind": "release",
-      "title": "Cursor rend ses Cloud Agents multijoueurs dans Slack, Teams, Linear, GitHub et Jira",
-      "summary": "En mentionnant @Build dans un canal, un fil, une epic ou une PR, on lance un Cloud Agent que les coéquipiers peuvent guider pendant qu'il travaille, sans l'interrompre ; il publie son statut en direct et demande les validations à la bonne personne. Ces agents tournent sous un compte de service d'équipe, sans secrets, fichiers ni skills personnels, mais agissent avec l'authentification de la personne qui les pilote (commits, PR et facturation à son nom). Les « Team Followups » doivent être activés dans les réglages Cloud Agents, et les workflows qui dépendaient de secrets personnels doivent passer par une config d'équipe ou d'environnement.",
-      "whyItMatters": "Si tu lances des agents Cursor depuis GitHub sur tes projets perso, vérifie que les secrets dont ils ont besoin sont définis au niveau environnement, sinon ils échoueront silencieusement.",
-      "source": "cursor.com",
-      "url": "https://cursor.com/changelog/multiplayer-slack",
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "category": "ia",
-      "tech": "Claude Code",
-      "kind": "release",
-      "title": "Claude Code 2.1.337 : installation de plugins depuis Git et skills en arrière-plan",
-      "summary": "La commande /plugin install accepte désormais une adresse Git, une URL https:// ou un simple owner/repo. Une option « Run in background » permet de lancer une skill sans bloquer la session, et la version embarque 85 correctifs. La 2.1.336 de la veille avait ajouté le support d'URL de base pour Bedrock, Google Cloud et Foundry, et un délai de 30 s pour WebFetch.",
-      "whyItMatters": "Tu peux versionner tes propres plugins (conventions Go/Chi de Midbec, par exemple) dans un repo Git et les installer en une commande sur chaque machine.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-04"
+      "category": "tools",
+      "tech": "Node.js",
+      "kind": "security",
+      "title": "Node.js publiera des mises à jour de sécurité pour toutes les lignes supportées à partir du 9 décembre",
+      "summary": "Le projet Node.js a pré-annoncé sur la liste oss-security des versions correctives pour toutes les lignes de release encore supportées, prévues le 9 décembre 2026 ou peu après. Le détail des vulnérabilités (nombre, sévérité, versions concernées) sera publié avec les patchs sur le blog Node.js.",
+      "whyItMatters": "Bun couvre tes projets perso, mais la CI GitLab de Midbec et tes outils de build tournent sans doute encore sur Node : prévois la mise à jour des images dans la foulée.",
+      "source": "openwall.com",
+      "url": "https://openwall.com/lists/oss-security/2026/12/02/2",
+      "publishedAt": "2026-12-02"
     },
     {
       "category": "cloud",
-      "tech": "Neon",
-      "kind": "release",
-      "title": "Neon : Durable Streams pour agents, egress à 0,09 $/Go et pg_mooncake déprécié",
-      "summary": "La nouvelle bibliothèque @neon/durable-streams donne à chaque flux de sortie d'agent sa propre URL rejouable après un rafraîchissement ou une coupure ; elle tourne dans une Neon Function (Postgres, Neon Realtime, Object Storage) et s'intègre au Vercel AI SDK et à TanStack AI. L'egress des plans payants passe de 0,10 à 0,09 $/Go au-delà des 500 Go inclus, depuis le 1er décembre. L'extension pg_mooncake ne peut plus être installée sur de nouvelles bases, et le CLI remplace --project-id par NEON_PROJECT_ID.",
-      "whyItMatters": "Pour un side project TanStack + Neon avec du chat IA, Durable Streams règle la reprise de flux sans backend dédié ; et si tes scripts utilisent --project-id, passe à la variable d'environnement.",
-      "source": "neon.com",
-      "url": "https://neon.com/docs/changelog/2026-12-04",
-      "publishedAt": "2026-12-04"
+      "tech": "Render",
+      "kind": "breaking",
+      "title": "Render : les cron jobs n'appliquent plus les variables d'environnement sans nouveau deploy",
+      "summary": "Une modification de variable d'environnement sur un cron job ne prend désormais effet qu'au prochain deploy réussi ; d'ici là, toutes les exécutions utilisent le dernier jeu déployé. Avant, les changements non déployés s'appliquaient déjà aux exécutions manuelles et aux modifications de commande, ce qui créait des comportements différents selon le type de run.",
+      "whyItMatters": "Si tu héberges un cron sur Render, penser à redéployer après chaque rotation de secret, sinon le job continue avec l'ancienne valeur.",
+      "source": "render.com",
+      "url": "https://render.com/changelog/cron-jobs-now-require-a-deploy-to-apply-environment-variable-changes",
+      "publishedAt": "2026-12-07"
     },
     {
-      "category": "ia",
-      "tech": "Anthropic",
+      "category": "hardware",
+      "tech": "RAM",
       "kind": "article",
-      "title": "Anthropic publie sa courbe de perte de pré-entraînement et propose d'autres mesures pour rythmer la frontière",
-      "summary": "Dans un essai de Jared Kaplan, Anthropic répond à la proposition d'OpenAI d'utiliser la perte de pré-entraînement pour encadrer le rythme du développement des modèles de pointe. Anthropic partage sa propre courbe mais juge la perte insuffisante seule : elle ignore les gains venant du RL, peut être manipulée et pousserait les labs vers plus de RL. Il recommande de combiner capacité globale (Epoch Capabilities Index), contournement des moniteurs et accélération de la recherche IA par l'IA, avec des évaluateurs indépendants. Aucune annonce produit ou API.",
-      "whyItMatters": "Pas d'impact direct sur ton usage de Claude, mais c'est un bon repère sur la manière dont les labs pourraient bientôt cadencer les sorties de modèles.",
-      "source": "anthropic.com",
-      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "category": "jobs",
-      "tech": "Canada",
-      "kind": "article",
-      "title": "Emploi au Canada : +24 000 postes en novembre, chômage en baisse à 6,4 %",
-      "summary": "Selon l'Enquête sur la population active de Statistique Canada publiée le 4 décembre, l'emploi a progressé de 24 000 postes en novembre et le taux de chômage est passé de 6,7 % à 6,4 %. Les économistes y voient une reprise partielle après plusieurs mois faibles ; Capital Economics et BMO estiment que cela ouvre la voie à une hausse de taux de la Banque du Canada à sa prochaine réunion.",
-      "whyItMatters": "Un marché canadien qui se stabilise est plutôt bon signe pour tes candidatures Senior Go à Toronto en mars 2027, mais une hausse de taux pourrait freiner les levées de fonds des startups qui recrutent.",
-      "source": "ctvnews.ca",
-      "url": "https://www.ctvnews.ca/business/article/unemployment-falls-to-64-amid-gain-of-24000-jobs-in-november/",
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "category": "jobs",
-      "tech": "USA",
-      "kind": "article",
-      "title": "États-Unis : 6 000 emplois perdus en novembre et fortes révisions à la baisse",
-      "summary": "Le rapport du département du Travail publié le 4 décembre montre une perte nette de 6 000 emplois non agricoles en novembre, malgré des gains dans la santé (+17 000) et l'industrie (+13 000). Septembre a été révisé de 60 000 à 3 000 et octobre de 165 000 à 144 000. Le chômage est à 4 %, mais 28 % des chômeurs le sont depuis six mois ou plus, contre 24,4 % un an plus tôt.",
-      "whyItMatters": "Un marché américain qui ralentit pousse davantage de profils seniors vers le Canada : la concurrence sur les postes backend à Toronto risque de se durcir d'ici ton calendrier de candidatures.",
-      "source": "stateline.org",
-      "url": "https://stateline.org/2026/12/04/repub/jobs-shed-nationwide-last-month-government-report-shows/",
-      "publishedAt": "2026-12-04"
+      "title": "DDR5 : les kits 32 Go restent vers 440 $, TrendForce ne voit de baisse qu'en 2028",
+      "summary": "Les kits 32 Go DDR5-6000 les moins chers démarrent autour de 430-440 $, environ six fois le plus bas relevé (72 $), car les data centers IA absorbent la capacité de production de DRAM. TrendForce prévoit encore +13 à 18 % sur les prix contractuels de la DRAM PC au T4 2026, un plateau fin 2027 puis une baisse en 2028. Micron et Dell évoquent une tension possible jusqu'en 2029-2030, et les prix de détail suivent le gros avec plusieurs mois de retard.",
+      "whyItMatters": "Pour ton futur build PC, la RAM sera le poste le plus cher à court terme : viser un achat à partir de 2028 plutôt que maintenant.",
+      "source": "notebookcheck.net",
+      "url": "https://www.notebookcheck.net/1470130.html",
+      "publishedAt": "2026-12-06"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Comment Discord stocke des milliers de milliards de messages : de Cassandra à ScyllaDB",
-      "summary": "Problème : le cluster Cassandra de 177 nœuds souffrait de partitions chaudes (un canal très actif sur une même tranche de temps), de retards de compaction et de longues pauses de GC qui faisaient grimper la latence de tout le cluster. Design : migration vers ScyllaDB (compatible Cassandra, en C++, sans GC) et ajout de « data services » en Rust entre l'API et la base, qui fusionnent les requêtes identiques simultanées en une seule et routent par ID de canal via hachage cohérent. La migration, en double écriture, a été accélérée de trois mois estimés à neuf jours en réécrivant le migrateur en Rust. Résultat : 72 nœuds au lieu de 177, p99 de lecture historique de 40-125 ms à 15 ms. Compromis : plus de stockage par nœud (9 To) et une couche de service supplémentaire à opérer, en échange d'une latence stable.",
-      "whyItMatters": "Le request coalescing est trivial à reproduire en Go avec golang.org/x/sync/singleflight devant PostgreSQL : un réflexe à connaître pour absorber les pics de lecture sur une même clé et à savoir défendre en entretien.",
-      "source": "discord.com",
-      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
-      "publishedAt": "2023-03-06"
+      "title": "Le rate limiter global d'Uber : 80 M req/s sans compteur Redis",
+      "summary": "Problème : chaque équipe avait son propre throttling, souvent sur des compteurs Redis, ajoutant de la latence et des limites incohérentes ; un compteur central aurait exigé des centaines de clusters. Design : le Global Rate Limiter vit dans le service mesh avec une boucle à trois niveaux — les clients appliquent localement et remontent leurs comptes, des agrégateurs par zone consolident, des contrôleurs régionaux calculent un ratio de rejet (actual − limit) / actual et le repoussent chaque seconde. Les token buckets ont été remplacés par un rejet probabiliste, sans appel réseau sur le chemin critique ; un configurateur calcule les limites à partir des pics historiques avec un mode « shadow » avant application. Compromis : des décisions basées sur des données vieilles de 2 à 3 s et un fail-open si le plan de contrôle tombe, en échange d'un P99.5 passé de centaines à dizaines de ms.",
+      "whyItMatters": "À retenir pour un backend Go : séparer décision locale (hot path sans I/O) et agrégation asynchrone est souvent meilleur qu'un compteur partagé exact, et le « shadow mode » est un argument solide en entretien système.",
+      "source": "uber.com",
+      "url": "https://www.uber.com/gb/en/blog/ubers-rate-limiting-system/",
+      "publishedAt": "2026-02-12"
     }
   ]
 }

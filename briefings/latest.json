@@ -1,57 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T07:25:00-05:00",
-  "readingTime": 3,
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T06:49:52-05:00",
+  "readingTime": 4,
   "headlines": [
-    "Node.js : correctifs de sécurité attendus dès le 9 décembre",
-    "RAM DDR5 : 32 Go autour de 440 $, baisse pas avant 2028",
-    "Render : les cron jobs exigent un deploy pour les variables d'env"
+    "Cloudflare : partage d'infos de pages actif par défaut le 15 janvier",
+    "NVIDIA : faille pilote GPU notée 8,8, mettre à jour le driver",
+    "Tailscale 1.106 : handshake post-quantique et débit Linux doublé"
   ],
   "items": [
     {
-      "category": "tools",
-      "tech": "Node.js",
+      "category": "hardware",
+      "tech": "NVIDIA",
       "kind": "security",
-      "title": "Node.js publiera des mises à jour de sécurité pour toutes les lignes supportées à partir du 9 décembre",
-      "summary": "Le projet Node.js a pré-annoncé sur la liste oss-security des versions correctives pour toutes les lignes de release encore supportées, prévues le 9 décembre 2026 ou peu après. Le détail des vulnérabilités (nombre, sévérité, versions concernées) sera publié avec les patchs sur le blog Node.js.",
-      "whyItMatters": "Bun couvre tes projets perso, mais la CI GitLab de Midbec et tes outils de build tournent sans doute encore sur Node : prévois la mise à jour des images dans la foulée.",
-      "source": "openwall.com",
-      "url": "https://openwall.com/lists/oss-security/2026/12/02/2",
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "category": "cloud",
-      "tech": "Render",
-      "kind": "breaking",
-      "title": "Render : les cron jobs n'appliquent plus les variables d'environnement sans nouveau deploy",
-      "summary": "Une modification de variable d'environnement sur un cron job ne prend désormais effet qu'au prochain deploy réussi ; d'ici là, toutes les exécutions utilisent le dernier jeu déployé. Avant, les changements non déployés s'appliquaient déjà aux exécutions manuelles et aux modifications de commande, ce qui créait des comportements différents selon le type de run.",
-      "whyItMatters": "Si tu héberges un cron sur Render, penser à redéployer après chaque rotation de secret, sinon le job continue avec l'ancienne valeur.",
-      "source": "render.com",
-      "url": "https://render.com/changelog/cron-jobs-now-require-a-deploy-to-apply-environment-variable-changes",
+      "title": "NVIDIA corrige une faille d'autorisation dans le pilote GPU noyau (CVE-2026-65152, CVSS 8,8)",
+      "summary": "NVIDIA a publié un bulletin pour CVE-2026-65152, une vérification d'autorisation incorrecte (CWE-863) dans le pilote en mode noyau. Un attaquant local non privilégié ayant accès aux interfaces du GPU peut l'exploiter ; la note CVSS 3.1 est de 8,8 (High). Les versions corrigées sont 580.196.11, 595.112.13 et 620.73.04, ou toute version ultérieure.",
+      "whyItMatters": "Si une de tes machines a un GPU NVIDIA, mets le pilote à jour vers une de ces branches ; c'est aussi un rappel de garder les drivers à jour sur ton futur build PC.",
+      "source": "gamingonlinux.com",
+      "url": "https://www.gamingonlinux.com/2026/12/update-your-nvidia-gpu-driver-another-security-issue-revealed-for-december-2026/",
       "publishedAt": "2026-12-07"
     },
     {
-      "category": "hardware",
-      "tech": "RAM",
-      "kind": "article",
-      "title": "DDR5 : les kits 32 Go restent vers 440 $, TrendForce ne voit de baisse qu'en 2028",
-      "summary": "Les kits 32 Go DDR5-6000 les moins chers démarrent autour de 430-440 $, environ six fois le plus bas relevé (72 $), car les data centers IA absorbent la capacité de production de DRAM. TrendForce prévoit encore +13 à 18 % sur les prix contractuels de la DRAM PC au T4 2026, un plateau fin 2027 puis une baisse en 2028. Micron et Dell évoquent une tension possible jusqu'en 2029-2030, et les prix de détail suivent le gros avec plusieurs mois de retard.",
-      "whyItMatters": "Pour ton futur build PC, la RAM sera le poste le plus cher à court terme : viser un achat à partir de 2028 plutôt que maintenant.",
-      "source": "notebookcheck.net",
-      "url": "https://www.notebookcheck.net/1470130.html",
-      "publishedAt": "2026-12-06"
+      "category": "cloud",
+      "tech": "Cloudflare",
+      "kind": "breaking",
+      "title": "Cloudflare active par défaut le partage d'« insights » de pages avec les moteurs de recherche et d'IA",
+      "summary": "Cloudflare étend à tout son réseau le pilote qui a aidé OpenAI à découvrir des centaines de millions de pages non indexées. Le nouveau réglage « Share site and page insights » transmet aux services de recherche et d'IA l'existence des pages, leur disponibilité, leurs changements et un intérêt agrégé, sans contenu, IP visiteurs ni cookies. Il est actif par défaut sur tous les plans : dès l'inscription pour les nouveaux sites depuis le 8 décembre, et à partir du 15 janvier 2027 pour les sites existants. On le coupe dans le dashboard, section Agent Readiness → Overview ; le couper ne bloque aucun crawler.",
+      "whyItMatters": "ryan-pina.dev et LYVATH tournent sur Cloudflare : décide avant le 15 janvier si tu laisses le partage actif (meilleure découvrabilité) ou si tu le désactives.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/ai-discovery/",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "category": "cloud",
+      "tech": "Tailscale",
+      "kind": "release",
+      "title": "Tailscale 1.106 : handshake post-quantique, débit Linux en hausse et nouvelle UI Windows",
+      "summary": "Les clients 1.106 et plus utilisent un handshake hybride ML-KEM-768 en plus de WireGuard. Sous Linux, le traitement des paquets passe en multi-queue sur plusieurs cœurs, avec jusqu'à +100 % de débit en envoi annoncé pour 16 pairs. L'interface redessinée de macOS arrive en bêta sur Windows, et Android gagne des raccourcis pour activer ou couper Tailscale sans ouvrir l'app.",
+      "whyItMatters": "Si Nimbus est exposé via Tailscale, mettre à jour le NAS et tes clients en 1.106 active le chiffrement post-quantique et peut accélérer les transferts depuis le homelab.",
+      "source": "tailscale.com",
+      "url": "https://tailscale.com/blog/windows-gui-features-1106",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "category": "ia",
+      "tech": "Cursor",
+      "kind": "release",
+      "title": "Cursor : les Cloud Agents deviennent multijoueurs dans Slack, Teams, Linear, GitHub et Jira",
+      "summary": "Un agent lancé depuis un fil (via @Build dans Slack/Teams ou @cursor sur une PR GitHub) peut être piloté par plusieurs coéquipiers, qui ajoutent du contexte ou le réorientent en cours de route. Sur ces surfaces partagées, l'agent tourne sous un compte de service d'équipe mais agit avec l'auth, l'attribution des commits et la facturation de la personne qui le pilote. Changement de comportement : les secrets, fichiers et skills personnels ne sont plus chargés, il faut passer par une config d'équipe ou d'environnement, et l'option Team Followups doit être activée. La page du changelog affiche désormais la bannière « Cursor is now Grok Build ».",
+      "whyItMatters": "Si tu lances des Cloud Agents qui dépendent de secrets personnels, ils casseront en contexte partagé : déplace ces secrets au niveau de l'environnement.",
+      "source": "cursor.com",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "publishedAt": "2026-12-07"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Le rate limiter global d'Uber : 80 M req/s sans compteur Redis",
-      "summary": "Problème : chaque équipe avait son propre throttling, souvent sur des compteurs Redis, ajoutant de la latence et des limites incohérentes ; un compteur central aurait exigé des centaines de clusters. Design : le Global Rate Limiter vit dans le service mesh avec une boucle à trois niveaux — les clients appliquent localement et remontent leurs comptes, des agrégateurs par zone consolident, des contrôleurs régionaux calculent un ratio de rejet (actual − limit) / actual et le repoussent chaque seconde. Les token buckets ont été remplacés par un rejet probabiliste, sans appel réseau sur le chemin critique ; un configurateur calcule les limites à partir des pics historiques avec un mode « shadow » avant application. Compromis : des décisions basées sur des données vieilles de 2 à 3 s et un fail-open si le plan de contrôle tombe, en échange d'un P99.5 passé de centaines à dizaines de ms.",
-      "whyItMatters": "À retenir pour un backend Go : séparer décision locale (hot path sans I/O) et agrégation asynchrone est souvent meilleur qu'un compteur partagé exact, et le « shadow mode » est un argument solide en entretien système.",
-      "source": "uber.com",
-      "url": "https://www.uber.com/gb/en/blog/ubers-rate-limiting-system/",
-      "publishedAt": "2026-02-12"
+      "title": "Shopify : capturer chaque changement d'un monolithe MySQL shardé avec Debezium et Kafka",
+      "summary": "Problème : l'extraction par requêtes batch tournait au mieux toutes les heures, ratait les suppressions physiques, les états intermédiaires et les updates sans updated_at, et l'accélérer aurait surchargé les bases. Design : Debezium lit le binlog de chacun des 100+ shards, une app Kafka Streams regroupe les événements en un topic compacté par table, clé = clé primaire, schémas Avro dans un schema registry, et les enregistrements de plus de 1 Mo sont stockés dans GCS avec un pointeur dans Kafka. Résultat : p99 sous 10 s entre l'insert MySQL et Kafka, environ 65 000 enregistrements/s en moyenne au Black Friday, 400 To de données CDC. Compromis : les snapshots initiaux prennent des verrous pendant des heures, et les consommateurs couplés au schéma source propagent les breaking changes aux autres équipes.",
+      "whyItMatters": "À retenir pour un backend Go sur PostgreSQL : le CDC basé sur le journal (WAL/binlog) est plus fiable que le polling sur updated_at, mais il fait du schéma de ta base un contrat public à versionner comme une API.",
+      "source": "shopify.engineering",
+      "url": "https://shopify.engineering/capturing-every-change-shopify-sharded-monolith",
+      "publishedAt": "2021-03-12"
     }
   ]
 }

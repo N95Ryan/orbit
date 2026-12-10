@@ -1,68 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-09T06:49:52-05:00",
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T06:49:20-05:00",
   "readingTime": 4,
   "headlines": [
-    "Cloudflare : partage d'infos de pages actif par défaut le 15 janvier",
-    "NVIDIA : faille pilote GPU notée 8,8, mettre à jour le driver",
-    "Tailscale 1.106 : handshake post-quantique et débit Linux doublé"
+    "Node.js 22/24/26 : 17 CVE corrigées dont 4 hautes, à mettre à jour",
+    "Claude Code 2.1.341 : le sandbox ne lit plus tes identifiants SSH",
+    "Cloudflare open-source la v2 de son skill d'audit de sécurité"
   ],
   "items": [
     {
-      "category": "hardware",
-      "tech": "NVIDIA",
+      "category": "tools",
+      "tech": "Node.js",
       "kind": "security",
-      "title": "NVIDIA corrige une faille d'autorisation dans le pilote GPU noyau (CVE-2026-65152, CVSS 8,8)",
-      "summary": "NVIDIA a publié un bulletin pour CVE-2026-65152, une vérification d'autorisation incorrecte (CWE-863) dans le pilote en mode noyau. Un attaquant local non privilégié ayant accès aux interfaces du GPU peut l'exploiter ; la note CVSS 3.1 est de 8,8 (High). Les versions corrigées sont 580.196.11, 595.112.13 et 620.73.04, ou toute version ultérieure.",
-      "whyItMatters": "Si une de tes machines a un GPU NVIDIA, mets le pilote à jour vers une de ces branches ; c'est aussi un rappel de garder les drivers à jour sur ton futur build PC.",
-      "source": "gamingonlinux.com",
-      "url": "https://www.gamingonlinux.com/2026/12/update-your-nvidia-gpu-driver-another-security-issue-revealed-for-december-2026/",
-      "publishedAt": "2026-12-07"
+      "title": "Node.js : release de sécurité de décembre sur les trois lignes supportées (17 CVE)",
+      "summary": "Node.js publie v22.24.0, v24.24.0 et v26.15.0, qui corrigent 17 vulnérabilités, dont 4 notées High. Les plus graves : un use-after-free HTTP/2 dans respondWithFD() quand un stream est reset (crash à distance), socket.authorized qui reste à true après une renégociation TLS non autorisée, des hôtes IPv6 entre crochets qui contournent la vérification des SAN IP, et une clé PEM chiffrée qui bloque la boucle d'événements en attendant une saisie sur stdin. Le reste touche surtout TLS/mTLS (reprise de session entre SNI, CRL ignorée) et plusieurs correctifs incomplets précédents ; llhttp, OpenSSL, undici et zstd sont aussi mis à jour.",
+      "whyItMatters": "Mets à jour Node sur tes machines et dans les images CI de Midbec (GitLab), surtout si un service termine du TLS ou du HTTP/2 directement dans Node.",
+      "source": "nodejs.org",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "category": "ia",
+      "tech": "Claude Code",
+      "kind": "breaking",
+      "title": "Claude Code 2.1.340 et 2.1.341 : identifiants hors du sandbox, mv confirmé en accept edits",
+      "summary": "Depuis 2.1.341 (9 décembre), les commandes sandboxées ne lisent plus par défaut les logins SSH et cloud enregistrés : il faut les autoriser via sandbox.filesystem.allowRead (par exemple ~/.ssh) ou sandbox.credentials.preset à \"none\". claude -p s'arrête désormais avant de reprendre une session d'un autre compte ou d'une autre clé API (--allow-account-switch pour passer outre). En 2.1.340 (8 décembre), le mode accept edits demande avant chaque mv, donc les runs headless, en arrière-plan ou planifiés ont besoin d'une règle Bash(mv *), et les skills dont le frontmatter dépasse 64 Ko ne se chargent plus.",
+      "whyItMatters": "Si tes scripts claude -p ou tes skills font du git push en SSH ou des mv, ajoute les règles d'autorisation avant qu'ils ne se bloquent en silence.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-09"
     },
     {
       "category": "cloud",
       "tech": "Cloudflare",
-      "kind": "breaking",
-      "title": "Cloudflare active par défaut le partage d'« insights » de pages avec les moteurs de recherche et d'IA",
-      "summary": "Cloudflare étend à tout son réseau le pilote qui a aidé OpenAI à découvrir des centaines de millions de pages non indexées. Le nouveau réglage « Share site and page insights » transmet aux services de recherche et d'IA l'existence des pages, leur disponibilité, leurs changements et un intérêt agrégé, sans contenu, IP visiteurs ni cookies. Il est actif par défaut sur tous les plans : dès l'inscription pour les nouveaux sites depuis le 8 décembre, et à partir du 15 janvier 2027 pour les sites existants. On le coupe dans le dashboard, section Agent Readiness → Overview ; le couper ne bloque aucun crawler.",
-      "whyItMatters": "ryan-pina.dev et LYVATH tournent sur Cloudflare : décide avant le 15 janvier si tu laisses le partage actif (meilleure découvrabilité) ou si tu le désactives.",
+      "kind": "release",
+      "title": "Cloudflare open-source la nouvelle version de son skill d'audit de sécurité",
+      "summary": "Le repo cloudflare/security-audit-skill passe à une v2 qui tient plus du harnais que du prompt : des scripts découpent le code en petites unités, chaque unité est relue par un reviewer en lecture seule limité aux classes de bugs pertinentes, puis un vérificateur indépendant reconfronte chaque trouvaille au code source et chaîne les faiblesses combinables. Il fonctionne avec Claude Code, OpenCode ou Codex et propose diff review par PR, audit incrémental quotidien et audit complet avant release, pour environ 15 à 100 $ de tokens par audit complet. Sur 10 bugs réels déjà corrigés chez Cloudflare, un run à l'aveugle en a trouvé 7, plus la partie critique d'un 8e.",
+      "whyItMatters": "Tu peux le déposer dans tes skills Claude Code et lancer un audit sur l'API Go/Chi de Flip avant de l'exposer depuis Nimbus.",
       "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/ai-discovery/",
-      "publishedAt": "2026-12-08"
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "publishedAt": "2026-12-09"
     },
     {
       "category": "cloud",
-      "tech": "Tailscale",
+      "tech": "Supabase",
       "kind": "release",
-      "title": "Tailscale 1.106 : handshake post-quantique, débit Linux en hausse et nouvelle UI Windows",
-      "summary": "Les clients 1.106 et plus utilisent un handshake hybride ML-KEM-768 en plus de WireGuard. Sous Linux, le traitement des paquets passe en multi-queue sur plusieurs cœurs, avec jusqu'à +100 % de débit en envoi annoncé pour 16 pairs. L'interface redessinée de macOS arrive en bêta sur Windows, et Android gagne des raccourcis pour activer ou couper Tailscale sans ouvrir l'app.",
-      "whyItMatters": "Si Nimbus est exposé via Tailscale, mettre à jour le NAS et tes clients en 1.106 active le chiffrement post-quantique et peut accélérer les transferts depuis le homelab.",
-      "source": "tailscale.com",
-      "url": "https://tailscale.com/blog/windows-gui-features-1106",
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "category": "ia",
-      "tech": "Cursor",
-      "kind": "release",
-      "title": "Cursor : les Cloud Agents deviennent multijoueurs dans Slack, Teams, Linear, GitHub et Jira",
-      "summary": "Un agent lancé depuis un fil (via @Build dans Slack/Teams ou @cursor sur une PR GitHub) peut être piloté par plusieurs coéquipiers, qui ajoutent du contexte ou le réorientent en cours de route. Sur ces surfaces partagées, l'agent tourne sous un compte de service d'équipe mais agit avec l'auth, l'attribution des commits et la facturation de la personne qui le pilote. Changement de comportement : les secrets, fichiers et skills personnels ne sont plus chargés, il faut passer par une config d'équipe ou d'environnement, et l'option Team Followups doit être activée. La page du changelog affiche désormais la bannière « Cursor is now Grok Build ».",
-      "whyItMatters": "Si tu lances des Cloud Agents qui dépendent de secrets personnels, ils casseront en contexte partagé : déplace ces secrets au niveau de l'environnement.",
-      "source": "cursor.com",
-      "url": "https://cursor.com/changelog/multiplayer-slack",
-      "publishedAt": "2026-12-07"
+      "title": "Supabase : accès limité par membre et par projet pour les apps OAuth (alpha publique)",
+      "summary": "Deux options s'ajoutent aux apps OAuth : utiliser les permissions du membre qui autorise l'app (au lieu d'un accès org entier accordé par un Owner/Admin), et restreindre l'accès à tous les projets ou à 10 projets choisis, les autres renvoyant 403. Les scopes OAuth continuent de borner les endpoints de la Management API. En alpha, l'activation se demande par ticket support et ne peut plus être désactivée une fois appliquée ; les grants existants restent valides.",
+      "whyItMatters": "Pour tes side projects, ça permet de brancher un outil tiers sur un seul projet Supabase plutôt que sur toute ton organisation.",
+      "source": "supabase.com",
+      "url": "https://supabase.com/changelog/scoped-access-oauth-apps-public-alpha",
+      "publishedAt": "2026-12-08"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Shopify : capturer chaque changement d'un monolithe MySQL shardé avec Debezium et Kafka",
-      "summary": "Problème : l'extraction par requêtes batch tournait au mieux toutes les heures, ratait les suppressions physiques, les états intermédiaires et les updates sans updated_at, et l'accélérer aurait surchargé les bases. Design : Debezium lit le binlog de chacun des 100+ shards, une app Kafka Streams regroupe les événements en un topic compacté par table, clé = clé primaire, schémas Avro dans un schema registry, et les enregistrements de plus de 1 Mo sont stockés dans GCS avec un pointeur dans Kafka. Résultat : p99 sous 10 s entre l'insert MySQL et Kafka, environ 65 000 enregistrements/s en moyenne au Black Friday, 400 To de données CDC. Compromis : les snapshots initiaux prennent des verrous pendant des heures, et les consommateurs couplés au schéma source propagent les breaking changes aux autres équipes.",
-      "whyItMatters": "À retenir pour un backend Go sur PostgreSQL : le CDC basé sur le journal (WAL/binlog) est plus fiable que le polling sur updated_at, mais il fait du schéma de ta base un contrat public à versionner comme une API.",
-      "source": "shopify.engineering",
-      "url": "https://shopify.engineering/capturing-every-change-shopify-sharded-monolith",
-      "publishedAt": "2021-03-12"
+      "title": "Stripe : protéger une API avec quatre couches de rate limiting et de load shedding",
+      "summary": "Problème : pics de trafic, clients mal codés et requêtes peu prioritaires peuvent faire tomber une API partagée par tous. Design : quatre limiteurs empilés, un rate limiter par utilisateur (token bucket centralisé dans Redis), un limiteur de requêtes concurrentes pour les endpoints coûteux en CPU, un load shedder qui réserve une part de la flotte aux méthodes critiques comme la création de paiements, et un dernier filet qui sacrifie le trafic le moins prioritaire (mode test d'abord) pendant un incident. Compromis : tout doit échouer en mode ouvert si Redis tombe, avec kill switch, lancement à blanc pour observer ce qui serait bloqué, et délestage progressif pour éviter les oscillations.",
+      "whyItMatters": "À retenir pour une API Go : commence par un token bucket par client en middleware Chi, prévois le fail-open et le dark launch dès le départ, et classe tes routes par criticité avant d'en avoir besoin.",
+      "source": "stripe.com",
+      "url": "https://stripe.com/blog/rate-limiters",
+      "publishedAt": "2017-03-30"
     }
   ]
 }

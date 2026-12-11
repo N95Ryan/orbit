@@ -1,68 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-10",
-  "generatedAt": "2026-12-10T06:49:20-05:00",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T06:48:59-05:00",
   "readingTime": 4,
   "headlines": [
-    "Node.js 22/24/26 : 17 CVE corrigées dont 4 hautes, à mettre à jour",
-    "Claude Code 2.1.341 : le sandbox ne lit plus tes identifiants SSH",
-    "Cloudflare open-source la v2 de son skill d'audit de sécurité"
+    "Go 1.27.5 : 6 failles corrigées dans net/http et json, à appliquer",
+    "Expo Observe : le suivi d'erreurs et de crashs passe en GA",
+    "NAND : -20 % en une semaine sur le spot, les SSD pourraient baisser"
   ],
   "items": [
     {
-      "category": "tools",
-      "tech": "Node.js",
+      "category": "back",
+      "tech": "Go",
       "kind": "security",
-      "title": "Node.js : release de sécurité de décembre sur les trois lignes supportées (17 CVE)",
-      "summary": "Node.js publie v22.24.0, v24.24.0 et v26.15.0, qui corrigent 17 vulnérabilités, dont 4 notées High. Les plus graves : un use-after-free HTTP/2 dans respondWithFD() quand un stream est reset (crash à distance), socket.authorized qui reste à true après une renégociation TLS non autorisée, des hôtes IPv6 entre crochets qui contournent la vérification des SAN IP, et une clé PEM chiffrée qui bloque la boucle d'événements en attendant une saisie sur stdin. Le reste touche surtout TLS/mTLS (reprise de session entre SNI, CRL ignorée) et plusieurs correctifs incomplets précédents ; llhttp, OpenSSL, undici et zstd sont aussi mis à jour.",
-      "whyItMatters": "Mets à jour Node sur tes machines et dans les images CI de Midbec (GitLab), surtout si un service termine du TLS ou du HTTP/2 directement dans Node.",
-      "source": "nodejs.org",
-      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
-      "publishedAt": "2026-12-09"
+      "title": "Go 1.27.5 et 1.26.12 : six correctifs de sécurité dans la bibliothèque standard",
+      "summary": "Les deux versions corrigent six CVE. La plus sérieuse touche net/http : une connexion poolée sous la mauvaise adresse pouvait laisser un proxy HTTPS voir le contenu des requêtes HTTPS (CVE-2026-97053). Les cinq autres sont des dénis de service par consommation CPU ou mémoire : hostnames invalides très longs (IDNA), entrée JSON forgée qui génère des masses d'erreurs dans encoding/json, en-têtes Content-Disposition longs et paramètres RFC 2231 dans mime/multipart, et backend qui envoie énormément de trailers à httputil.ReverseProxy.",
+      "whyItMatters": "Les API Go/Chi de Flip et Midbec parsent du JSON et du multipart venant de l'extérieur : rebuild avec 1.27.5 et mets à jour l'image Go de la CI GitLab.",
+      "source": "openwall.com",
+      "url": "https://openwall.com/lists/oss-security/2026/12/08/7",
+      "publishedAt": "2026-12-08"
     },
     {
-      "category": "ia",
-      "tech": "Claude Code",
-      "kind": "breaking",
-      "title": "Claude Code 2.1.340 et 2.1.341 : identifiants hors du sandbox, mv confirmé en accept edits",
-      "summary": "Depuis 2.1.341 (9 décembre), les commandes sandboxées ne lisent plus par défaut les logins SSH et cloud enregistrés : il faut les autoriser via sandbox.filesystem.allowRead (par exemple ~/.ssh) ou sandbox.credentials.preset à \"none\". claude -p s'arrête désormais avant de reprendre une session d'un autre compte ou d'une autre clé API (--allow-account-switch pour passer outre). En 2.1.340 (8 décembre), le mode accept edits demande avant chaque mv, donc les runs headless, en arrière-plan ou planifiés ont besoin d'une règle Bash(mv *), et les skills dont le frontmatter dépasse 64 Ko ne se chargent plus.",
-      "whyItMatters": "Si tes scripts claude -p ou tes skills font du git push en SSH ou des mv, ajoute les règles d'autorisation avant qu'ils ne se bloquent en silence.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-09"
+      "category": "mobile",
+      "tech": "Expo",
+      "kind": "release",
+      "title": "Expo Observe : le reporting d'erreurs et de crashs est disponible en GA",
+      "summary": "Après une preview publique depuis octobre, Expo Observe capture désormais en GA les erreurs JS (non gérées, via ObserveErrorBoundary ou Observe.reportError) et les crashs natifs iOS/Android, envoyés au lancement suivant, avec stack traces symbolisées via source maps et symboles de debug. Un bouton prépare un prompt pour Claude Code ou Codex, et une nouvelle erreur peut déclencher un Expo Workflow. Il faut le SDK 57 minimum (npx expo install expo-observe, ObserveRoot autour du layout racine, uploadSourceMaps: true) ; le plan gratuit ne garde que 3 jours d'erreurs dans le dashboard.",
+      "whyItMatters": "Pour Flip, c'est un Sentry intégré à EAS sans service tiers : de quoi voir les crashs des testeurs judo sans monter ta propre stack d'observabilité sur Nimbus.",
+      "source": "expo.dev",
+      "url": "https://expo.dev/blog/observe-error-and-crash-reporting-ga",
+      "publishedAt": "2026-12-10"
     },
     {
       "category": "cloud",
       "tech": "Cloudflare",
       "kind": "release",
-      "title": "Cloudflare open-source la nouvelle version de son skill d'audit de sécurité",
-      "summary": "Le repo cloudflare/security-audit-skill passe à une v2 qui tient plus du harnais que du prompt : des scripts découpent le code en petites unités, chaque unité est relue par un reviewer en lecture seule limité aux classes de bugs pertinentes, puis un vérificateur indépendant reconfronte chaque trouvaille au code source et chaîne les faiblesses combinables. Il fonctionne avec Claude Code, OpenCode ou Codex et propose diff review par PR, audit incrémental quotidien et audit complet avant release, pour environ 15 à 100 $ de tokens par audit complet. Sur 10 bugs réels déjà corrigés chez Cloudflare, un run à l'aveugle en a trouvé 7, plus la partie critique d'un 8e.",
-      "whyItMatters": "Tu peux le déposer dans tes skills Claude Code et lancer un audit sur l'API Go/Chi de Flip avant de l'exposer depuis Nimbus.",
+      "title": "Cloudflare Cloud Workload Security : un proxy qui bloque les appels cloud non conformes (bêta)",
+      "summary": "Construit sur la techno de Kivera, CWS est un proxy déployé dans ton environnement qui intercepte les appels aux API AWS, Google Cloud et Cloudflare venant des devs, de la CI/CD ou des workloads. Chaque requête est mappée vers une opération (ex. redshift:CreateCluster) et évaluée contre des politiques écrites en Rego (Open Policy Agent) ; si elle viole une règle, elle est bloquée avant que la ressource soit créée et l'appelant reçoit un retour explicite. Bêta ouverte à tous les clients via un compte Cloudflare One, prix non communiqué.",
+      "whyItMatters": "Surtout pertinent côté culture infra : le pattern « policy as code en amont de l'API cloud » est un bon sujet à maîtriser pour des entretiens backend senior.",
       "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-      "publishedAt": "2026-12-09"
+      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "publishedAt": "2026-12-10"
     },
     {
-      "category": "cloud",
-      "tech": "Supabase",
-      "kind": "release",
-      "title": "Supabase : accès limité par membre et par projet pour les apps OAuth (alpha publique)",
-      "summary": "Deux options s'ajoutent aux apps OAuth : utiliser les permissions du membre qui autorise l'app (au lieu d'un accès org entier accordé par un Owner/Admin), et restreindre l'accès à tous les projets ou à 10 projets choisis, les autres renvoyant 403. Les scopes OAuth continuent de borner les endpoints de la Management API. En alpha, l'activation se demande par ticket support et ne peut plus être désactivée une fois appliquée ; les grants existants restent valides.",
-      "whyItMatters": "Pour tes side projects, ça permet de brancher un outil tiers sur un seul projet Supabase plutôt que sur toute ton organisation.",
-      "source": "supabase.com",
-      "url": "https://supabase.com/changelog/scoped-access-oauth-apps-public-alpha",
-      "publishedAt": "2026-12-08"
+      "category": "hardware",
+      "tech": "Stockage",
+      "kind": "article",
+      "title": "TrendForce : les wafers NAND TLC chutent de 20 % en une semaine sur le marché spot",
+      "summary": "Le prix spot du wafer NAND TLC 512 Gb a perdu 20,46 % sur la semaine close le 7 décembre, à 10,07 $ en moyenne, plombé par une demande faible, des perspectives 2027 pessimistes et des stocks excessifs que distributeurs et fabricants de modules liquident. TrendForce ne voit pas de stabilisation à court terme. Côté DRAM, la baisse s'accélère aussi : la DDR4 recule nettement et même la DDR5, jusque-là résistante, commence à corriger légèrement.",
+      "whyItMatters": "Les SSD (et à terme la DDR5) pourraient redevenir moins chers en 2027 : un signal utile pour caler l'achat de disques du NAS ou ta future config PC.",
+      "source": "trendforce.com",
+      "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/",
+      "publishedAt": "2026-12-09"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Stripe : protéger une API avec quatre couches de rate limiting et de load shedding",
-      "summary": "Problème : pics de trafic, clients mal codés et requêtes peu prioritaires peuvent faire tomber une API partagée par tous. Design : quatre limiteurs empilés, un rate limiter par utilisateur (token bucket centralisé dans Redis), un limiteur de requêtes concurrentes pour les endpoints coûteux en CPU, un load shedder qui réserve une part de la flotte aux méthodes critiques comme la création de paiements, et un dernier filet qui sacrifie le trafic le moins prioritaire (mode test d'abord) pendant un incident. Compromis : tout doit échouer en mode ouvert si Redis tombe, avec kill switch, lancement à blanc pour observer ce qui serait bloqué, et délestage progressif pour éviter les oscillations.",
-      "whyItMatters": "À retenir pour une API Go : commence par un token bucket par client en middleware Chi, prévois le fail-open et le dark launch dès le départ, et classe tes routes par criticité avant d'en avoir besoin.",
-      "source": "stripe.com",
-      "url": "https://stripe.com/blog/rate-limiters",
-      "publishedAt": "2017-03-30"
+      "title": "Cloudflare Artifacts : héberger 40 millions de dépôts Git avec un Durable Object par repo",
+      "summary": "Problème : des agents créent des dépôts Git à la volée (environ 500 000 par jour), il faut donc des millions de petits repos plutôt qu'un gros monorepo. Design : chaque dépôt est un Durable Object avec son propre SQLite ; le moteur Git, réécrit de Zig/WASM vers TypeScript, streame push et clone pour que la mémoire dépende de la taille des objets et non du repo (limite de 128 Mo), et les pushes sont écrits par lots mais invisibles tant que la vérification n'est pas finie. Compromis : un acteur mono-thread par repo sérialise toutes les écritures, ce qui plafonne le débit d'un repo donné mais supprime tout service de verrous, deux pushes concurrents sur une branche étant simplement ordonnés et l'un rejeté proprement.",
+      "whyItMatters": "À retenir : partitionner l'état par entité et donner à chaque partition un propriétaire unique qui sérialise les écritures (un goroutine par clé en Go, l'équivalent d'un actor) évite les locks distribués, à condition que chaque entité reste petite.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "publishedAt": "2026-12-10"
     }
   ]
 }

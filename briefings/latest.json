@@ -1,68 +1,112 @@
 {
   "version": 2,
-  "date": "2026-12-11",
-  "generatedAt": "2026-12-11T06:48:59-05:00",
-  "readingTime": 4,
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T07:04:34-05:00",
+  "readingTime": 6,
   "headlines": [
-    "Go 1.27.5 : 6 failles corrigées dans net/http et json, à appliquer",
-    "Expo Observe : le suivi d'erreurs et de crashs passe en GA",
-    "NAND : -20 % en une semaine sur le spot, les SSD pourraient baisser"
+    "Node.js 26.15 / 24.24 / 22.24 : 17 CVE dont 4 hautes, à appliquer",
+    "GitLab 19.6.3 : 2 failles CI/CD exposent secrets et runners protégés",
+    "React Native 0.89 : SwiftPM par défaut et APIs legacy supprimées"
   ],
   "items": [
     {
-      "category": "back",
-      "tech": "Go",
+      "category": "tools",
+      "tech": "Node.js",
       "kind": "security",
-      "title": "Go 1.27.5 et 1.26.12 : six correctifs de sécurité dans la bibliothèque standard",
-      "summary": "Les deux versions corrigent six CVE. La plus sérieuse touche net/http : une connexion poolée sous la mauvaise adresse pouvait laisser un proxy HTTPS voir le contenu des requêtes HTTPS (CVE-2026-97053). Les cinq autres sont des dénis de service par consommation CPU ou mémoire : hostnames invalides très longs (IDNA), entrée JSON forgée qui génère des masses d'erreurs dans encoding/json, en-têtes Content-Disposition longs et paramètres RFC 2231 dans mime/multipart, et backend qui envoie énormément de trailers à httputil.ReverseProxy.",
-      "whyItMatters": "Les API Go/Chi de Flip et Midbec parsent du JSON et du multipart venant de l'extérieur : rebuild avec 1.27.5 et mets à jour l'image Go de la CI GitLab.",
-      "source": "openwall.com",
-      "url": "https://openwall.com/lists/oss-security/2026/12/08/7",
-      "publishedAt": "2026-12-08"
-    },
-    {
-      "category": "mobile",
-      "tech": "Expo",
-      "kind": "release",
-      "title": "Expo Observe : le reporting d'erreurs et de crashs est disponible en GA",
-      "summary": "Après une preview publique depuis octobre, Expo Observe capture désormais en GA les erreurs JS (non gérées, via ObserveErrorBoundary ou Observe.reportError) et les crashs natifs iOS/Android, envoyés au lancement suivant, avec stack traces symbolisées via source maps et symboles de debug. Un bouton prépare un prompt pour Claude Code ou Codex, et une nouvelle erreur peut déclencher un Expo Workflow. Il faut le SDK 57 minimum (npx expo install expo-observe, ObserveRoot autour du layout racine, uploadSourceMaps: true) ; le plan gratuit ne garde que 3 jours d'erreurs dans le dashboard.",
-      "whyItMatters": "Pour Flip, c'est un Sentry intégré à EAS sans service tiers : de quoi voir les crashs des testeurs judo sans monter ta propre stack d'observabilité sur Nimbus.",
-      "source": "expo.dev",
-      "url": "https://expo.dev/blog/observe-error-and-crash-reporting-ga",
-      "publishedAt": "2026-12-10"
+      "title": "Node.js 26.15.0, 24.24.0 et 22.24.0 : 17 vulnérabilités corrigées, dont 4 hautes",
+      "summary": "La release de sécurité de décembre corrige 17 CVE (4 hautes, 12 moyennes, 1 basse) sur les trois lignes supportées. Les hautes : un use-after-free HTTP/2 qui fait crasher le process à distance sans authentification via un RST_STREAM pendant un respondWithFD(), un certificat client TLS qui reste « authorized » après une renégociation vers un certificat non fiable, un contournement de la vérification de hostname pour les IPv6 entre crochets ([::1]), et un parsing PEM qui peut bloquer l'event loop en attendant une passphrase sur stdin (crypto.createPublicKey, crypto.verify…).",
+      "whyItMatters": "Mets à jour Node sur tes machines et dans les images de CI ; les outils de ton front qui tournent sous Node (builds Astro, Vite) passent aussi par ces versions.",
+      "source": "nodejs.org",
+      "url": "https://nodejs.org/blog/vulnerability/december-2026-security-releases",
+      "publishedAt": "2026-12-09"
     },
     {
       "category": "cloud",
-      "tech": "Cloudflare",
-      "kind": "release",
-      "title": "Cloudflare Cloud Workload Security : un proxy qui bloque les appels cloud non conformes (bêta)",
-      "summary": "Construit sur la techno de Kivera, CWS est un proxy déployé dans ton environnement qui intercepte les appels aux API AWS, Google Cloud et Cloudflare venant des devs, de la CI/CD ou des workloads. Chaque requête est mappée vers une opération (ex. redshift:CreateCluster) et évaluée contre des politiques écrites en Rego (Open Policy Agent) ; si elle viole une règle, elle est bloquée avant que la ressource soit créée et l'appelant reçoit un retour explicite. Bêta ouverte à tous les clients via un compte Cloudflare One, prix non communiqué.",
-      "whyItMatters": "Surtout pertinent côté culture infra : le pattern « policy as code en amont de l'API cloud » est un bon sujet à maîtriser pour des entretiens backend senior.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
-      "publishedAt": "2026-12-10"
+      "tech": "GitLab CI/CD",
+      "kind": "security",
+      "title": "GitLab 19.6.3, 19.5.10 et 19.4.12 : 30 correctifs, deux failles hautes dans les pipelines",
+      "summary": "Le patch release corrige 30 vulnérabilités (2 hautes, 22 moyennes, 6 basses). CVE-2026-109113 (CVSS 8,5) permet à un utilisateur authentifié d'exécuter du code dans des pipelines de merge request et d'accéder aux secrets et runners réservés aux branches protégées, de 18.1 jusqu'aux versions corrigées. CVE-2026-137111 (CVSS 7,6) laisse un token d'identité composite lancer des pipelines sur des branches et tags protégés non autorisés. GitLab.com est déjà patché ; les instances self-managed doivent mettre à jour.",
+      "whyItMatters": "Si la CI GitLab de Midbec tourne sur une instance self-managed, c'est à remonter : les variables protégées (clés de déploiement, accès PostgreSQL) sont exactement ce que la faille expose.",
+      "source": "docs.gitlab.com",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/",
+      "publishedAt": "2026-12-09"
     },
     {
       "category": "hardware",
-      "tech": "Stockage",
-      "kind": "article",
-      "title": "TrendForce : les wafers NAND TLC chutent de 20 % en une semaine sur le marché spot",
-      "summary": "Le prix spot du wafer NAND TLC 512 Gb a perdu 20,46 % sur la semaine close le 7 décembre, à 10,07 $ en moyenne, plombé par une demande faible, des perspectives 2027 pessimistes et des stocks excessifs que distributeurs et fabricants de modules liquident. TrendForce ne voit pas de stabilisation à court terme. Côté DRAM, la baisse s'accélère aussi : la DDR4 recule nettement et même la DDR5, jusque-là résistante, commence à corriger légèrement.",
-      "whyItMatters": "Les SSD (et à terme la DDR5) pourraient redevenir moins chers en 2027 : un signal utile pour caler l'achat de disques du NAS ou ta future config PC.",
-      "source": "trendforce.com",
-      "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/",
+      "tech": "UGREEN",
+      "kind": "security",
+      "title": "UGOS Pro 1.22.1.0022 : correctifs de sécurité et support des serveurs NUT tiers",
+      "summary": "Le nouveau firmware des NAS DXP et DH (iDX6011 inclus) « corrige des vulnérabilités connues », sans CVE détaillée. Il ajoute le support des serveurs NUT tiers pour les onduleurs, le montage distant Dropbox et Baidu Netdisk, et refond le Permissions Viewer. Changement de comportement : les dossiers partagés chiffrés ne se remontent automatiquement qu'après un redémarrage de mise à jour firmware ; après tout autre redémarrage, il faut les monter à la main. Il faut être en UGOS Pro 1.19.0 minimum.",
+      "whyItMatters": "Ta DXP4800 Plus (Nimbus) est concernée : applique la mise à jour, et si Flip dépend d'un dossier chiffré, prévois le montage manuel après un reboot pour éviter que l'API tombe.",
+      "source": "mariushosting.com",
+      "url": "https://mariushosting.com/ugreen-nas-ugos-pro-1-22-1-0022-released/",
       "publishedAt": "2026-12-09"
+    },
+    {
+      "category": "ia",
+      "tech": "Claude Code",
+      "kind": "breaking",
+      "title": "Claude Code 2.1.345 et 2.1.346 : sandbox durci, reprise des workflows et changements cassants",
+      "summary": "La 2.1.346 (11 décembre) rend le binaire de Claude Code lecture seule dans le sandbox sur macOS et Linux, et sous Linux le sandbox utilise désormais le bwrap et socat du système même si d'autres passent avant dans le PATH (changement cassant). Les spans OpenTelemetry gagnent error.type et les tours échoués passent en statut erreur. La 2.1.345 (10 décembre) permet de reprendre un workflow échoué avec p dans /workflows, renomme /release-notes en /changelog, et refuse désormais au démarrage des réglages sandbox managés invalides au lieu de les ignorer.",
+      "whyItMatters": "Tu utilises Claude Code tous les jours : si un projet installe Claude Code ou l'Agent SDK en dépendance, lance npm ci ou bun install hors sandbox, sinon l'install échouera.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "category": "mobile",
+      "tech": "React Native",
+      "kind": "release",
+      "title": "React Native 0.89 : Swift Package Manager par défaut et Shared Animation Backend activé",
+      "summary": "Les nouvelles apps iOS (CLI communautaire) utilisent SwiftPM au lieu de CocoaPods ; les apps existantes restent sur CocoaPods jusqu'à une migration explicite. Le Shared Animation Backend est activé par défaut : Animated peut animer les props de layout (height, margin, padding…) avec useNativeDriver. structuredClone et DOMException deviennent globaux, React passe en 19.3 et Metro en 0.88. Côté cassant : targetSdk Android 37, suppression de TextInput blurOnSubmit (remplacé par submitBehavior), du RCTNativeAnimatedModule legacy et de nombreuses APIs RCTBridge.",
+      "whyItMatters": "Flip recevra ces changements via Expo SDK 59 : vérifie dès maintenant tes TextInput (blurOnSubmit) et l'espacement des listes iOS en contentInsetAdjustmentBehavior automatic.",
+      "source": "reactnative.dev",
+      "url": "https://reactnative.dev/blog/2026/12/09/react-native-0.89",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "category": "ia",
+      "tech": "OpenAI",
+      "kind": "release",
+      "title": "GPT-6.3 Astra : nouveau modèle phare, entrée audio/vidéo et « persistent mode »",
+      "summary": "OpenAI lance GPT-6.3 Astra dans ChatGPT et Codex (Plus, Pro, Business, Edu, Enterprise) et dans l'API sous l'ID gpt-6.3-astra, au même prix que la 6.2 (8 $ / 40 $ par million de tokens en entrée / sortie). Le modèle traite l'audio et la vidéo directement, et un persistent mode dans Codex et la Responses API le laisse travailler des heures sur une même tâche. OpenAI annonce 67,3 % sur Terminal-Bench 4.1 (65,8 % pour Opus 5.5) et 89,6 % sur un benchmark de migration de code, chiffres fournis par l'éditeur.",
+      "whyItMatters": "Les écarts annoncés avec Claude sont faibles sur le code : pas de raison de changer d'outil, mais un point de comparaison utile si tu testes des agents longs.",
+      "source": "openai.com",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "category": "cloud",
+      "tech": "Supabase",
+      "kind": "release",
+      "title": "Supabase Realtime Replay passe en GA : rejouer les messages Broadcast à la connexion",
+      "summary": "Un émetteur peut persister ses messages Broadcast (persist: true, 72 h par défaut ou TTL en secondes) ; ils sont stockés dans realtime.messages, dans ta propre base Postgres. Un client qui rejoint un canal privé avec replay: { since, limit } reçoit d'abord jusqu'à 100 messages récents (contre 25 avant), puis le flux live. L'écriture est contrôlée par une politique RLS persistence dédiée, et il faut supabase-js 2.119.0 minimum. Le même jour, le provider Terraform Supabase passe en bêta officielle.",
+      "whyItMatters": "Pour un side project temps réel sur Supabase, ça évite de coder toi-même une table d'historique pour les clients qui se reconnectent.",
+      "source": "supabase.com",
+      "url": "https://supabase.com/changelog/realtime-replay-ga",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "category": "cloud",
+      "tech": "Neon",
+      "kind": "release",
+      "title": "Neon : TLS post-quantique, 21 templates Functions et éditeur de tables enrichi",
+      "summary": "Les connexions à Neon supportent désormais le chiffrement post-quantique. Neon ajoute 21 templates pour ses Functions (webhooks, jobs planifiés, agents IA…) et relève la taille maximale d'un bundle de 10 Mio à 256 Mio zippé. L'éditeur de tables gagne les mises à jour live (activer Neon Realtime redémarre les computes), le tri multi-colonnes et des filtres en SQL brut. Le serveur MCP émet maintenant ses propres tokens OAuth au lieu de relayer les tokens API Neon.",
+      "whyItMatters": "Rien à faire côté code pour tes projets Neon ; vérifie seulement ta connexion MCP Neon si elle se met à demander une nouvelle autorisation.",
+      "source": "neon.com",
+      "url": "https://neon.com/docs/changelog/2026-12-11",
+      "publishedAt": "2026-12-11"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Cloudflare Artifacts : héberger 40 millions de dépôts Git avec un Durable Object par repo",
-      "summary": "Problème : des agents créent des dépôts Git à la volée (environ 500 000 par jour), il faut donc des millions de petits repos plutôt qu'un gros monorepo. Design : chaque dépôt est un Durable Object avec son propre SQLite ; le moteur Git, réécrit de Zig/WASM vers TypeScript, streame push et clone pour que la mémoire dépende de la taille des objets et non du repo (limite de 128 Mo), et les pushes sont écrits par lots mais invisibles tant que la vérification n'est pas finie. Compromis : un acteur mono-thread par repo sérialise toutes les écritures, ce qui plafonne le débit d'un repo donné mais supprime tout service de verrous, deux pushes concurrents sur une branche étant simplement ordonnés et l'un rejeté proprement.",
-      "whyItMatters": "À retenir : partitionner l'état par entité et donner à chaque partition un propriétaire unique qui sérialise les écritures (un goroutine par clé en Go, l'équivalent d'un actor) évite les locks distribués, à condition que chaque entité reste petite.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-      "publishedAt": "2026-12-10"
+      "title": "Figma : sharder horizontalement Postgres sans quitter RDS",
+      "summary": "Problème : en quatre ans, la base de Figma a grossi d'environ 100x ; après un partitionnement vertical par domaine, certaines tables atteignaient plusieurs téraoctets et des milliards de lignes, avec des soucis de VACUUM et des plafonds d'IOPS sur une seule instance RDS. Design : plutôt que migrer vers CockroachDB ou Spanner, Figma a construit DBProxy, une couche entre l'application et PgBouncer qui parse le SQL, extrait la clé de shard (user, fichier ou organisation selon la table) et route vers des shards logiques mappés sur des shards physiques ; des vues Postgres simulant les plages de hash ont validé le modèle avant toute bascule. Compromis : garder Postgres et une migration incrémentale au prix d'un proxy maison à maintenir, et de requêtes multi-shards (scatter-gather) et transactions croisées coûteuses ou limitées.",
+      "whyItMatters": "La leçon : séparer shards logiques et physiques permet de rebalancer sans toucher au code, et le choix de la clé de shard dicte quelles requêtes restent simples ; une question classique d'entretien backend senior.",
+      "source": "figma.com",
+      "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+      "publishedAt": "2024-03-14"
     }
   ]
 }

@@ -1,112 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-12",
-  "generatedAt": "2026-12-12T07:04:34-05:00",
-  "readingTime": 6,
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T06:59:03-05:00",
+  "readingTime": 4,
   "headlines": [
-    "Node.js 26.15 / 24.24 / 22.24 : 17 CVE dont 4 hautes, à appliquer",
-    "GitLab 19.6.3 : 2 failles CI/CD exposent secrets et runners protégés",
-    "React Native 0.89 : SwiftPM par défaut et APIs legacy supprimées"
+    "Tailscale 1.106.5 : faille Tailnet Lock corrigée, à mettre à jour",
+    "Cloudflare passe ses certificats en P-384 avant le 15 janvier",
+    "Playwright 1.66 : retries par règles et 3 changements cassants"
   ],
   "items": [
     {
-      "category": "tools",
-      "tech": "Node.js",
+      "category": "cloud",
+      "tech": "Tailscale",
       "kind": "security",
-      "title": "Node.js 26.15.0, 24.24.0 et 22.24.0 : 17 vulnérabilités corrigées, dont 4 hautes",
-      "summary": "La release de sécurité de décembre corrige 17 CVE (4 hautes, 12 moyennes, 1 basse) sur les trois lignes supportées. Les hautes : un use-after-free HTTP/2 qui fait crasher le process à distance sans authentification via un RST_STREAM pendant un respondWithFD(), un certificat client TLS qui reste « authorized » après une renégociation vers un certificat non fiable, un contournement de la vérification de hostname pour les IPv6 entre crochets ([::1]), et un parsing PEM qui peut bloquer l'event loop en attendant une passphrase sur stdin (crypto.createPublicKey, crypto.verify…).",
-      "whyItMatters": "Mets à jour Node sur tes machines et dans les images de CI ; les outils de ton front qui tournent sous Node (builds Astro, Vite) passent aussi par ces versions.",
-      "source": "nodejs.org",
-      "url": "https://nodejs.org/blog/vulnerability/december-2026-security-releases",
-      "publishedAt": "2026-12-09"
+      "title": "Tailscale 1.106.5 : contrôle Tailnet Lock rétabli et images conteneur patchées",
+      "summary": "La version client corrige un cas où un nœud pouvait router du trafic en tant que connecteur sans que les vérifications de signature Tailnet Lock soient appliquées. L'image conteneur et l'opérateur Kubernetes passent sur Alpine 3.24, ce qui élimine huit CVE héritées de l'image de base. Le reste est mineur : crash à la fermeture de l'interface Windows corrigé, accès CLI en lecture seule rétabli pour les non-admins sur macOS, et la version macOS standalone ne gère plus tailscale serve vers des sockets Unix ou des chemins.",
+      "whyItMatters": "Si Nimbus est exposé via Tailscale (client ou conteneur Docker sur la DXP4800 Plus), mets à jour en 1.106.5, surtout si Tailnet Lock est activé.",
+      "source": "tailscale.com",
+      "url": "https://tailscale.com/changelog/#2026-12-11-client",
+      "publishedAt": "2026-12-11"
     },
     {
       "category": "cloud",
-      "tech": "GitLab CI/CD",
-      "kind": "security",
-      "title": "GitLab 19.6.3, 19.5.10 et 19.4.12 : 30 correctifs, deux failles hautes dans les pipelines",
-      "summary": "Le patch release corrige 30 vulnérabilités (2 hautes, 22 moyennes, 6 basses). CVE-2026-109113 (CVSS 8,5) permet à un utilisateur authentifié d'exécuter du code dans des pipelines de merge request et d'accéder aux secrets et runners réservés aux branches protégées, de 18.1 jusqu'aux versions corrigées. CVE-2026-137111 (CVSS 7,6) laisse un token d'identité composite lancer des pipelines sur des branches et tags protégés non autorisés. GitLab.com est déjà patché ; les instances self-managed doivent mettre à jour.",
-      "whyItMatters": "Si la CI GitLab de Midbec tourne sur une instance self-managed, c'est à remonter : les variables protégées (clés de déploiement, accès PostgreSQL) sont exactement ce que la faille expose.",
-      "source": "docs.gitlab.com",
-      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/",
-      "publishedAt": "2026-12-09"
+      "tech": "Cloudflare",
+      "kind": "breaking",
+      "title": "Cloudflare migre ses certificats vers P-384 avant les échéances des navigateurs",
+      "summary": "Windows cessera de faire confiance aux CA P-256 le 23 février 2027, et Chrome, Apple et Edge rejetteront les chaînes contenant une clé de CA P-256 dès le 15 mars 2027. Cloudflare réémet donc plus de 100 millions de certificats gérés vers des chaînes P-384 d'ici le 15 janvier 2027, sans action requise pour ces clients. Ceux qui uploadent leurs propres certificats doivent vérifier leur chaîne et réémettre avant le 23 février. Côté origine, un mode de conformité post-quantique (X25519MLKEM768) est disponible, et une option pour exiger l'échange de clés PQ arrive avant fin décembre.",
+      "whyItMatters": "ryan-pina.dev et LYVATH sur Workers utilisent des certificats gérés par Cloudflare : rien à faire, sauf si tu as uploadé un certificat custom quelque part.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "category": "tools",
+      "tech": "Playwright",
+      "kind": "release",
+      "title": "Playwright 1.66 : retries par règles, serveurs web par projet et locators « visibles seulement »",
+      "summary": "Le nombre de retries peut désormais dépendre du message d'erreur, et une stratégie « deferred » rejoue les tests échoués en parallèle à la fin. testProject.webServer ne démarre un serveur que si le projet concerné est sélectionné, et l'option locateOnlyVisible fait ignorer les éléments masqués à first(), last() et nth(). Changements cassants : waitForFunction() attend maintenant les prédicats async, les snapshots aria incluent [required] (snapshots à régénérer), et le chemin par défaut des cookies définis via url change.",
+      "whyItMatters": "Si tes tests E2E comparent des snapshots aria ou posent des cookies avec url, prévois de mettre à jour les snapshots et de vérifier les tests d'auth au moment du bump.",
+      "source": "playwright.dev",
+      "url": "https://playwright.dev/docs/release-notes",
+      "publishedAt": "2026-12-11"
     },
     {
       "category": "hardware",
-      "tech": "UGREEN",
-      "kind": "security",
-      "title": "UGOS Pro 1.22.1.0022 : correctifs de sécurité et support des serveurs NUT tiers",
-      "summary": "Le nouveau firmware des NAS DXP et DH (iDX6011 inclus) « corrige des vulnérabilités connues », sans CVE détaillée. Il ajoute le support des serveurs NUT tiers pour les onduleurs, le montage distant Dropbox et Baidu Netdisk, et refond le Permissions Viewer. Changement de comportement : les dossiers partagés chiffrés ne se remontent automatiquement qu'après un redémarrage de mise à jour firmware ; après tout autre redémarrage, il faut les monter à la main. Il faut être en UGOS Pro 1.19.0 minimum.",
-      "whyItMatters": "Ta DXP4800 Plus (Nimbus) est concernée : applique la mise à jour, et si Flip dépend d'un dossier chiffré, prévois le montage manuel après un reboot pour éviter que l'API tombe.",
-      "source": "mariushosting.com",
-      "url": "https://mariushosting.com/ugreen-nas-ugos-pro-1-22-1-0022-released/",
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "category": "ia",
-      "tech": "Claude Code",
-      "kind": "breaking",
-      "title": "Claude Code 2.1.345 et 2.1.346 : sandbox durci, reprise des workflows et changements cassants",
-      "summary": "La 2.1.346 (11 décembre) rend le binaire de Claude Code lecture seule dans le sandbox sur macOS et Linux, et sous Linux le sandbox utilise désormais le bwrap et socat du système même si d'autres passent avant dans le PATH (changement cassant). Les spans OpenTelemetry gagnent error.type et les tours échoués passent en statut erreur. La 2.1.345 (10 décembre) permet de reprendre un workflow échoué avec p dans /workflows, renomme /release-notes en /changelog, et refuse désormais au démarrage des réglages sandbox managés invalides au lieu de les ignorer.",
-      "whyItMatters": "Tu utilises Claude Code tous les jours : si un projet installe Claude Code ou l'Agent SDK en dépendance, lance npm ci ou bun install hors sandbox, sinon l'install échouera.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "category": "mobile",
-      "tech": "React Native",
-      "kind": "release",
-      "title": "React Native 0.89 : Swift Package Manager par défaut et Shared Animation Backend activé",
-      "summary": "Les nouvelles apps iOS (CLI communautaire) utilisent SwiftPM au lieu de CocoaPods ; les apps existantes restent sur CocoaPods jusqu'à une migration explicite. Le Shared Animation Backend est activé par défaut : Animated peut animer les props de layout (height, margin, padding…) avec useNativeDriver. structuredClone et DOMException deviennent globaux, React passe en 19.3 et Metro en 0.88. Côté cassant : targetSdk Android 37, suppression de TextInput blurOnSubmit (remplacé par submitBehavior), du RCTNativeAnimatedModule legacy et de nombreuses APIs RCTBridge.",
-      "whyItMatters": "Flip recevra ces changements via Expo SDK 59 : vérifie dès maintenant tes TextInput (blurOnSubmit) et l'espacement des listes iOS en contentInsetAdjustmentBehavior automatic.",
-      "source": "reactnative.dev",
-      "url": "https://reactnative.dev/blog/2026/12/09/react-native-0.89",
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "category": "ia",
-      "tech": "OpenAI",
-      "kind": "release",
-      "title": "GPT-6.3 Astra : nouveau modèle phare, entrée audio/vidéo et « persistent mode »",
-      "summary": "OpenAI lance GPT-6.3 Astra dans ChatGPT et Codex (Plus, Pro, Business, Edu, Enterprise) et dans l'API sous l'ID gpt-6.3-astra, au même prix que la 6.2 (8 $ / 40 $ par million de tokens en entrée / sortie). Le modèle traite l'audio et la vidéo directement, et un persistent mode dans Codex et la Responses API le laisse travailler des heures sur une même tâche. OpenAI annonce 67,3 % sur Terminal-Bench 4.1 (65,8 % pour Opus 5.5) et 89,6 % sur un benchmark de migration de code, chiffres fournis par l'éditeur.",
-      "whyItMatters": "Les écarts annoncés avec Claude sont faibles sur le code : pas de raison de changer d'outil, mais un point de comparaison utile si tu testes des agents longs.",
-      "source": "openai.com",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "category": "cloud",
-      "tech": "Supabase",
-      "kind": "release",
-      "title": "Supabase Realtime Replay passe en GA : rejouer les messages Broadcast à la connexion",
-      "summary": "Un émetteur peut persister ses messages Broadcast (persist: true, 72 h par défaut ou TTL en secondes) ; ils sont stockés dans realtime.messages, dans ta propre base Postgres. Un client qui rejoint un canal privé avec replay: { since, limit } reçoit d'abord jusqu'à 100 messages récents (contre 25 avant), puis le flux live. L'écriture est contrôlée par une politique RLS persistence dédiée, et il faut supabase-js 2.119.0 minimum. Le même jour, le provider Terraform Supabase passe en bêta officielle.",
-      "whyItMatters": "Pour un side project temps réel sur Supabase, ça évite de coder toi-même une table d'historique pour les clients qui se reconnectent.",
-      "source": "supabase.com",
-      "url": "https://supabase.com/changelog/realtime-replay-ga",
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "category": "cloud",
-      "tech": "Neon",
-      "kind": "release",
-      "title": "Neon : TLS post-quantique, 21 templates Functions et éditeur de tables enrichi",
-      "summary": "Les connexions à Neon supportent désormais le chiffrement post-quantique. Neon ajoute 21 templates pour ses Functions (webhooks, jobs planifiés, agents IA…) et relève la taille maximale d'un bundle de 10 Mio à 256 Mio zippé. L'éditeur de tables gagne les mises à jour live (activer Neon Realtime redémarre les computes), le tri multi-colonnes et des filtres en SQL brut. Le serveur MCP émet maintenant ses propres tokens OAuth au lieu de relayer les tokens API Neon.",
-      "whyItMatters": "Rien à faire côté code pour tes projets Neon ; vérifie seulement ta connexion MCP Neon si elle se met à demander une nouvelle autorisation.",
-      "source": "neon.com",
-      "url": "https://neon.com/docs/changelog/2026-12-11",
-      "publishedAt": "2026-12-11"
+      "tech": "RAM",
+      "kind": "article",
+      "title": "DDR5 : les puces baissent depuis cinq semaines, mais les kits restent chers",
+      "summary": "Le prix spot d'une puce DDR5 16 Gbit est tombé à 56,17 $ le 9 décembre (−5,9 % sur quatre semaines), mais les modules ne baissent pas : un kit 32 Go DDR5-6000 tourne autour de 580 à 636 $ aux États-Unis. Samsung aurait relevé ses prix contrat de Q4 d'environ 20 % et TrendForce prévoit encore +3 à 8 % au T1 2027. Une vraie baisse des prix contrat n'est pas attendue avant fin 2027, voire début 2028 ; la DDR4, elle, recule depuis huit semaines.",
+      "whyItMatters": "Pour ton futur build PC, rien ne presse : le marché ne devrait pas se détendre avant 2028, donc inutile de surveiller les promos de RAM d'ici là.",
+      "source": "notebookcheck.net",
+      "url": "https://notebookcheck.net/DDR5-chip-prices-fall-for-five-weeks-in-a-row-but-don-t-get-your-hopes-up.1473946.0.html",
+      "publishedAt": "2026-12-10"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Figma : sharder horizontalement Postgres sans quitter RDS",
-      "summary": "Problème : en quatre ans, la base de Figma a grossi d'environ 100x ; après un partitionnement vertical par domaine, certaines tables atteignaient plusieurs téraoctets et des milliards de lignes, avec des soucis de VACUUM et des plafonds d'IOPS sur une seule instance RDS. Design : plutôt que migrer vers CockroachDB ou Spanner, Figma a construit DBProxy, une couche entre l'application et PgBouncer qui parse le SQL, extrait la clé de shard (user, fichier ou organisation selon la table) et route vers des shards logiques mappés sur des shards physiques ; des vues Postgres simulant les plages de hash ont validé le modèle avant toute bascule. Compromis : garder Postgres et une migration incrémentale au prix d'un proxy maison à maintenir, et de requêtes multi-shards (scatter-gather) et transactions croisées coûteuses ou limitées.",
-      "whyItMatters": "La leçon : séparer shards logiques et physiques permet de rebalancer sans toucher au code, et le choix de la clé de shard dicte quelles requêtes restent simples ; une question classique d'entretien backend senior.",
-      "source": "figma.com",
-      "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
-      "publishedAt": "2024-03-14"
+      "title": "Discord : stocker des trillions de messages en passant de Cassandra à ScyllaDB",
+      "summary": "Problème : le cluster Cassandra de 177 nœuds souffrait de partitions chaudes (un gros serveur qui fait lire massivement le même canal), de pauses GC et de retards de compaction, avec une latence imprévisible et des astreintes fréquentes. Design : migration vers ScyllaDB (C++, sans GC) et ajout de « data services » en Rust entre l'API et la base, qui fusionnent les requêtes concurrentes identiques sur une même ligne (request coalescing) et routent par channel ID via du hachage cohérent ; le migrateur réécrit en Rust a ramené la migration de trois mois à neuf jours. Résultat : 72 nœuds au lieu de 177, p99 de lecture d'historique passé de 40-125 ms à environ 15 ms. Compromis : une couche de service en plus à opérer pour protéger la base, plutôt que de compter sur la base seule pour absorber les pics.",
+      "whyItMatters": "Le request coalescing est l'équivalent de singleflight en Go : un pattern simple pour protéger PostgreSQL des pics de lectures identiques, et un bon exemple à citer en entretien senior.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+      "publishedAt": "2023-03-06"
     }
   ]
 }

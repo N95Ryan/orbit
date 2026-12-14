@@ -1,68 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-13",
-  "generatedAt": "2026-12-13T06:59:03-05:00",
-  "readingTime": 4,
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T07:00:08-05:00",
+  "readingTime": 3,
   "headlines": [
-    "Tailscale 1.106.5 : faille Tailnet Lock corrigée, à mettre à jour",
-    "Cloudflare passe ses certificats en P-384 avant le 15 janvier",
-    "Playwright 1.66 : retries par règles et 3 changements cassants"
+    "Claude Code 2.1.346 : sandbox Linux durci, commandes auth renommées",
+    "Supabase reprend le provider Terraform, en bêta (v1.12.0)",
+    "Toronto : 140 postes IA ouverts, dont 30 chez Stripe"
   ],
   "items": [
     {
+      "category": "ia",
+      "tech": "Claude Code",
+      "kind": "release",
+      "title": "Claude Code 2.1.345 et 2.1.346 : sandbox Linux, workflows reprenables et commandes renommées",
+      "summary": "La 2.1.346 (11 décembre) force le sandbox Linux à utiliser les bwrap et socat du système même si d'autres binaires passent avant dans le PATH (changement cassant), ajoute sandbox.allowNewRepositories sur macOS pour cloner ou créer des dépôts dans le projet, et enregistre dans un fichier les résultats d'outils MCP en arrière-plan de plus de 50 000 caractères. La 2.1.345 (10 décembre) permet de reprendre un workflow échoué ou stoppé avec p dans /workflows, renomme /release-notes en /changelog et redirige claude login/logout vers claude auth login/logout.",
+      "whyItMatters": "Si tu as des scripts ou alias qui appellent claude login ou /release-notes, mets-les à jour ; et sur Linux, le sandbox ignore désormais tout bwrap installé hors du système.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-11"
+    },
+    {
       "category": "cloud",
-      "tech": "Tailscale",
-      "kind": "security",
-      "title": "Tailscale 1.106.5 : contrôle Tailnet Lock rétabli et images conteneur patchées",
-      "summary": "La version client corrige un cas où un nœud pouvait router du trafic en tant que connecteur sans que les vérifications de signature Tailnet Lock soient appliquées. L'image conteneur et l'opérateur Kubernetes passent sur Alpine 3.24, ce qui élimine huit CVE héritées de l'image de base. Le reste est mineur : crash à la fermeture de l'interface Windows corrigé, accès CLI en lecture seule rétabli pour les non-admins sur macOS, et la version macOS standalone ne gère plus tailscale serve vers des sockets Unix ou des chemins.",
-      "whyItMatters": "Si Nimbus est exposé via Tailscale (client ou conteneur Docker sur la DXP4800 Plus), mets à jour en 1.106.5, surtout si Tailnet Lock est activé.",
-      "source": "tailscale.com",
-      "url": "https://tailscale.com/changelog/#2026-12-11-client",
+      "tech": "Supabase",
+      "kind": "release",
+      "title": "Le provider Terraform Supabase passe en bêta, maintenu par l'équipe SDK",
+      "summary": "Le provider Terraform de Supabase est désormais officiellement maintenu par l'équipe SDK de Supabase et passe en bêta. La version 1.12.0 est la première release de fonctionnalités sous cette nouvelle responsabilité, et les configurations existantes continuent de fonctionner sans modification.",
+      "whyItMatters": "Pour tes side projects sur Supabase, décrire projets et réglages en Terraform devient une option plus sérieuse, et c'est le genre d'infra-as-code qu'on attend d'un profil backend senior.",
+      "source": "supabase.com",
+      "url": "https://supabase.com/changelog/supabase-terraform-provider-beta",
       "publishedAt": "2026-12-11"
     },
     {
       "category": "cloud",
       "tech": "Cloudflare",
-      "kind": "breaking",
-      "title": "Cloudflare migre ses certificats vers P-384 avant les échéances des navigateurs",
-      "summary": "Windows cessera de faire confiance aux CA P-256 le 23 février 2027, et Chrome, Apple et Edge rejetteront les chaînes contenant une clé de CA P-256 dès le 15 mars 2027. Cloudflare réémet donc plus de 100 millions de certificats gérés vers des chaînes P-384 d'ici le 15 janvier 2027, sans action requise pour ces clients. Ceux qui uploadent leurs propres certificats doivent vérifier leur chaîne et réémettre avant le 23 février. Côté origine, un mode de conformité post-quantique (X25519MLKEM768) est disponible, et une option pour exiger l'échange de clés PQ arrive avant fin décembre.",
-      "whyItMatters": "ryan-pina.dev et LYVATH sur Workers utilisent des certificats gérés par Cloudflare : rien à faire, sauf si tu as uploadé un certificat custom quelque part.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/pq-your-domain/",
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "category": "tools",
-      "tech": "Playwright",
       "kind": "release",
-      "title": "Playwright 1.66 : retries par règles, serveurs web par projet et locators « visibles seulement »",
-      "summary": "Le nombre de retries peut désormais dépendre du message d'erreur, et une stratégie « deferred » rejoue les tests échoués en parallèle à la fin. testProject.webServer ne démarre un serveur que si le projet concerné est sélectionné, et l'option locateOnlyVisible fait ignorer les éléments masqués à first(), last() et nth(). Changements cassants : waitForFunction() attend maintenant les prédicats async, les snapshots aria incluent [required] (snapshots à régénérer), et le chemin par défaut des cookies définis via url change.",
-      "whyItMatters": "Si tes tests E2E comparent des snapshots aria ou posent des cookies avec url, prévois de mettre à jour les snapshots et de vérifier les tests d'auth au moment du bump.",
-      "source": "playwright.dev",
-      "url": "https://playwright.dev/docs/release-notes",
+      "title": "Règles Cloudflare : nouveau champ pour le groupe d'échange de clés TLS du client",
+      "summary": "Le champ cf.tls_client_key_exchange_group expose dans les Rulesets le groupe TLS négocié avec le client, par exemple l'hybride post-quantique X25519MLKEM768. Cloudflare fournit un exemple de règle WAF qui bloque les requêtes vers /login qui n'utilisent pas ce groupe.",
+      "whyItMatters": "Tu peux mesurer quelle part du trafic de ryan-pina.dev arrive déjà en post-quantique, sans toucher au code du Worker.",
+      "source": "developers.cloudflare.com",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/",
       "publishedAt": "2026-12-11"
     },
     {
-      "category": "hardware",
-      "tech": "RAM",
+      "category": "jobs",
+      "tech": "Toronto",
       "kind": "article",
-      "title": "DDR5 : les puces baissent depuis cinq semaines, mais les kits restent chers",
-      "summary": "Le prix spot d'une puce DDR5 16 Gbit est tombé à 56,17 $ le 9 décembre (−5,9 % sur quatre semaines), mais les modules ne baissent pas : un kit 32 Go DDR5-6000 tourne autour de 580 à 636 $ aux États-Unis. Samsung aurait relevé ses prix contrat de Q4 d'environ 20 % et TrendForce prévoit encore +3 à 8 % au T1 2027. Une vraie baisse des prix contrat n'est pas attendue avant fin 2027, voire début 2028 ; la DDR4, elle, recule depuis huit semaines.",
-      "whyItMatters": "Pour ton futur build PC, rien ne presse : le marché ne devrait pas se détendre avant 2028, donc inutile de surveiller les promos de RAM d'ici là.",
-      "source": "notebookcheck.net",
-      "url": "https://notebookcheck.net/DDR5-chip-prices-fall-for-five-weeks-in-a-row-but-don-t-get-your-hopes-up.1473946.0.html",
-      "publishedAt": "2026-12-10"
+      "title": "140 postes IA ouverts à Toronto, Stripe en tête avec 30 offres",
+      "summary": "Selon un relevé des pages carrières au 11 décembre, 140 postes liés à l'IA sont ouverts à Toronto. Les plus gros recruteurs sont Stripe (30), Cohere (18), Rippling (16), Zip (16) et Databricks (12). L'ingénierie représente 64 postes, loin devant les ventes (37) ; le relevé ne détaille pas la part backend.",
+      "whyItMatters": "Stripe, Rippling et Databricks recrutent des ingénieurs à Toronto en ce moment : des cibles à garder dans ta liste pour mars 2027, où le backend Go est très présent.",
+      "source": "fourweekmba.com",
+      "url": "https://fourweekmba.com/ai-140-open-ai-jobs-in-toronto-stripe-has-30/",
+      "publishedAt": "2026-12-11"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Discord : stocker des trillions de messages en passant de Cassandra à ScyllaDB",
-      "summary": "Problème : le cluster Cassandra de 177 nœuds souffrait de partitions chaudes (un gros serveur qui fait lire massivement le même canal), de pauses GC et de retards de compaction, avec une latence imprévisible et des astreintes fréquentes. Design : migration vers ScyllaDB (C++, sans GC) et ajout de « data services » en Rust entre l'API et la base, qui fusionnent les requêtes concurrentes identiques sur une même ligne (request coalescing) et routent par channel ID via du hachage cohérent ; le migrateur réécrit en Rust a ramené la migration de trois mois à neuf jours. Résultat : 72 nœuds au lieu de 177, p99 de lecture d'historique passé de 40-125 ms à environ 15 ms. Compromis : une couche de service en plus à opérer pour protéger la base, plutôt que de compter sur la base seule pour absorber les pics.",
-      "whyItMatters": "Le request coalescing est l'équivalent de singleflight en Go : un pattern simple pour protéger PostgreSQL des pics de lectures identiques, et un bon exemple à citer en entretien senior.",
-      "source": "discord.com",
-      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
-      "publishedAt": "2023-03-06"
+      "title": "Cloudflare Quicksilver : distribuer la configuration à toute la planète en quelques secondes",
+      "summary": "Problème : Kyoto Tycoon, qui stockait la config de tout le réseau, voyait sa latence de lecture p99 passer de 9 à 154 ms dès qu'un seul écrivain était actif, se corrompait sans fsync et coûtait environ 48 h de SRE par semaine. Design : Quicksilver stocke tout dans LMDB (lectures rapides, snapshots cohérents, résistant aux crashs) et réplique un journal à numéros de séquence croissants en arbre, des nœuds maîtres vers les nœuds edge, ce qui rend les trous détectables ; les écritures sont regroupées par fenêtres de 500 ms. Résultat : environ 2 500 milliards de lectures par jour et un p99 DNS divisé par cent. Compromis : un point d'écriture unique et un moteur optimisé pour la lecture, acceptables parce que la config change rarement mais est lue en permanence.",
+      "whyItMatters": "À retenir : quand les lectures dominent, un journal séquencé et une seule source d'écriture valent mieux qu'un consensus distribué, un argument solide pour tes designs Go en entretien.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/",
+      "publishedAt": "2020-03-30"
     }
   ]
 }

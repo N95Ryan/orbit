@@ -1,68 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-14",
-  "generatedAt": "2026-12-14T07:00:08-05:00",
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T06:55:00-05:00",
   "readingTime": 3,
   "headlines": [
-    "Claude Code 2.1.346 : sandbox Linux durci, commandes auth renommées",
-    "Supabase reprend le provider Terraform, en bêta (v1.12.0)",
-    "Toronto : 140 postes IA ouverts, dont 30 chez Stripe"
+    "Claude Code 2.1.347 : deux changements cassants, garde-fou anti-rm",
+    "DeepSeek V4.1 Flash 1214 sur Workers AI, alias auto le 28 déc.",
+    "Go encadre les contributions écrites avec des LLM"
   ],
   "items": [
     {
       "category": "ia",
       "tech": "Claude Code",
-      "kind": "release",
-      "title": "Claude Code 2.1.345 et 2.1.346 : sandbox Linux, workflows reprenables et commandes renommées",
-      "summary": "La 2.1.346 (11 décembre) force le sandbox Linux à utiliser les bwrap et socat du système même si d'autres binaires passent avant dans le PATH (changement cassant), ajoute sandbox.allowNewRepositories sur macOS pour cloner ou créer des dépôts dans le projet, et enregistre dans un fichier les résultats d'outils MCP en arrière-plan de plus de 50 000 caractères. La 2.1.345 (10 décembre) permet de reprendre un workflow échoué ou stoppé avec p dans /workflows, renomme /release-notes en /changelog et redirige claude login/logout vers claude auth login/logout.",
-      "whyItMatters": "Si tu as des scripts ou alias qui appellent claude login ou /release-notes, mets-les à jour ; et sur Linux, le sandbox ignore désormais tout bwrap installé hors du système.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-11"
+      "kind": "breaking",
+      "title": "Claude Code 2.1.347 : CLAUDE_CONFIG_DIR isole la config, xargs sort des règles Bash",
+      "summary": "Deux changements cassants : quand CLAUDE_CONFIG_DIR est défini, les instructions de ~/.claude ne sont plus chargées, et une règle d'autorisation comme Bash(rm *) ne couvre plus les commandes lancées via xargs. La version ajoute aussi un garde-fou qui refuse un rm sur le dossier home, le disque entier ou un dossier système racine (macOS, Linux, WSL), une invite pour autoriser une action bloquée par le mode auto, /eval-builder (bêta) pour tester /code-review sur d'anciennes PR, et /desktop.",
+      "whyItMatters": "Si tu utilises un CLAUDE_CONFIG_DIR dédié ou des règles Bash permissives, vérifie que tes instructions globales et tes autorisations s'appliquent encore comme avant.",
+      "source": "github.com",
+      "url": "https://github.com/anthropics/claude-code/releases",
+      "publishedAt": "2026-12-14"
     },
     {
-      "category": "cloud",
-      "tech": "Supabase",
+      "category": "ia",
+      "tech": "DeepSeek",
       "kind": "release",
-      "title": "Le provider Terraform Supabase passe en bêta, maintenu par l'équipe SDK",
-      "summary": "Le provider Terraform de Supabase est désormais officiellement maintenu par l'équipe SDK de Supabase et passe en bêta. La version 1.12.0 est la première release de fonctionnalités sous cette nouvelle responsabilité, et les configurations existantes continuent de fonctionner sans modification.",
-      "whyItMatters": "Pour tes side projects sur Supabase, décrire projets et réglages en Terraform devient une option plus sérieuse, et c'est le genre d'infra-as-code qu'on attend d'un profil backend senior.",
-      "source": "supabase.com",
-      "url": "https://supabase.com/changelog/supabase-terraform-provider-beta",
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "category": "cloud",
-      "tech": "Cloudflare",
-      "kind": "release",
-      "title": "Règles Cloudflare : nouveau champ pour le groupe d'échange de clés TLS du client",
-      "summary": "Le champ cf.tls_client_key_exchange_group expose dans les Rulesets le groupe TLS négocié avec le client, par exemple l'hybride post-quantique X25519MLKEM768. Cloudflare fournit un exemple de règle WAF qui bloque les requêtes vers /login qui n'utilisent pas ce groupe.",
-      "whyItMatters": "Tu peux mesurer quelle part du trafic de ryan-pina.dev arrive déjà en post-quantique, sans toucher au code du Worker.",
+      "title": "DeepSeek V4.1 Flash 1214 disponible sur Workers AI, même prix que 1017",
+      "summary": "Cloudflare publie @cf/deepseek-ai/deepseek-v4.1-flash-1214, un MoE multimodal de 552B paramètres (8B actifs en prefill, 16B en décodage) avec 1M de tokens de contexte. Les scores progressent nettement sur les tâches d'agent de code (Terminal-Bench 4.1 de 39,2 à 61,1) et de computer use, au même tarif que 1017 (0,30 $ / 1,20 $ par million de tokens en entrée / sortie). Le 28 décembre, l'identifiant 1017 sera automatiquement redirigé vers 1214, avec le raisonnement activé par défaut en effort high.",
+      "whyItMatters": "Un modèle de code bon marché appelable directement depuis un Worker, mais si tu épingles 1017 quelque part, son comportement changera le 28 décembre.",
       "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/",
-      "publishedAt": "2026-12-11"
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/",
+      "publishedAt": "2026-12-14"
     },
     {
-      "category": "jobs",
-      "tech": "Toronto",
+      "category": "cloud",
+      "tech": "Render",
+      "kind": "release",
+      "title": "Render MCP peut interroger les bases Postgres protégées par des règles IP",
+      "summary": "Les requêtes en lecture seule du serveur MCP de Render fonctionnent désormais sur les bases Render Postgres qui ont des règles d'IP entrantes, qui bloquaient auparavant l'accès. Si une requête est refusée, il suffit d'ajouter les adresses IP indiquées par le serveur aux règles de la base. Render a aussi publié le CLI v2.44.0 et de nouvelles versions des SDK Python (1.15.0) et TypeScript (1.16.0).",
+      "whyItMatters": "Tu peux laisser Claude inspecter une base Render verrouillée par IP sans ouvrir l'accès à tout Internet.",
+      "source": "render.com",
+      "url": "https://render.com/changelog/query-render-postgres-databases-with-inbound-ip-rules-via-render-mcp",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "category": "back",
+      "tech": "Go",
       "kind": "article",
-      "title": "140 postes IA ouverts à Toronto, Stripe en tête avec 30 offres",
-      "summary": "Selon un relevé des pages carrières au 11 décembre, 140 postes liés à l'IA sont ouverts à Toronto. Les plus gros recruteurs sont Stripe (30), Cohere (18), Rippling (16), Zip (16) et Databricks (12). L'ingénierie représente 64 postes, loin devant les ventes (37) ; le relevé ne détaille pas la part backend.",
-      "whyItMatters": "Stripe, Rippling et Databricks recrutent des ingénieurs à Toronto en ce moment : des cibles à garder dans ta liste pour mars 2027, où le backend Go est très présent.",
-      "source": "fourweekmba.com",
-      "url": "https://fourweekmba.com/ai-140-open-ai-jobs-in-toronto-stripe-has-30/",
-      "publishedAt": "2026-12-11"
+      "title": "L'équipe Go fixe ses règles pour les contributions assistées par LLM",
+      "summary": "Les CL envoyées à Go ont plus que doublé en un an, et les contributions « occasionnelles » ont triplé alors que leur taux d'acceptation est tombé à environ 30 %. Nouvelles règles : relire soi-même tout ce qu'on soumet, pouvoir expliquer chaque ligne, ne jamais lister une IA comme co-auteur, rédiger à la main le résumé des CL et étiqueter clairement les brouillons non relus. Les contributions non conformes peuvent être fermées sans revue, et l'équipe étudie un AGENTS.md pour expliquer ses attentes aux LLM.",
+      "whyItMatters": "Si tu veux contribuer à Go ou à son écosystème pour étoffer ton profil Go senior, ce sont désormais les règles du jeu, et une bonne grille pour tes propres revues de code assistées par IA.",
+      "source": "go.dev",
+      "url": "https://go.dev/blog/llm-era",
+      "publishedAt": "2026-12-14"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Cloudflare Quicksilver : distribuer la configuration à toute la planète en quelques secondes",
-      "summary": "Problème : Kyoto Tycoon, qui stockait la config de tout le réseau, voyait sa latence de lecture p99 passer de 9 à 154 ms dès qu'un seul écrivain était actif, se corrompait sans fsync et coûtait environ 48 h de SRE par semaine. Design : Quicksilver stocke tout dans LMDB (lectures rapides, snapshots cohérents, résistant aux crashs) et réplique un journal à numéros de séquence croissants en arbre, des nœuds maîtres vers les nœuds edge, ce qui rend les trous détectables ; les écritures sont regroupées par fenêtres de 500 ms. Résultat : environ 2 500 milliards de lectures par jour et un p99 DNS divisé par cent. Compromis : un point d'écriture unique et un moteur optimisé pour la lecture, acceptables parce que la config change rarement mais est lue en permanence.",
-      "whyItMatters": "À retenir : quand les lectures dominent, un journal séquencé et une seule source d'écriture valent mieux qu'un consensus distribué, un argument solide pour tes designs Go en entretien.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/",
-      "publishedAt": "2020-03-30"
+      "title": "Slack : mettre Kafka devant Redis pour sauver la file de jobs",
+      "summary": "La file de jobs de Slack reposait sur Redis : quand Redis a atteint sa limite mémoire pendant un incident base de données, plus aucun job ne pouvait être ni ajouté ni retiré, et tout est resté bloqué jusqu'à une intervention manuelle. Plutôt que de remplacer Redis, l'équipe a placé Kafka devant comme tampon durable, avec deux services Go sans état : Kafkagate (HTTP vers Kafka) et JQRelay (Kafka vers Redis, un relais par topic garanti par un verrou Consul, offsets validés seulement après l'écriture dans Redis). Le compromis clé : Kafkagate n'attend que l'accusé du leader, pour une latence faible au prix d'un petit risque de perte si un broker tombe avant réplication. La migration s'est faite sans bascule brutale : double écriture, comptage des jobs à chaque étape et canaris toutes les minutes sur chaque partition.",
+      "whyItMatters": "À retenir pour tes backends Go : un buffer durable devant une ressource fragile transforme une panne bloquante en simple retard, et une migration en double écriture avec contrôles de cohérence évite le big bang.",
+      "source": "slack.engineering",
+      "url": "https://slack.engineering/scaling-slacks-job-queue/",
+      "publishedAt": "2017-12-06"
     }
   ]
 }

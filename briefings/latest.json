@@ -1,68 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-15",
-  "generatedAt": "2026-12-15T06:55:00-05:00",
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T07:20:00-05:00",
   "readingTime": 3,
   "headlines": [
-    "Claude Code 2.1.347 : deux changements cassants, garde-fou anti-rm",
-    "DeepSeek V4.1 Flash 1214 sur Workers AI, alias auto le 28 déc.",
-    "Go encadre les contributions écrites avec des LLM"
+    "Next.js 16.5.2 / 15.5.31 : 8 failles corrigées, à appliquer",
+    "Claude Code 2.1.348 : MEMORY.md n'est plus une consigne stricte",
+    "Supabase saute les déploiements Edge Functions inchangés"
   ],
   "items": [
     {
-      "category": "ia",
-      "tech": "Claude Code",
-      "kind": "breaking",
-      "title": "Claude Code 2.1.347 : CLAUDE_CONFIG_DIR isole la config, xargs sort des règles Bash",
-      "summary": "Deux changements cassants : quand CLAUDE_CONFIG_DIR est défini, les instructions de ~/.claude ne sont plus chargées, et une règle d'autorisation comme Bash(rm *) ne couvre plus les commandes lancées via xargs. La version ajoute aussi un garde-fou qui refuse un rm sur le dossier home, le disque entier ou un dossier système racine (macOS, Linux, WSL), une invite pour autoriser une action bloquée par le mode auto, /eval-builder (bêta) pour tester /code-review sur d'anciennes PR, et /desktop.",
-      "whyItMatters": "Si tu utilises un CLAUDE_CONFIG_DIR dédié ou des règles Bash permissives, vérifie que tes instructions globales et tes autorisations s'appliquent encore comme avant.",
-      "source": "github.com",
-      "url": "https://github.com/anthropics/claude-code/releases",
-      "publishedAt": "2026-12-14"
+      "category": "front",
+      "tech": "Next.js",
+      "kind": "security",
+      "title": "Next.js 16.5.2 et 15.5.31 corrigent huit vulnérabilités, dont cinq hautes",
+      "summary": "La release de sécurité de décembre corrige notamment une fuite d'identifiants plateforme via des chaînes de redirections de Server Actions (App Router), l'exposition des clés de chiffrement des Server Actions quand distDir est mal placé, plusieurs dénis de service (HEAD sur les Route Handlers en streaming, optimisation d'images en self-hosted, TIFF piégé) et un contournement d'autorisation dans le middleware via des paramètres de requête dupliqués. Les versions 13.0 à 16.5.1 sont touchées selon les failles ; 13.x et 14.x ne reçoivent aucun correctif et doivent passer en 15 ou 16. La recommandation officielle : ne pas faire reposer le contrôle d'accès uniquement sur le middleware.",
+      "whyItMatters": "Midbec tourne sur Next.js : vérifie la version, passe en 16.5.2 ou 15.5.31 et assure-toi que les droits sont aussi vérifiés côté route ou API Go, pas seulement dans le middleware.",
+      "source": "nextjs.org",
+      "url": "https://nextjs.org/blog/december-2026-security-release",
+      "publishedAt": "2026-12-15"
     },
     {
       "category": "ia",
-      "tech": "DeepSeek",
+      "tech": "Claude Code",
       "kind": "release",
-      "title": "DeepSeek V4.1 Flash 1214 disponible sur Workers AI, même prix que 1017",
-      "summary": "Cloudflare publie @cf/deepseek-ai/deepseek-v4.1-flash-1214, un MoE multimodal de 552B paramètres (8B actifs en prefill, 16B en décodage) avec 1M de tokens de contexte. Les scores progressent nettement sur les tâches d'agent de code (Terminal-Bench 4.1 de 39,2 à 61,1) et de computer use, au même tarif que 1017 (0,30 $ / 1,20 $ par million de tokens en entrée / sortie). Le 28 décembre, l'identifiant 1017 sera automatiquement redirigé vers 1214, avec le raisonnement activé par défaut en effort high.",
-      "whyItMatters": "Un modèle de code bon marché appelable directement depuis un Worker, mais si tu épingles 1017 quelque part, son comportement changera le 28 décembre.",
-      "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/",
+      "title": "Claude Code 2.1.348 : MEMORY.md devient indicatif, /code-review masque les détails mineurs",
+      "summary": "La mémoire automatique ne présente plus MEMORY.md comme des instructions à suivre à la lettre : les règles strictes doivent aller dans CLAUDE.md. Sur Opus 5.5 et Fable sous l'effort max, /code-review cache désormais les remarques mineures sauf avec --include-nits ou --include-pre-existing. Les hooks UserPromptSubmit reçoivent les pièces jointes du prompt, et les changements cassants de la version concernent surtout les runners auto-hébergés (lectures git sans confiance de l'espace de travail).",
+      "whyItMatters": "Si tu as mis des règles impératives dans MEMORY.md, déplace-les dans CLAUDE.md, et ajoute --include-nits si tu veux des revues exhaustives.",
+      "source": "code.claude.com",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "category": "cloud",
+      "tech": "Supabase",
+      "kind": "release",
+      "title": "Edge Functions : les déploiements sans changement de source sont ignorés",
+      "summary": "L'endpoint /deploy de la Management API compare maintenant la source avant de rebundler et s'arrête si rien n'a changé ; un nouveau champ source_sha256 remplace ezbr_sha256 pour détecter les changements. Conséquence : les imports non épinglés (par exemple npm:@supabase/server sans version) gardent les dépendances du dernier bundle. Pour forcer une reconstruction, il faut ajouter ?forceBundle=true.",
+      "whyItMatters": "Sur tes side projects Supabase, épingle les versions de tes imports dans les Edge Functions, sinon un redeploy ne récupérera plus les mises à jour de dépendances.",
+      "source": "supabase.com",
+      "url": "https://supabase.com/changelog/edge-functions-skip-unchanged-deploys",
       "publishedAt": "2026-12-14"
     },
     {
       "category": "cloud",
-      "tech": "Render",
+      "tech": "Cloudflare",
       "kind": "release",
-      "title": "Render MCP peut interroger les bases Postgres protégées par des règles IP",
-      "summary": "Les requêtes en lecture seule du serveur MCP de Render fonctionnent désormais sur les bases Render Postgres qui ont des règles d'IP entrantes, qui bloquaient auparavant l'accès. Si une requête est refusée, il suffit d'ajouter les adresses IP indiquées par le serveur aux règles de la base. Render a aussi publié le CLI v2.44.0 et de nouvelles versions des SDK Python (1.15.0) et TypeScript (1.16.0).",
-      "whyItMatters": "Tu peux laisser Claude inspecter une base Render verrouillée par IP sans ouvrir l'accès à tout Internet.",
-      "source": "render.com",
-      "url": "https://render.com/changelog/query-render-postgres-databases-with-inbound-ip-rules-via-render-mcp",
-      "publishedAt": "2026-12-14"
-    },
-    {
-      "category": "back",
-      "tech": "Go",
-      "kind": "article",
-      "title": "L'équipe Go fixe ses règles pour les contributions assistées par LLM",
-      "summary": "Les CL envoyées à Go ont plus que doublé en un an, et les contributions « occasionnelles » ont triplé alors que leur taux d'acceptation est tombé à environ 30 %. Nouvelles règles : relire soi-même tout ce qu'on soumet, pouvoir expliquer chaque ligne, ne jamais lister une IA comme co-auteur, rédiger à la main le résumé des CL et étiqueter clairement les brouillons non relus. Les contributions non conformes peuvent être fermées sans revue, et l'équipe étudie un AGENTS.md pour expliquer ses attentes aux LLM.",
-      "whyItMatters": "Si tu veux contribuer à Go ou à son écosystème pour étoffer ton profil Go senior, ce sont désormais les règles du jeu, et une bonne grille pour tes propres revues de code assistées par IA.",
-      "source": "go.dev",
-      "url": "https://go.dev/blog/llm-era",
-      "publishedAt": "2026-12-14"
+      "title": "Workers : détecter si un client utilise un TLS post-quantique",
+      "summary": "Cloudflare ajoute request.cf.tlsClientKeyExchangeGroup, qui indique le groupe d'échange de clés TLS négocié par le client. Un Worker s'exécute après le handshake : il peut adapter sa réponse ou journaliser, mais pas forcer une connexion post-quantique, qui se règle dans les paramètres de la zone.",
+      "whyItMatters": "Un moyen simple de mesurer la part de visiteurs en TLS post-quantique sur ryan-pina.dev sans rien changer à l'infra.",
+      "source": "developers.cloudflare.com",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/",
+      "publishedAt": "2026-12-15"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Slack : mettre Kafka devant Redis pour sauver la file de jobs",
-      "summary": "La file de jobs de Slack reposait sur Redis : quand Redis a atteint sa limite mémoire pendant un incident base de données, plus aucun job ne pouvait être ni ajouté ni retiré, et tout est resté bloqué jusqu'à une intervention manuelle. Plutôt que de remplacer Redis, l'équipe a placé Kafka devant comme tampon durable, avec deux services Go sans état : Kafkagate (HTTP vers Kafka) et JQRelay (Kafka vers Redis, un relais par topic garanti par un verrou Consul, offsets validés seulement après l'écriture dans Redis). Le compromis clé : Kafkagate n'attend que l'accusé du leader, pour une latence faible au prix d'un petit risque de perte si un broker tombe avant réplication. La migration s'est faite sans bascule brutale : double écriture, comptage des jobs à chaque étape et canaris toutes les minutes sur chaque partition.",
-      "whyItMatters": "À retenir pour tes backends Go : un buffer durable devant une ressource fragile transforme une panne bloquante en simple retard, et une migration en double écriture avec contrôles de cohérence évite le big bang.",
-      "source": "slack.engineering",
-      "url": "https://slack.engineering/scaling-slacks-job-queue/",
-      "publishedAt": "2017-12-06"
+      "title": "Notion : sharder un Postgres monolithique en 480 shards logiques",
+      "summary": "La base Postgres unique de Notion saturait : pics CPU, VACUUM bloqué et risque de wraparound des identifiants de transaction. L'équipe a choisi un sharding applicatif par workspace ID, avec 480 shards logiques (des schémas Postgres) répartis sur 32 bases physiques, 480 ayant beaucoup de diviseurs pour grossir par paliers (32, 40, 48 hôtes). La migration s'est faite en double écriture via une table d'audit, backfill de trois jours, vérification par échantillonnage et lectures fantômes comparées, puis une bascule de cinq minutes. Le compromis clé : avoir attendu trop longtemps a rendu le backfill coûteux et imposé une courte coupure.",
+      "whyItMatters": "À retenir pour tes backends Go sur Postgres : choisis tôt une clé de partition alignée sur tes requêtes (tenant, club, workspace), et prévois toujours double écriture plus vérification indépendante avant une bascule.",
+      "source": "notion.com",
+      "url": "https://notion.com/blog/sharding-postgres-at-notion",
+      "publishedAt": "2021-10-06"
     }
   ]
 }

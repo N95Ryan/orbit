@@ -1,68 +1,90 @@
 {
   "version": 2,
-  "date": "2026-12-16",
-  "generatedAt": "2026-12-16T07:20:00-05:00",
-  "readingTime": 3,
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T07:00:00-05:00",
+  "readingTime": 4,
   "headlines": [
-    "Next.js 16.5.2 / 15.5.31 : 8 failles corrigées, à appliquer",
-    "Claude Code 2.1.348 : MEMORY.md n'est plus une consigne stricte",
-    "Supabase saute les déploiements Edge Functions inchangés"
+    "Claude Code 2.1.349 : git status/diff/log demandent confirmation",
+    "Cloudflare Workers : appeler AWS ou Anthropic sans clé API stockée",
+    "DeepSeek V4.1-Flash-1214 : computer use et appels d'outils parallèles"
   ],
   "items": [
     {
-      "category": "front",
-      "tech": "Next.js",
+      "category": "cloud",
+      "tech": "Docker",
       "kind": "security",
-      "title": "Next.js 16.5.2 et 15.5.31 corrigent huit vulnérabilités, dont cinq hautes",
-      "summary": "La release de sécurité de décembre corrige notamment une fuite d'identifiants plateforme via des chaînes de redirections de Server Actions (App Router), l'exposition des clés de chiffrement des Server Actions quand distDir est mal placé, plusieurs dénis de service (HEAD sur les Route Handlers en streaming, optimisation d'images en self-hosted, TIFF piégé) et un contournement d'autorisation dans le middleware via des paramètres de requête dupliqués. Les versions 13.0 à 16.5.1 sont touchées selon les failles ; 13.x et 14.x ne reçoivent aucun correctif et doivent passer en 15 ou 16. La recommandation officielle : ne pas faire reposer le contrôle d'accès uniquement sur le middleware.",
-      "whyItMatters": "Midbec tourne sur Next.js : vérifie la version, passe en 16.5.2 ou 15.5.31 et assure-toi que les droits sont aussi vérifiés côté route ou API Go, pas seulement dans le middleware.",
-      "source": "nextjs.org",
-      "url": "https://nextjs.org/blog/december-2026-security-release",
+      "title": "Docker Desktop 4.103 corrige une fuite de périphériques VM avec Enhanced Container Isolation",
+      "summary": "La 4.103.0 corrige CVE-2026-152995 : avec Enhanced Container Isolation activé, des nœuds de périphériques sensibles de la VM sous /dev étaient accessibles aux processus non privilégiés des conteneurs. La version embarque aussi Docker Engine 29.10.2, une interface rafraîchie, et retire le backend d'inférence Diffusers de Model Runner.",
+      "whyItMatters": "Impact limité si tu n'utilises pas ECI, mais c'est une mise à jour sans risque à faire sur ta machine de dev.",
+      "source": "docs.docker.com",
+      "url": "https://docs.docker.com/desktop/release-notes/",
       "publishedAt": "2026-12-15"
     },
     {
       "category": "ia",
       "tech": "Claude Code",
-      "kind": "release",
-      "title": "Claude Code 2.1.348 : MEMORY.md devient indicatif, /code-review masque les détails mineurs",
-      "summary": "La mémoire automatique ne présente plus MEMORY.md comme des instructions à suivre à la lettre : les règles strictes doivent aller dans CLAUDE.md. Sur Opus 5.5 et Fable sous l'effort max, /code-review cache désormais les remarques mineures sauf avec --include-nits ou --include-pre-existing. Les hooks UserPromptSubmit reçoivent les pièces jointes du prompt, et les changements cassants de la version concernent surtout les runners auto-hébergés (lectures git sans confiance de l'espace de travail).",
-      "whyItMatters": "Si tu as mis des règles impératives dans MEMORY.md, déplace-les dans CLAUDE.md, et ajoute --include-nits si tu veux des revues exhaustives.",
+      "kind": "breaking",
+      "title": "Claude Code 2.1.349 : git en lecture demande confirmation, sandbox plus stricte",
+      "summary": "git status, diff et log demandent désormais une confirmation, sauf en mode auto où le dossier racine du dépôt doit être approuvé. En sandbox sur macOS et Linux, les fichiers de démarrage du shell tournent dans un dossier vide : les alias et fonctions propres au projet ne se chargent plus, et une commande vers un site non autorisé échoue tout de suite avec une demande après le tour. La limite de sous-agents simultanés passe de 20 à 64, et les plugins non installés listés dans enabledPlugins ne sont plus chargés automatiquement.",
+      "whyItMatters": "Si tes workflows Claude Code s'appuient sur des alias de projet ou sur git en lecture sans interruption, attends-toi à des confirmations en plus et approuve tes dépôts pour le mode auto.",
       "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-15"
-    },
-    {
-      "category": "cloud",
-      "tech": "Supabase",
-      "kind": "release",
-      "title": "Edge Functions : les déploiements sans changement de source sont ignorés",
-      "summary": "L'endpoint /deploy de la Management API compare maintenant la source avant de rebundler et s'arrête si rien n'a changé ; un nouveau champ source_sha256 remplace ezbr_sha256 pour détecter les changements. Conséquence : les imports non épinglés (par exemple npm:@supabase/server sans version) gardent les dépendances du dernier bundle. Pour forcer une reconstruction, il faut ajouter ?forceBundle=true.",
-      "whyItMatters": "Sur tes side projects Supabase, épingle les versions de tes imports dans les Edge Functions, sinon un redeploy ne récupérera plus les mises à jour de dépendances.",
-      "source": "supabase.com",
-      "url": "https://supabase.com/changelog/edge-functions-skip-unchanged-deploys",
-      "publishedAt": "2026-12-14"
+      "url": "https://code.claude.com/docs/en/changelog.md",
+      "publishedAt": "2026-12-16"
     },
     {
       "category": "cloud",
       "tech": "Cloudflare",
       "kind": "release",
-      "title": "Workers : détecter si un client utilise un TLS post-quantique",
-      "summary": "Cloudflare ajoute request.cf.tlsClientKeyExchangeGroup, qui indique le groupe d'échange de clés TLS négocié par le client. Un Worker s'exécute après le handshake : il peut adapter sa réponse ou journaliser, mais pas forcer une connexion post-quantique, qui se règle dans les paramètres de la zone.",
-      "whyItMatters": "Un moyen simple de mesurer la part de visiteurs en TLS post-quantique sur ryan-pina.dev sans rien changer à l'infra.",
+      "title": "Workers : des bindings d'identité fédérée pour appeler AWS, GCP, Anthropic et OpenAI sans secret",
+      "summary": "En bêta, le binding federated_credentials permet à un Worker d'appeler ces fournisseurs via env.<BINDING>.fetch() : Cloudflare signe un JWT OIDC, l'échange contre des identifiants courts et relaie la requête, sans que le code du Worker voie jamais le jeton. Les hôtes sont en liste blanche et les endpoints qui fabriquent des identifiants (AWS STS, GCP IAM Credentials) sont bloqués. Pour d'autres fournisseurs OIDC, un binding oidc_tokens séparé fournit les JWT via getToken().",
+      "whyItMatters": "Si tu ajoutes un jour un appel à l'API Anthropic depuis un Worker (portfolio ou LYVATH), tu peux te passer d'une clé API longue durée dans les secrets.",
       "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-federated-credential-bindings/",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "category": "ia",
+      "tech": "DeepSeek",
+      "kind": "release",
+      "title": "DeepSeek V4.1-Flash-1214 : meilleur computer use et appels d'outils parallèles",
+      "summary": "DeepSeek a mis à jour V4.1-Flash, entraîné conjointement sur GPU NVIDIA et puces Huawei Ascend 950DT. Le modèle progresse en computer use (lecture d'écran et enchaînement d'actions via des frameworks d'agents comme Claude Code ou Codex) et gère les appels d'outils en parallèle. Les poids sont publiés sur Hugging Face et ModelScope, et le site, l'app et l'API basculent sur cette version sans changement de tarif.",
+      "whyItMatters": "Une alternative open-weight bon marché à garder en tête pour des tâches d'agent simples, sans changer d'intégration côté API.",
+      "source": "technode.com",
+      "url": "https://technode.com/2026/12/15/deepseek-updates-v4-1-flash-trained-jointly-on-nvidia-and-huawei-ascend-chips",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "category": "cloud",
+      "tech": "Render",
+      "kind": "release",
+      "title": "Le MCP Render peut interroger les bases Postgres protégées par règles IP",
+      "summary": "Le serveur MCP de Render peut maintenant lancer des requêtes en lecture seule sur des bases Render Postgres qui ont des règles d'IP entrantes, ce qui était bloqué jusqu'ici. Si une requête est refusée, il faut ajouter à la base les adresses IP indiquées par le serveur.",
+      "whyItMatters": "Pratique pour inspecter une base Render depuis Claude sans ouvrir l'accès à tout Internet.",
+      "source": "render.com",
+      "url": "https://render.com/changelog/query-render-postgres-databases-with-inbound-ip-rules-via-render-mcp",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "category": "hardware",
+      "tech": "Stockage",
+      "kind": "article",
+      "title": "Backblaze Q3 2026 : taux de panne annualisé à 1,30 % sur près de 370 000 disques",
+      "summary": "Les statistiques du troisième trimestre donnent un AFR de 1,30 % sur 369 682 disques. Par tranche : 2,70 % pour les 12 To et moins, 0,89 % pour les 14 à 18 To et 0,94 % pour les 20 To et plus. Seul le Seagate ST12000NM0007 (12 To, près de sept ans d'âge) dépasse le seuil d'anomalie, et 96 % des nouveaux disques déployés font plus de 20 To.",
+      "whyItMatters": "Pour Nimbus, les disques récents de grande capacité restent les plus fiables, et un disque de 12 To vieillissant mérite une surveillance SMART plus serrée.",
+      "source": "journalarta.com",
+      "url": "https://journalarta.com/en/2026/12/15/backblaze-q3-drive-stats-new-drives-20tb-software/",
       "publishedAt": "2026-12-15"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Notion : sharder un Postgres monolithique en 480 shards logiques",
-      "summary": "La base Postgres unique de Notion saturait : pics CPU, VACUUM bloqué et risque de wraparound des identifiants de transaction. L'équipe a choisi un sharding applicatif par workspace ID, avec 480 shards logiques (des schémas Postgres) répartis sur 32 bases physiques, 480 ayant beaucoup de diviseurs pour grossir par paliers (32, 40, 48 hôtes). La migration s'est faite en double écriture via une table d'audit, backfill de trois jours, vérification par échantillonnage et lectures fantômes comparées, puis une bascule de cinq minutes. Le compromis clé : avoir attendu trop longtemps a rendu le backfill coûteux et imposé une courte coupure.",
-      "whyItMatters": "À retenir pour tes backends Go sur Postgres : choisis tôt une clé de partition alignée sur tes requêtes (tenant, club, workspace), et prévois toujours double écriture plus vérification indépendante avant une bascule.",
-      "source": "notion.com",
-      "url": "https://notion.com/blog/sharding-postgres-at-notion",
-      "publishedAt": "2021-10-06"
+      "title": "Amazon Builders' Library : timeouts, retries et backoff avec jitter",
+      "summary": "Marc Brooker explique comment Amazon évite que les retries transforment une panne partielle en effondrement. Les timeouts se fixent à partir des percentiles de latence du service appelé (par exemple p99.9 pour accepter 0,1 % de faux timeouts). Les retries empilés sur plusieurs couches s'amplifient : trois tentatives sur cinq couches donnent 243 fois la charge sur la base, d'où la règle de ne réessayer qu'à un seul niveau, avec un token bucket local qui plafonne le débit de retries. Le compromis : backoff exponentiel plafonné plus jitter pour désynchroniser les clients, mais uniquement sur des appels idempotents.",
+      "whyItMatters": "Dans tes clients HTTP Go, mets toujours un context.WithTimeout calibré sur la latence réelle, ne réessaie qu'à une couche avec backoff et jitter, et uniquement sur des opérations idempotentes.",
+      "source": "aws.amazon.com",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter",
+      "publishedAt": "2019-12-05"
     }
   ]
 }

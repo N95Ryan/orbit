@@ -1,90 +1,57 @@
 {
   "version": 2,
-  "date": "2026-12-17",
-  "generatedAt": "2026-12-17T07:00:00-05:00",
-  "readingTime": 4,
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T07:01:05-05:00",
+  "readingTime": 3,
   "headlines": [
-    "Claude Code 2.1.349 : git status/diff/log demandent confirmation",
-    "Cloudflare Workers : appeler AWS ou Anthropic sans clé API stockée",
-    "DeepSeek V4.1-Flash-1214 : computer use et appels d'outils parallèles"
+    "Claude Code 2.1.352 : règles proxy à adapter avant le 5 janvier",
+    "TypeScript 7.1 stable : plus rapide, types conditionnels plus stricts",
+    "GitHub : relancer un job Actions depuis l'aperçu de la PR"
   ],
   "items": [
-    {
-      "category": "cloud",
-      "tech": "Docker",
-      "kind": "security",
-      "title": "Docker Desktop 4.103 corrige une fuite de périphériques VM avec Enhanced Container Isolation",
-      "summary": "La 4.103.0 corrige CVE-2026-152995 : avec Enhanced Container Isolation activé, des nœuds de périphériques sensibles de la VM sous /dev étaient accessibles aux processus non privilégiés des conteneurs. La version embarque aussi Docker Engine 29.10.2, une interface rafraîchie, et retire le backend d'inférence Diffusers de Model Runner.",
-      "whyItMatters": "Impact limité si tu n'utilises pas ECI, mais c'est une mise à jour sans risque à faire sur ta machine de dev.",
-      "source": "docs.docker.com",
-      "url": "https://docs.docker.com/desktop/release-notes/",
-      "publishedAt": "2026-12-15"
-    },
     {
       "category": "ia",
       "tech": "Claude Code",
       "kind": "breaking",
-      "title": "Claude Code 2.1.349 : git en lecture demande confirmation, sandbox plus stricte",
-      "summary": "git status, diff et log demandent désormais une confirmation, sauf en mode auto où le dossier racine du dépôt doit être approuvé. En sandbox sur macOS et Linux, les fichiers de démarrage du shell tournent dans un dossier vide : les alias et fonctions propres au projet ne se chargent plus, et une commande vers un site non autorisé échoue tout de suite avec une demande après le tour. La limite de sous-agents simultanés passe de 20 à 64, et les plugins non installés listés dans enabledPlugins ne sont plus chargés automatiquement.",
-      "whyItMatters": "Si tes workflows Claude Code s'appuient sur des alias de projet ou sur git en lecture sans interruption, attends-toi à des confirmations en plus et approuve tes dépôts pour le mode auto.",
+      "title": "Claude Code 2.1.352 : nouveaux chemins d'API derrière un proxy, mode auto plus strict",
+      "summary": "Les abonnements Pro, Max et Ultra configurés avec un certificat ou des réglages TLS personnalisés envoient désormais certaines requêtes vers des chemins sous /v1/messages/ : les règles de proxy doivent matcher le préfixe /v1/messages, et ce sera le cas pour tous les abonnements payants derrière un proxy ou une CA custom à partir du 5 janvier 2027. Le mode auto bloque maintenant une suppression récursive signalée par son contrôle de sécurité, même si une règle ask la couvre. /code-review masque les remarques mineures sur Opus 5.5 et Fable sous l'effort max (--include-nits pour les revoir), et la connexion XAA expérimentale pour les serveurs MCP est retirée au profit de l'OAuth classique.",
+      "whyItMatters": "Si tu utilises Claude Code derrière un proxy d'entreprise chez Midbec, vérifie que les règles laissent passer tout /v1/messages/ avant le 5 janvier.",
       "source": "code.claude.com",
       "url": "https://code.claude.com/docs/en/changelog.md",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "category": "front",
+      "tech": "TypeScript",
+      "kind": "release",
+      "title": "TypeScript 7.1 est disponible (7.1.2 sur npm)",
+      "summary": "Première version de fonctionnalités du compilateur natif écrit en Go : import attributes dans les modules ambients (css, text, bytes), import source, target et lib es2026 stables, nouvelle API modulaire et content mappers pour des formats comme Astro, Vue ou Svelte. Les benchmarks de Microsoft annoncent des vérifications 1,2 à 2,2 fois plus rapides qu'en 7.0 et jusqu'à 49 % de mémoire en moins. Deux changements peuvent casser la compilation : les types DOM régénérés et un traitement plus strict des paramètres de type distribués dans les types conditionnels.",
+      "whyItMatters": "Mise à jour intéressante pour tes projets TanStack et ton portfolio Astro, mais lance un tsc --noEmit avant de merger à cause des types conditionnels plus stricts.",
+      "source": "devblogs.microsoft.com",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+      "publishedAt": "2026-12-17"
     },
     {
       "category": "cloud",
-      "tech": "Cloudflare",
+      "tech": "GitHub Actions",
       "kind": "release",
-      "title": "Workers : des bindings d'identité fédérée pour appeler AWS, GCP, Anthropic et OpenAI sans secret",
-      "summary": "En bêta, le binding federated_credentials permet à un Worker d'appeler ces fournisseurs via env.<BINDING>.fetch() : Cloudflare signe un JWT OIDC, l'échange contre des identifiants courts et relaie la requête, sans que le code du Worker voie jamais le jeton. Les hôtes sont en liste blanche et les endpoints qui fabriquent des identifiants (AWS STS, GCP IAM Credentials) sont bloqués. Pour d'autres fournisseurs OIDC, un binding oidc_tokens séparé fournit les JWT via getToken().",
-      "whyItMatters": "Si tu ajoutes un jour un appel à l'API Anthropic depuis un Worker (portfolio ou LYVATH), tu peux te passer d'une clé API longue durée dans les secrets.",
-      "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-federated-credential-bindings/",
-      "publishedAt": "2026-12-16"
-    },
-    {
-      "category": "ia",
-      "tech": "DeepSeek",
-      "kind": "release",
-      "title": "DeepSeek V4.1-Flash-1214 : meilleur computer use et appels d'outils parallèles",
-      "summary": "DeepSeek a mis à jour V4.1-Flash, entraîné conjointement sur GPU NVIDIA et puces Huawei Ascend 950DT. Le modèle progresse en computer use (lecture d'écran et enchaînement d'actions via des frameworks d'agents comme Claude Code ou Codex) et gère les appels d'outils en parallèle. Les poids sont publiés sur Hugging Face et ModelScope, et le site, l'app et l'API basculent sur cette version sans changement de tarif.",
-      "whyItMatters": "Une alternative open-weight bon marché à garder en tête pour des tâches d'agent simples, sans changer d'intégration côté API.",
-      "source": "technode.com",
-      "url": "https://technode.com/2026/12/15/deepseek-updates-v4-1-flash-trained-jointly-on-nvidia-and-huawei-ascend-chips",
-      "publishedAt": "2026-12-15"
-    },
-    {
-      "category": "cloud",
-      "tech": "Render",
-      "kind": "release",
-      "title": "Le MCP Render peut interroger les bases Postgres protégées par règles IP",
-      "summary": "Le serveur MCP de Render peut maintenant lancer des requêtes en lecture seule sur des bases Render Postgres qui ont des règles d'IP entrantes, ce qui était bloqué jusqu'ici. Si une requête est refusée, il faut ajouter à la base les adresses IP indiquées par le serveur.",
-      "whyItMatters": "Pratique pour inspecter une base Render depuis Claude sans ouvrir l'accès à tout Internet.",
-      "source": "render.com",
-      "url": "https://render.com/changelog/query-render-postgres-databases-with-inbound-ip-rules-via-render-mcp",
-      "publishedAt": "2026-12-14"
-    },
-    {
-      "category": "hardware",
-      "tech": "Stockage",
-      "kind": "article",
-      "title": "Backblaze Q3 2026 : taux de panne annualisé à 1,30 % sur près de 370 000 disques",
-      "summary": "Les statistiques du troisième trimestre donnent un AFR de 1,30 % sur 369 682 disques. Par tranche : 2,70 % pour les 12 To et moins, 0,89 % pour les 14 à 18 To et 0,94 % pour les 20 To et plus. Seul le Seagate ST12000NM0007 (12 To, près de sept ans d'âge) dépasse le seuil d'anomalie, et 96 % des nouveaux disques déployés font plus de 20 To.",
-      "whyItMatters": "Pour Nimbus, les disques récents de grande capacité restent les plus fiables, et un disque de 12 To vieillissant mérite une surveillance SMART plus serrée.",
-      "source": "journalarta.com",
-      "url": "https://journalarta.com/en/2026/12/15/backblaze-q3-drive-stats-new-drives-20tb-software/",
-      "publishedAt": "2026-12-15"
+      "title": "Relancer un job Actions en échec directement depuis l'aperçu de la PR",
+      "summary": "En préversion publique sur tous les plans, la page Overview d'une pull request permet de relancer un check GitHub Actions en échec via le menu à côté du check (Re-run job), sans ouvrir la page de détails. Il faut un accès en écriture au dépôt. La même mise à jour permet de rejeter une review depuis sa carte et corrige l'historique d'édition de la description.",
+      "whyItMatters": "Un clic de moins pour relancer un test instable sur tes dépôts perso GitHub, comme orbit.",
+      "source": "blog.github.com",
+      "url": "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
+      "publishedAt": "2026-12-17"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Amazon Builders' Library : timeouts, retries et backoff avec jitter",
-      "summary": "Marc Brooker explique comment Amazon évite que les retries transforment une panne partielle en effondrement. Les timeouts se fixent à partir des percentiles de latence du service appelé (par exemple p99.9 pour accepter 0,1 % de faux timeouts). Les retries empilés sur plusieurs couches s'amplifient : trois tentatives sur cinq couches donnent 243 fois la charge sur la base, d'où la règle de ne réessayer qu'à un seul niveau, avec un token bucket local qui plafonne le débit de retries. Le compromis : backoff exponentiel plafonné plus jitter pour désynchroniser les clients, mais uniquement sur des appels idempotents.",
-      "whyItMatters": "Dans tes clients HTTP Go, mets toujours un context.WithTimeout calibré sur la latence réelle, ne réessaie qu'à une couche avec backoff et jitter, et uniquement sur des opérations idempotentes.",
-      "source": "aws.amazon.com",
-      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter",
-      "publishedAt": "2019-12-05"
+      "title": "Notion : sharder Postgres au niveau applicatif, sans Citus ni Vitess",
+      "summary": "Le Postgres monolithique de Notion saturait : pics CPU, VACUUM qui calait et risque de wraparound des identifiants de transaction. L'équipe a choisi un sharding applicatif par workspace ID, avec 480 shards logiques (un schéma Postgres chacun) répartis sur 32 bases physiques ; 480 a beaucoup de diviseurs, ce qui permet de passer à 40 ou 48 hôtes sans redécouper. La migration s'est faite en double écriture via un journal d'audit, backfill de trois jours en comparant les versions, puis lectures « dark » sur les deux bases pour détecter les écarts avant la bascule. Le compromis : garder le contrôle total du routage dans le code applicatif, au prix d'une clé de partition à propager partout.",
+      "whyItMatters": "Dans un backend Go, choisis tôt une clé de partition qui suit tes requêtes (tenant ou organisation) et inclus-la dans tes clés primaires : retrofitter le sharding sur une base déjà saturée coûte beaucoup plus cher.",
+      "source": "notion.com",
+      "url": "https://notion.com/blog/sharding-postgres-at-notion",
+      "publishedAt": "2021-10-06"
     }
   ]
 }

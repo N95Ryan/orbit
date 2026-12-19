@@ -1,57 +1,90 @@
 {
   "version": 2,
-  "date": "2026-12-18",
-  "generatedAt": "2026-12-18T07:01:05-05:00",
-  "readingTime": 3,
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T06:59:47-05:00",
+  "readingTime": 4,
   "headlines": [
-    "Claude Code 2.1.352 : règles proxy à adapter avant le 5 janvier",
-    "TypeScript 7.1 stable : plus rapide, types conditionnels plus stricts",
-    "GitHub : relancer un job Actions depuis l'aperçu de la PR"
+    "Node.js 26.15.1 : faille critique JSON.parse, mise à jour urgente",
+    "Claude Code 2.1.353 : hooks et auth via proxy changent",
+    "Neon : les limites de dépenses peuvent suspendre tes bases"
   ],
   "items": [
+    {
+      "category": "tools",
+      "tech": "Node.js",
+      "kind": "security",
+      "title": "Node.js 26.15.1 corrige une faille critique dans JSON.parse (CVE-2026-143945)",
+      "summary": "Un JSON malformé et profondément imbriqué corrompt la mémoire dans JSON.parse() sur Node.js 26.x jusqu'à 26.15.0 et sur les alphas de Node 27. Le crash du process est garanti, et une exécution de code à distance a été démontrée sur un binaire officiel 26.15.0. Attraper la SyntaxError ne protège pas, et il n'existe aucun contournement : seule la mise à jour vers 26.15.1 corrige le problème. Node 24 et 22 ne sont pas touchés, et Cloudflare a ajouté le 18 décembre des règles WAF d'urgence qui bloquent l'exploit.",
+      "whyItMatters": "Si un de tes services, un outil de CI ou un conteneur tourne sur Node 26, passe en 26.15.1 tout de suite : n'importe quel body JSON reçu suffit à l'exploiter.",
+      "source": "nodejs.org",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "publishedAt": "2026-12-17"
+    },
     {
       "category": "ia",
       "tech": "Claude Code",
       "kind": "breaking",
-      "title": "Claude Code 2.1.352 : nouveaux chemins d'API derrière un proxy, mode auto plus strict",
-      "summary": "Les abonnements Pro, Max et Ultra configurés avec un certificat ou des réglages TLS personnalisés envoient désormais certaines requêtes vers des chemins sous /v1/messages/ : les règles de proxy doivent matcher le préfixe /v1/messages, et ce sera le cas pour tous les abonnements payants derrière un proxy ou une CA custom à partir du 5 janvier 2027. Le mode auto bloque maintenant une suppression récursive signalée par son contrôle de sécurité, même si une règle ask la couvre. /code-review masque les remarques mineures sur Opus 5.5 et Fable sous l'effort max (--include-nits pour les revoir), et la connexion XAA expérimentale pour les serveurs MCP est retirée au profit de l'OAuth classique.",
-      "whyItMatters": "Si tu utilises Claude Code derrière un proxy d'entreprise chez Midbec, vérifie que les règles laissent passer tout /v1/messages/ avant le 5 janvier.",
+      "title": "Claude Code 2.1.353 : auth via proxy, hooks et réglages changent de comportement",
+      "summary": "Avec ANTHROPIC_AUTH_TOKEN et une base URL personnalisée, l'en-tête x-api-key ne vient plus que de ANTHROPIC_API_KEY, d'apiKeyHelper ou d'un en-tête custom : un proxy peut donc renvoyer des 401. Les options disableAllHooks, disableSkillShellExecution et skipWebFetchPreflight de tes réglages utilisateur l'emportent désormais sur le .claude/settings.json d'un projet. Les hooks mcp_tool bloquent l'action quand la connexion au serveur est perdue, sauf si \"onFailure\": \"continue\" est défini. Opus 4.1 sera retiré de Bedrock le 8 janvier 2027.",
+      "whyItMatters": "Tu utilises Claude Code tous les jours : si tu passes par un proxy ou que tu as des hooks MCP, vérifie que rien ne casse après la mise à jour.",
       "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog.md",
-      "publishedAt": "2026-12-17"
+      "url": "https://code.claude.com/docs/en/changelog",
+      "publishedAt": "2026-12-18"
     },
     {
-      "category": "front",
-      "tech": "TypeScript",
-      "kind": "release",
-      "title": "TypeScript 7.1 est disponible (7.1.2 sur npm)",
-      "summary": "Première version de fonctionnalités du compilateur natif écrit en Go : import attributes dans les modules ambients (css, text, bytes), import source, target et lib es2026 stables, nouvelle API modulaire et content mappers pour des formats comme Astro, Vue ou Svelte. Les benchmarks de Microsoft annoncent des vérifications 1,2 à 2,2 fois plus rapides qu'en 7.0 et jusqu'à 49 % de mémoire en moins. Deux changements peuvent casser la compilation : les types DOM régénérés et un traitement plus strict des paramètres de type distribués dans les types conditionnels.",
-      "whyItMatters": "Mise à jour intéressante pour tes projets TanStack et ton portfolio Astro, mais lance un tsc --noEmit avant de merger à cause des types conditionnels plus stricts.",
-      "source": "devblogs.microsoft.com",
-      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
-      "publishedAt": "2026-12-17"
+      "category": "back",
+      "tech": "Rust",
+      "kind": "breaking",
+      "title": "crates.io : l'API des versions de crates change le 1er février 2027",
+      "summary": "À partir du 1er février 2027, GET /api/v1/crates/{name} ne renverra plus versions, keywords ni categories par défaut : ces champs passeront à null, et ?include=versions renverra une erreur 400. L'endpoint /versions ne renverra plus que 10 versions quand per_page est omis, et il faudra suivre meta.next_page pour paginer. cargo n'est pas concerné. Pour les données de versions, l'équipe recommande le sparse index (index.crates.io), qui n'a pas de limite de débit.",
+      "whyItMatters": "Ça ne touche que les scripts ou outils qui interrogent l'API crates.io directement, pas ton usage normal de cargo.",
+      "source": "blog.rust-lang.org",
+      "url": "https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/",
+      "publishedAt": "2026-12-18"
     },
     {
       "category": "cloud",
-      "tech": "GitHub Actions",
+      "tech": "Neon",
       "kind": "release",
-      "title": "Relancer un job Actions en échec directement depuis l'aperçu de la PR",
-      "summary": "En préversion publique sur tous les plans, la page Overview d'une pull request permet de relancer un check GitHub Actions en échec via le menu à côté du check (Re-run job), sans ouvrir la page de détails. Il faut un accès en écriture au dépôt. La même mise à jour permet de rejeter une review depuis sa carte et corrige l'historique d'édition de la description.",
-      "whyItMatters": "Un clic de moins pour relancer un test instable sur tes dépôts perso GitHub, comme orbit.",
-      "source": "blog.github.com",
-      "url": "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
-      "publishedAt": "2026-12-17"
+      "title": "Neon : les limites de dépenses peuvent maintenant suspendre tes services",
+      "summary": "Quand la facture du mois atteint la limite fixée, Neon peut maintenant suspendre automatiquement le compute Postgres, les Neon Functions et l'accès à l'Object Storage jusqu'à ce que tu relèves la limite ou que le mois se termine. Les nouvelles limites suspendent par défaut. Les notifications existantes, envoyées à 80 % et 100 %, restent de simples emails tant qu'un admin n'active pas la suspension. Neon recommande de choisir \"Only send email alerts\" pour la prod. La fonctionnalité est disponible sur les plans Launch et Scale.",
+      "whyItMatters": "Pour tes side projects sur Neon, c'est un vrai garde-fou contre une facture qui explose, à condition de ne pas l'activer sur une base qui doit rester en ligne.",
+      "source": "neon.com",
+      "url": "https://neon.com/docs/changelog/2026-12-18",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "category": "ia",
+      "tech": "OpenAI",
+      "kind": "release",
+      "title": "GPT-Live-1.2 : entrée vidéo en direct dans l'API Live",
+      "summary": "Le modèle gpt-live-1.2 accepte un flux vidéo pendant une conversation vocale : il suffit d'inclure la vidéo dans l'offre WebRTC. Dix nouvelles voix intégrées arrivent, notamment en mandarin et en coréen. Un paramètre session.speech_eagerness (low, medium ou high) règle le délai avant que le modèle réponde. La délégation à l'API Responses peut aussi transmettre l'audio du dernier tour de l'utilisateur.",
+      "whyItMatters": "C'est surtout à garder en tête pour la veille : rien ne change pour tes projets actuels.",
+      "source": "developers.openai.com",
+      "url": "https://developers.openai.com/api/docs/changelog.md",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "category": "front",
+      "tech": "TanStack",
+      "kind": "release",
+      "title": "TanStack Query 5.108.9 : pageParams mieux typés dans les infinite queries",
+      "summary": "La release du 18 décembre corrige l'inférence de type de pageParams dans les résultats des infinite queries (react-query et preact-query, PR #12843). Les adaptateurs passent en 5.108.9, et ceux de Svelte en 6.4.12. C'est un correctif de types sans changement d'API à l'exécution, mais il peut faire apparaître ou disparaître des erreurs TypeScript dans le code qui utilise useInfiniteQuery.",
+      "whyItMatters": "Si tu utilises useInfiniteQuery dans un projet TanStack, la mise à jour devrait te permettre de retirer des casts sur pageParams.",
+      "source": "whatsnew.fyi",
+      "url": "https://whatsnew.fyi/product/query/releases/release-2026-12-18-1846",
+      "publishedAt": "2026-12-18"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Notion : sharder Postgres au niveau applicatif, sans Citus ni Vitess",
-      "summary": "Le Postgres monolithique de Notion saturait : pics CPU, VACUUM qui calait et risque de wraparound des identifiants de transaction. L'équipe a choisi un sharding applicatif par workspace ID, avec 480 shards logiques (un schéma Postgres chacun) répartis sur 32 bases physiques ; 480 a beaucoup de diviseurs, ce qui permet de passer à 40 ou 48 hôtes sans redécouper. La migration s'est faite en double écriture via un journal d'audit, backfill de trois jours en comparant les versions, puis lectures « dark » sur les deux bases pour détecter les écarts avant la bascule. Le compromis : garder le contrôle total du routage dans le code applicatif, au prix d'une clé de partition à propager partout.",
-      "whyItMatters": "Dans un backend Go, choisis tôt une clé de partition qui suit tes requêtes (tenant ou organisation) et inclus-la dans tes clés primaires : retrofitter le sharding sur une base déjà saturée coûte beaucoup plus cher.",
-      "source": "notion.com",
-      "url": "https://notion.com/blog/sharding-postgres-at-notion",
-      "publishedAt": "2021-10-06"
+      "title": "Uber : un rate limiter global à 80 millions de requêtes par seconde",
+      "summary": "Chaque équipe d'Uber avait son propre throttling, souvent fait de compteurs Redis : les limites étaient incohérentes, ajoutaient de la latence, et un compteur central ne tenait pas des centaines de millions de RPS entre régions. Le Global Rate Limiter vit dans le service mesh, sur trois niveaux : des clients sur chaque hôte, des agrégateurs par zone et des contrôleurs régionaux et globaux. Les token buckets ont été abandonnés au profit d'un taux de rejet probabiliste, (rps réel - limite) / rps réel, calculé par le control plane et poussé toutes les quelques secondes, sans aucun appel par requête. Le compromis : l'application des limites a 2 à 3 secondes de retard et le système laisse passer le trafic (fail open) si le control plane tombe, en échange d'un P99.5 passé de plusieurs centaines à quelques dizaines de millisecondes.",
+      "whyItMatters": "Pour tes API Go, la leçon est de sortir la décision de limitation du chemin critique : agréger les compteurs en asynchrone et n'appliquer localement qu'un ratio coûte bien moins cher qu'un appel Redis à chaque requête, au prix d'un peu d'imprécision.",
+      "source": "uber.com",
+      "url": "https://www.uber.com/en-GB/blog/ubers-rate-limiting-system/",
+      "publishedAt": "2026-02-12"
     }
   ]
 }

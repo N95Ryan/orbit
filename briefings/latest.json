@@ -1,90 +1,57 @@
 {
   "version": 2,
-  "date": "2026-12-19",
-  "generatedAt": "2026-12-19T06:59:47-05:00",
-  "readingTime": 4,
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T06:54:41-05:00",
+  "readingTime": 3,
   "headlines": [
-    "Node.js 26.15.1 : faille critique JSON.parse, mise à jour urgente",
-    "Claude Code 2.1.353 : hooks et auth via proxy changent",
-    "Neon : les limites de dépenses peuvent suspendre tes bases"
+    "Bun 1.5 : compilation AOT, bun check/lint/fmt et défauts en prod",
+    "GitLab 19.7 : nouveau secret scanning et plafond quotidien d'IA",
+    "Cloudflare décortique la panne RPKI du 18 novembre"
   ],
   "items": [
     {
       "category": "tools",
-      "tech": "Node.js",
-      "kind": "security",
-      "title": "Node.js 26.15.1 corrige une faille critique dans JSON.parse (CVE-2026-143945)",
-      "summary": "Un JSON malformé et profondément imbriqué corrompt la mémoire dans JSON.parse() sur Node.js 26.x jusqu'à 26.15.0 et sur les alphas de Node 27. Le crash du process est garanti, et une exécution de code à distance a été démontrée sur un binaire officiel 26.15.0. Attraper la SyntaxError ne protège pas, et il n'existe aucun contournement : seule la mise à jour vers 26.15.1 corrige le problème. Node 24 et 22 ne sont pas touchés, et Cloudflare a ajouté le 18 décembre des règles WAF d'urgence qui bloquent l'exploit.",
-      "whyItMatters": "Si un de tes services, un outil de CI ou un conteneur tourne sur Node 26, passe en 26.15.1 tout de suite : n'importe quel body JSON reçu suffit à l'exploiter.",
-      "source": "nodejs.org",
-      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
-      "publishedAt": "2026-12-17"
-    },
-    {
-      "category": "ia",
-      "tech": "Claude Code",
-      "kind": "breaking",
-      "title": "Claude Code 2.1.353 : auth via proxy, hooks et réglages changent de comportement",
-      "summary": "Avec ANTHROPIC_AUTH_TOKEN et une base URL personnalisée, l'en-tête x-api-key ne vient plus que de ANTHROPIC_API_KEY, d'apiKeyHelper ou d'un en-tête custom : un proxy peut donc renvoyer des 401. Les options disableAllHooks, disableSkillShellExecution et skipWebFetchPreflight de tes réglages utilisateur l'emportent désormais sur le .claude/settings.json d'un projet. Les hooks mcp_tool bloquent l'action quand la connexion au serveur est perdue, sauf si \"onFailure\": \"continue\" est défini. Opus 4.1 sera retiré de Bedrock le 8 janvier 2027.",
-      "whyItMatters": "Tu utilises Claude Code tous les jours : si tu passes par un proxy ou que tu as des hooks MCP, vérifie que rien ne casse après la mise à jour.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-18"
-    },
-    {
-      "category": "back",
-      "tech": "Rust",
-      "kind": "breaking",
-      "title": "crates.io : l'API des versions de crates change le 1er février 2027",
-      "summary": "À partir du 1er février 2027, GET /api/v1/crates/{name} ne renverra plus versions, keywords ni categories par défaut : ces champs passeront à null, et ?include=versions renverra une erreur 400. L'endpoint /versions ne renverra plus que 10 versions quand per_page est omis, et il faudra suivre meta.next_page pour paginer. cargo n'est pas concerné. Pour les données de versions, l'équipe recommande le sparse index (index.crates.io), qui n'a pas de limite de débit.",
-      "whyItMatters": "Ça ne touche que les scripts ou outils qui interrogent l'API crates.io directement, pas ton usage normal de cargo.",
-      "source": "blog.rust-lang.org",
-      "url": "https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/",
+      "tech": "Bun",
+      "kind": "release",
+      "title": "Bun 1.5 : compilateur AOT, type checker intégré et changements de comportement par défaut",
+      "summary": "La nouvelle commande bun compile transforme TypeScript et JavaScript en code machine à l'avance. Bun intègre aussi bun check (un type checker porté depuis typescript-go), bun lint (1 048 règles) et bun fmt (compatible Prettier), et bun test exécute maintenant les fichiers de test écrits pour Vitest. Côté ruptures : Bun.serve() et bun build passent en mode production par défaut, les assertions async de bun test doivent être awaitées, les exécutables compilés ne lisent plus .env ni bunfig.toml par défaut, et la config Vitest doit migrer dans bunfig.toml.",
+      "whyItMatters": "Tu utilises Bun tous les jours : avant de mettre à jour, vérifie tes tests async et tout binaire compilé qui comptait sur un .env, puis teste bun check et bun fmt, qui peuvent remplacer tsc et Prettier dans tes projets perso.",
+      "source": "bun.com",
+      "url": "https://bun.com/blog/bun-v1.5",
       "publishedAt": "2026-12-18"
     },
     {
       "category": "cloud",
-      "tech": "Neon",
+      "tech": "GitLab CI/CD",
       "kind": "release",
-      "title": "Neon : les limites de dépenses peuvent maintenant suspendre tes services",
-      "summary": "Quand la facture du mois atteint la limite fixée, Neon peut maintenant suspendre automatiquement le compute Postgres, les Neon Functions et l'accès à l'Object Storage jusqu'à ce que tu relèves la limite ou que le mois se termine. Les nouvelles limites suspendent par défaut. Les notifications existantes, envoyées à 80 % et 100 %, restent de simples emails tant qu'un admin n'active pas la suspension. Neon recommande de choisir \"Only send email alerts\" pour la prod. La fonctionnalité est disponible sur les plans Launch et Scale.",
-      "whyItMatters": "Pour tes side projects sur Neon, c'est un vrai garde-fou contre une facture qui explose, à condition de ne pas l'activer sur une base qui doit rester en ligne.",
-      "source": "neon.com",
-      "url": "https://neon.com/docs/changelog/2026-12-18",
+      "title": "GitLab 19.7 : nouveau moteur de secret scanning et plafond quotidien de crédits IA",
+      "summary": "Le nouveau moteur GitLab Secret Scanning, disponible en GA sur Ultimate, remplace Secrets Analyzer : selon les tests de GitLab, il trouve jusqu'à 180 % de secrets en plus avec jusqu'à 86 % de faux positifs en moins. Un plafond quotidien de crédits GitLab arrive sur Premium et Ultimate (GitLab.com), en plus de la limite mensuelle : le premier atteint bloque l'usage. Un niveau de revue de code IA plus poussé (Standard, en bêta) suit les changements jusque dans le code appelant, et Skill Analyzer (early access) scanne les fichiers de skills d'agents pour détecter injections de prompt et exfiltration.",
+      "whyItMatters": "Chez Midbec, si vous êtes sur Ultimate, le nouveau secret scanning vaut le coup d'être activé dans vos pipelines ; sinon, le plafond quotidien est le réglage à connaître pour garder les dépenses IA sous contrôle.",
+      "source": "helpnetsecurity.com",
+      "url": "https://helpnetsecurity.com/2026/12/18/gitlab-19-7-new-capabilities",
       "publishedAt": "2026-12-18"
     },
     {
-      "category": "ia",
-      "tech": "OpenAI",
-      "kind": "release",
-      "title": "GPT-Live-1.2 : entrée vidéo en direct dans l'API Live",
-      "summary": "Le modèle gpt-live-1.2 accepte un flux vidéo pendant une conversation vocale : il suffit d'inclure la vidéo dans l'offre WebRTC. Dix nouvelles voix intégrées arrivent, notamment en mandarin et en coréen. Un paramètre session.speech_eagerness (low, medium ou high) règle le délai avant que le modèle réponde. La délégation à l'API Responses peut aussi transmettre l'audio du dernier tour de l'utilisateur.",
-      "whyItMatters": "C'est surtout à garder en tête pour la veille : rien ne change pour tes projets actuels.",
-      "source": "developers.openai.com",
-      "url": "https://developers.openai.com/api/docs/changelog.md",
-      "publishedAt": "2026-12-18"
-    },
-    {
-      "category": "front",
-      "tech": "TanStack",
-      "kind": "release",
-      "title": "TanStack Query 5.108.9 : pageParams mieux typés dans les infinite queries",
-      "summary": "La release du 18 décembre corrige l'inférence de type de pageParams dans les résultats des infinite queries (react-query et preact-query, PR #12843). Les adaptateurs passent en 5.108.9, et ceux de Svelte en 6.4.12. C'est un correctif de types sans changement d'API à l'exécution, mais il peut faire apparaître ou disparaître des erreurs TypeScript dans le code qui utilise useInfiniteQuery.",
-      "whyItMatters": "Si tu utilises useInfiniteQuery dans un projet TanStack, la mise à jour devrait te permettre de retirer des casts sur pageParams.",
-      "source": "whatsnew.fyi",
-      "url": "https://whatsnew.fyi/product/query/releases/release-2026-12-18-1846",
+      "category": "cloud",
+      "tech": "Cloudflare",
+      "kind": "article",
+      "title": "Ce que la panne RPKI du 18 novembre a fait au routage BGP",
+      "summary": "Le 18 novembre, le RIPE NCC a publié un certificat de Trust Anchor RPKI visible jusqu'à 15 minutes avant sa date de validité, ce qui a cassé la validation chez Routinator, le validateur le plus répandu (rpki-client était déjà patché). Des milliers de préfixes RPKI Invalid sont apparus, jusqu'à 85 préfixes valides sont devenus invisibles et le volume d'UPDATE BGP a explosé, aggravé par les réseaux qui propagent l'état RPKI dans des communities. Cloudflare et le RIPE NCC recommandent d'accepter Valid et NotFound (fail open), de déployer la RFC 10097, de diversifier les validateurs et d'arrêter de propager l'état RPKI vers les voisins eBGP.",
+      "whyItMatters": "C'est un bon cas concret de ce qui arrive quand un composant de validation échoue en mode fermé, une leçon qui vaut aussi pour les vérifications d'auth ou de config dans tes API Go.",
+      "source": "blog.cloudflare.com",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
       "publishedAt": "2026-12-18"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Uber : un rate limiter global à 80 millions de requêtes par seconde",
-      "summary": "Chaque équipe d'Uber avait son propre throttling, souvent fait de compteurs Redis : les limites étaient incohérentes, ajoutaient de la latence, et un compteur central ne tenait pas des centaines de millions de RPS entre régions. Le Global Rate Limiter vit dans le service mesh, sur trois niveaux : des clients sur chaque hôte, des agrégateurs par zone et des contrôleurs régionaux et globaux. Les token buckets ont été abandonnés au profit d'un taux de rejet probabiliste, (rps réel - limite) / rps réel, calculé par le control plane et poussé toutes les quelques secondes, sans aucun appel par requête. Le compromis : l'application des limites a 2 à 3 secondes de retard et le système laisse passer le trafic (fail open) si le control plane tombe, en échange d'un P99.5 passé de plusieurs centaines à quelques dizaines de millisecondes.",
-      "whyItMatters": "Pour tes API Go, la leçon est de sortir la décision de limitation du chemin critique : agréger les compteurs en asynchrone et n'appliquer localement qu'un ratio coûte bien moins cher qu'un appel Redis à chaque requête, au prix d'un peu d'imprécision.",
-      "source": "uber.com",
-      "url": "https://www.uber.com/en-GB/blog/ubers-rate-limiting-system/",
-      "publishedAt": "2026-02-12"
+      "title": "Discord : stocker des milliers de milliards de messages",
+      "summary": "Sur Cassandra, les partitions chaudes (un salon très actif sur une même tranche de temps) ralentissaient tout le cluster, et les pauses du GC de la JVM et les retards de compaction pesaient lourd sur l'astreinte. Discord est passé à ScyllaDB (C++, sans GC) et a surtout ajouté entre l'API et la base des services de données en Rust qui fusionnent les requêtes identiques concurrentes en une seule, avec un routage par hachage cohérent qui envoie toutes les requêtes d'un salon vers la même instance. Résultat : de 177 nœuds Cassandra à 72 nœuds ScyllaDB, et un p99 de lecture d'historique passé de 40-125 ms à 15 ms. Le compromis : une couche de service en plus à opérer et un routage avec état, en échange d'une base protégée des pics sur une seule clé.",
+      "whyItMatters": "La leçon à retenir pour un backend Go : face à une clé chaude, le request coalescing (golang.org/x/sync/singleflight) combiné à un routage par clé protège la base bien mieux que d'ajouter des nœuds.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+      "publishedAt": "2023-03-06"
     }
   ]
 }

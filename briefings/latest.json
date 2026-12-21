@@ -1,57 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-20",
-  "generatedAt": "2026-12-20T06:54:41-05:00",
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T06:55:00-05:00",
   "readingTime": 3,
   "headlines": [
-    "Bun 1.5 : compilation AOT, bun check/lint/fmt et défauts en prod",
-    "GitLab 19.7 : nouveau secret scanning et plafond quotidien d'IA",
-    "Cloudflare décortique la panne RPKI du 18 novembre"
+    "Claude Code : auto mode exige la 2.1.345+ avant le 16 février",
+    "Neon : les spending limits peuvent maintenant suspendre la base",
+    "OpenAI lance GPT-Live-1.2, vidéo full-duplex dispo dans l'API"
   ],
   "items": [
     {
-      "category": "tools",
-      "tech": "Bun",
-      "kind": "release",
-      "title": "Bun 1.5 : compilateur AOT, type checker intégré et changements de comportement par défaut",
-      "summary": "La nouvelle commande bun compile transforme TypeScript et JavaScript en code machine à l'avance. Bun intègre aussi bun check (un type checker porté depuis typescript-go), bun lint (1 048 règles) et bun fmt (compatible Prettier), et bun test exécute maintenant les fichiers de test écrits pour Vitest. Côté ruptures : Bun.serve() et bun build passent en mode production par défaut, les assertions async de bun test doivent être awaitées, les exécutables compilés ne lisent plus .env ni bunfig.toml par défaut, et la config Vitest doit migrer dans bunfig.toml.",
-      "whyItMatters": "Tu utilises Bun tous les jours : avant de mettre à jour, vérifie tes tests async et tout binaire compilé qui comptait sur un .env, puis teste bun check et bun fmt, qui peuvent remplacer tsc et Prettier dans tes projets perso.",
-      "source": "bun.com",
-      "url": "https://bun.com/blog/bun-v1.5",
+      "category": "ia",
+      "tech": "Claude",
+      "kind": "breaking",
+      "title": "Auto mode : vérifications côté serveur obligatoires au 16 février 2027",
+      "summary": "À partir du 16 février 2027, l'auto mode de Claude Code exigera les contrôles de sécurité côté serveur, et les contrôles côté client cesseront de fonctionner. Les réglages qui les désactivent, comme CLAUDE_CODE_AUTO_MODE_SERVER=0, sont ignorés dès Claude Code 2.1.345. Il faut Claude Code 2.1.345+, Claude Desktop 19.9903.1+, Agent SDK 0.3.345+ (TypeScript) ou 0.2.192+ (Python), et la GitHub Action en @v1 ou v1.0.298+. Sans mise à jour, l'auto mode peut disparaître et des scripts ou jobs CI peuvent échouer sans erreur claire.",
+      "whyItMatters": "Tu utilises Claude Code tous les jours : vérifie ta version et tout script ou pipeline qui lance `claude -p` avant la mi-février.",
+      "source": "claude.com",
+      "url": "https://claude.com/changelog/auto-mode-changes-february-16",
       "publishedAt": "2026-12-18"
     },
     {
       "category": "cloud",
-      "tech": "GitLab CI/CD",
+      "tech": "Neon",
       "kind": "release",
-      "title": "GitLab 19.7 : nouveau moteur de secret scanning et plafond quotidien de crédits IA",
-      "summary": "Le nouveau moteur GitLab Secret Scanning, disponible en GA sur Ultimate, remplace Secrets Analyzer : selon les tests de GitLab, il trouve jusqu'à 180 % de secrets en plus avec jusqu'à 86 % de faux positifs en moins. Un plafond quotidien de crédits GitLab arrive sur Premium et Ultimate (GitLab.com), en plus de la limite mensuelle : le premier atteint bloque l'usage. Un niveau de revue de code IA plus poussé (Standard, en bêta) suit les changements jusque dans le code appelant, et Skill Analyzer (early access) scanne les fichiers de skills d'agents pour détecter injections de prompt et exfiltration.",
-      "whyItMatters": "Chez Midbec, si vous êtes sur Ultimate, le nouveau secret scanning vaut le coup d'être activé dans vos pipelines ; sinon, le plafond quotidien est le réglage à connaître pour garder les dépenses IA sous contrôle.",
-      "source": "helpnetsecurity.com",
-      "url": "https://helpnetsecurity.com/2026/12/18/gitlab-19-7-new-capabilities",
+      "title": "Les spending limits peuvent suspendre compute, Functions et Object Storage",
+      "summary": "Sur les plans Launch et Scale, une limite de dépense mensuelle peut maintenant suspendre automatiquement le compute Postgres, Neon Functions et l'accès à l'Object Storage quand la facture l'atteint. Les nouvelles limites suspendent par défaut ; les configurations existantes restent en alerte email tant qu'un admin n'active pas la suspension. Les services repartent si la limite est relevée, désactivée, ou au changement de mois. Neon recommande l'option « Only send email alerts » pour la production.",
+      "whyItMatters": "Pratique pour tes side projects sur Neon, mais si tu crées une limite sur un projet en prod, choisis l'alerte email pour ne pas couper la base.",
+      "source": "neon.com",
+      "url": "https://neon.com/docs/changelog/2026-12-18",
       "publishedAt": "2026-12-18"
     },
     {
-      "category": "cloud",
-      "tech": "Cloudflare",
+      "category": "ia",
+      "tech": "OpenAI",
+      "kind": "release",
+      "title": "GPT-Live-1.2 : voix et vidéo full-duplex dans ChatGPT et l'API",
+      "summary": "GPT-Live-1.2 écoute, parle et analyse la vidéo (caméra ou partage d'écran) en même temps, et peut déléguer le raisonnement complexe à des modèles plus gros. Côté API, la vidéo full-duplex passe par WebRTC, avec un nouveau paramètre speech_eagerness pour régler la réactivité et 40 voix. Le prix API n'est pas précisé dans l'annonce.",
+      "whyItMatters": "À garder en tête comme référence du temps réel voix+vidéo, sans impact direct sur tes projets actuels.",
+      "source": "openai.com",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "category": "jobs",
+      "tech": "USA",
       "kind": "article",
-      "title": "Ce que la panne RPKI du 18 novembre a fait au routage BGP",
-      "summary": "Le 18 novembre, le RIPE NCC a publié un certificat de Trust Anchor RPKI visible jusqu'à 15 minutes avant sa date de validité, ce qui a cassé la validation chez Routinator, le validateur le plus répandu (rpki-client était déjà patché). Des milliers de préfixes RPKI Invalid sont apparus, jusqu'à 85 préfixes valides sont devenus invisibles et le volume d'UPDATE BGP a explosé, aggravé par les réseaux qui propagent l'état RPKI dans des communities. Cloudflare et le RIPE NCC recommandent d'accepter Valid et NotFound (fail open), de déployer la RFC 10097, de diversifier les validateurs et d'arrêter de propager l'état RPKI vers les voisins eBGP.",
-      "whyItMatters": "C'est un bon cas concret de ce qui arrive quand un composant de validation échoue en mode fermé, une leçon qui vaut aussi pour les vérifications d'auth ou de config dans tes API Go.",
-      "source": "blog.cloudflare.com",
-      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
-      "publishedAt": "2026-12-18"
+      "title": "Vague de licenciements tech avant les fêtes, en majorité liés à l'IA",
+      "summary": "D'après les données layoffs.fyi citées par Design News, 164 725 employés tech ont été licenciés en 2026 dans 402 entreprises, dont environ 66 % de suppressions liées à l'IA (financer l'IA, remplacer des postes ou réagir à une disruption). Spotify a supprimé 400 postes (environ 5 % de ses effectifs) et IBM poursuit aussi ses coupes.",
+      "whyItMatters": "Le marché reste tendu avant tes candidatures de mars 2027 : mieux vaut viser des postes backend Go où l'IA est un outil, pas un remplaçant.",
+      "source": "designnews.com",
+      "url": "https://designnews.com/business/happy-holidays-you-ve-been-let-go",
+      "publishedAt": "2026-12-17"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Discord : stocker des milliers de milliards de messages",
-      "summary": "Sur Cassandra, les partitions chaudes (un salon très actif sur une même tranche de temps) ralentissaient tout le cluster, et les pauses du GC de la JVM et les retards de compaction pesaient lourd sur l'astreinte. Discord est passé à ScyllaDB (C++, sans GC) et a surtout ajouté entre l'API et la base des services de données en Rust qui fusionnent les requêtes identiques concurrentes en une seule, avec un routage par hachage cohérent qui envoie toutes les requêtes d'un salon vers la même instance. Résultat : de 177 nœuds Cassandra à 72 nœuds ScyllaDB, et un p99 de lecture d'historique passé de 40-125 ms à 15 ms. Le compromis : une couche de service en plus à opérer et un routage avec état, en échange d'une base protégée des pics sur une seule clé.",
-      "whyItMatters": "La leçon à retenir pour un backend Go : face à une clé chaude, le request coalescing (golang.org/x/sync/singleflight) combiné à un routage par clé protège la base bien mieux que d'ajouter des nœuds.",
-      "source": "discord.com",
-      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
-      "publishedAt": "2023-03-06"
+      "title": "Figma PGKeeper : remplacer PgBouncer par un pooler Go maison",
+      "summary": "PgBouncer, mono-thread et sans priorisation ni backpressure, ne tenait plus la charge chez Figma et aggravait les incidents par des rafales de connexions. L'équipe a construit PGKeeper en Go (pgx, interface gRPC) : chaque requête porte des métadonnées (tier, type d'utilisateur) qui alimentent un contrôle d'admission par sémaphore, CoDel avec LIFO adaptatif, puis un partage équitable pondéré par route. Création et fermeture de connexions sont limitées par token bucket, et les annulations passent par un pool dédié à pg_cancel_backend. Le compromis : posséder cette couche coûte en maintenance et en astreinte, en échange d'un SLO base au-dessus de 99,99 % et de plus de 20 incidents évités sur un trimestre.",
+      "whyItMatters": "La leçon : sous surcharge, mettre en file et délester intelligemment (priorités, CoDel, backoff côté client) protège Postgres bien mieux qu'ajouter des connexions, un pattern directement transposable à tes APIs Go/Chi.",
+      "source": "figma.com",
+      "url": "https://www.figma.com/blog/pgkeeper-building-the-bouncer-we-needed-for-postgres/",
+      "publishedAt": "2026-05-09"
     }
   ]
 }

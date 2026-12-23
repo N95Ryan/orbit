@@ -1,68 +1,45 @@
 {
   "version": 2,
-  "date": "2026-12-22",
-  "generatedAt": "2026-12-22T06:55:00-05:00",
-  "readingTime": 3,
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T06:54:23-05:00",
+  "readingTime": 2,
   "headlines": [
-    "Claude Opus 5.6 et Sonnet 5.6 sortis, même prix que les 5.5",
-    "Claude Code 2.1.354 : thinking désactivé = erreur avec Sonnet 5.6",
-    "Render Workflows passe en GA : exécution durable en TS et Python"
+    "API Claude : Resumable Messages en bêta, reprise après max_tokens",
+    "Render Sandboxes : filesystems partagés entre agents, en alpha"
   ],
   "items": [
     {
       "category": "ia",
-      "tech": "Claude Code",
-      "kind": "breaking",
-      "title": "2.1.354 : Opus 5.6 et Sonnet 5.6 par défaut, thinking désactivé refusé",
-      "summary": "Claude Code 2.1.354 passe Opus 5.6 et Sonnet 5.6 par défaut sur la plupart des plans et providers. L'alias `sonnet` avec Sonnet 5.6 renvoie une erreur si CLAUDE_CODE_EXTRA_BODY met le thinking à `disabled` ou `between_tools` : il faut retirer ce réglage ou épingler Sonnet 5.5. Le nouvel Opus par défaut exige la rétention des données, sauf zero data retention confirmée ; ANTHROPIC_DEFAULT_OPUS_MODEL permet de rester sur Opus 5.5.",
-      "whyItMatters": "Si un de tes scripts ou jobs `claude -p` force le thinking à off, il cassera après la mise à jour : vérifie ta config avant que ça tombe en plein run.",
-      "source": "code.claude.com",
-      "url": "https://code.claude.com/docs/en/changelog",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "category": "ia",
       "tech": "Claude",
       "kind": "release",
-      "title": "Claude Opus 5.6 et Sonnet 5.6 disponibles, prix inchangés",
-      "summary": "Anthropic sort `claude-opus-5-6` et `claude-sonnet-5-6`, aux mêmes tarifs que les 5.5 (Opus 4 $/20 $ par million de tokens, Sonnet 2 $/10 $). Opus 5.6 progresse en code, front-end, vision et lecture de documents denses (73,0 % sur Terminal-Bench 4.1 contre 67,9 % pour Sonnet 5.6). Le thinking est toujours actif sur les deux modèles et une requête qui le désactive renvoie une erreur. Les 5.5 restent disponibles, sans dépréciation annoncée.",
-      "whyItMatters": "Tu en profites directement dans Claude et Cursor au quotidien, et pour tout appel API sans thinking il faudra passer l'effort en Low et augmenter max_tokens.",
-      "source": "anthropic.com",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "publishedAt": "2026-12-21"
+      "title": "API Claude : Resumable Messages en bêta et rapports d'usage modifiés",
+      "summary": "Avec le header `resumption-2026-10-08`, une réponse coupée par `max_tokens`, par le timeout serveur ou par `pause_turn` peut renvoyer un jeton de reprise : le client renvoie les blocs complets avec ce jeton et Claude reprend là où il s'était arrêté. Côté Enterprise, les API Usage and Cost Analytics et Enterprise Analytics peuvent désormais renvoyer `null` pour `model`, `product` et `context_window` sur les données depuis le 1er novembre. Certains coûts apparaissent aussi en cours de mois : il faut redemander les totaux de novembre et décembre.",
+      "whyItMatters": "Pour tes appels API longs avec thinking toujours actif sur les 5.6, la reprise évite de tout relancer quand une génération est coupée en route.",
+      "source": "platform.claude.com",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "publishedAt": "2026-12-22"
     },
     {
       "category": "cloud",
       "tech": "Render",
       "kind": "release",
-      "title": "Render Workflows en disponibilité générale",
-      "summary": "Render Workflows passe en GA avec l'exécution durable en TypeScript et Python. `ctx.step()` sauvegarde le résultat de chaque étape pour rejouer un run interrompu sans refaire le travail, `ctx.sleep()` suspend jusqu'à 30 jours sans facturer le compute, `ctx.waitForSignal()` attend un signal externe et `ctx.invoke()` lance une tâche sur sa propre instance. Dans le même temps, les nouveaux services Node.js et Bun démarrent par défaut sur Node 26.15.1 et Bun 1.5.0.",
-      "whyItMatters": "Pas de SDK Go pour l'instant, mais le modèle (steps persistés, replay, signaux) est exactement celui de Temporal, à connaître pour des entretiens backend distribués.",
+      "title": "Shared filesystems en alpha publique pour Render Sandboxes",
+      "summary": "Plusieurs sandboxes Render peuvent maintenant monter le même shared filesystem (SFS) pour partager entrées, résultats intermédiaires et fichiers entre agents. Les données survivent au cycle de vie d'une sandbox, chaque sandbox peut monter jusqu'à quatre SFS, et les verrous fichiers sont supportés (Git, SQLite en mode journal par défaut). Le montage se fait à la création via le CLI ou le SDK, par exemple `render sandboxes create --shared-filesystem agent-data:/data` ; seules les sandboxes peuvent monter un SFS pour l'instant.",
+      "whyItMatters": "Pas d'impact direct sur tes projets, mais c'est la brique qui manquait pour chaîner des agents sur Render avec les Workflows passés en GA la veille.",
       "source": "render.com",
-      "url": "https://render.com/changelog/render-workflows-now-generally-available",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "category": "ia",
-      "tech": "OpenAI",
-      "kind": "release",
-      "title": "GPT-6.2 Cyber réservé aux équipes Daybreak Red",
-      "summary": "OpenAI lance GPT-6.2 Cyber, un modèle orienté red-teaming accessible uniquement aux défenseurs vérifiés du programme Daybreak Red. D'après TechCrunch, OpenAI affirme qu'il dépasse GPT-6.3 Astra et Claude Mythos 5.2 sur ExploitBench Plus et qu'il a trouvé des failles du noyau Windows. OpenAI assouplit aussi ses restrictions pour les pros de la sécurité ; aucun prix n'est communiqué.",
-      "whyItMatters": "Pas d'usage direct pour toi, mais ça confirme que la découverte de failles par IA s'accélère : les mises à jour de sécurité de Go, Node et Postgres vont continuer à se multiplier.",
-      "source": "techcrunch.com",
-      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros",
-      "publishedAt": "2026-12-21"
+      "url": "https://render.com/changelog/shared-filesystems-now-in-public-alpha-for-render-sandboxes",
+      "publishedAt": "2026-12-22"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Stripe : concevoir des APIs robustes grâce à l'idempotence",
-      "summary": "Le problème : quand un appel réseau échoue, le client ne sait pas si le serveur a fait le travail (connexion jamais ouverte, échec en cours de route, ou réponse perdue après succès). La solution de Stripe : des clés d'idempotence envoyées dans le header Idempotency-Key sur les POST, que le serveur utilise pour détecter les doublons et renvoyer le résultat déjà calculé, combinées à des retries avec backoff exponentiel et jitter pour éviter le thundering herd. Le compromis : retenter n'est sûr que si l'opération est réellement idempotente et que les échecs partiels se rollbackent proprement (transaction ACID), sinon on risque de facturer deux fois.",
-      "whyItMatters": "À retenir pour tes APIs Go/Chi : un middleware Idempotency-Key adossé à une table PostgreSQL avec contrainte unique, plus un client à backoff+jitter, c'est un pattern qu'on attend d'un Senior backend.",
-      "source": "stripe.com",
-      "url": "https://stripe.com/blog/idempotency",
-      "publishedAt": "2017-02-22"
+      "title": "Discord : pourquoi le service Read States est passé de Go à Rust",
+      "summary": "Le problème : le service Read States (un état de lecture par utilisateur et par salon, des dizaines de millions en cache LRU devant Cassandra) avait des pics de latence et de CPU toutes les 2 minutes, causés par le GC de Go qui force une collecte au moins toutes les 2 minutes et doit scanner tout le cache. Ajuster GOGC n'y changeait rien et réduire ou partitionner le cache faisait grimper le p99 à cause des lectures en base. La solution : une réécriture en Rust sans GC, qui a supprimé les pics puis battu Go en latence, CPU et mémoire après optimisation (BTreeMap, moins de copies), avec un cache porté à 8 millions d'entrées. Le compromis : plus de contrôle sur la mémoire contre un coût de réécriture et une stack moins répandue dans l'équipe.",
+      "whyItMatters": "Pour tes services Go, retiens qu'un gros cache in-heap rempli de pointeurs coûte cher au GC et que GOMEMLIMIT (Go 1.19+), un cache sans pointeurs ou un cache externe règlent souvent le problème sans changer de langage, un argument à savoir défendre en entretien.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
+      "publishedAt": "2020-02-04"
     }
   ]
 }

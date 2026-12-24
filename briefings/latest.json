@@ -1,45 +1,57 @@
 {
   "version": 2,
-  "date": "2026-12-23",
-  "generatedAt": "2026-12-23T06:54:23-05:00",
-  "readingTime": 2,
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T06:54:37-05:00",
+  "readingTime": 3,
   "headlines": [
-    "API Claude : Resumable Messages en bêta, reprise après max_tokens",
-    "Render Sandboxes : filesystems partagés entre agents, en alpha"
+    "Supabase : l'extension http forcée dans le schéma extensions",
+    "Render : Bun 1.5.0 et Node 26.15.1 par défaut (nouveaux services)",
+    "OpenAI Voyager : GPT-Ada réservé à quelques partenaires"
   ],
   "items": [
     {
-      "category": "ia",
-      "tech": "Claude",
-      "kind": "release",
-      "title": "API Claude : Resumable Messages en bêta et rapports d'usage modifiés",
-      "summary": "Avec le header `resumption-2026-10-08`, une réponse coupée par `max_tokens`, par le timeout serveur ou par `pause_turn` peut renvoyer un jeton de reprise : le client renvoie les blocs complets avec ce jeton et Claude reprend là où il s'était arrêté. Côté Enterprise, les API Usage and Cost Analytics et Enterprise Analytics peuvent désormais renvoyer `null` pour `model`, `product` et `context_window` sur les données depuis le 1er novembre. Certains coûts apparaissent aussi en cours de mois : il faut redemander les totaux de novembre et décembre.",
-      "whyItMatters": "Pour tes appels API longs avec thinking toujours actif sur les 5.6, la reprise évite de tout relancer quand une génération est coupée en route.",
-      "source": "platform.claude.com",
-      "url": "https://platform.claude.com/docs/en/release-notes/overview",
-      "publishedAt": "2026-12-22"
+      "category": "cloud",
+      "tech": "Supabase",
+      "kind": "breaking",
+      "title": "L'extension http ne s'installe plus que dans le schéma extensions",
+      "summary": "Depuis le déploiement du 22 décembre, supautils intercepte `CREATE EXTENSION http;` et place l'extension dans le schéma `extensions` au lieu de `public`. Raison : dans `public`, n'importe quel utilisateur authentifié et le rôle `anon` via PostgREST pouvaient lancer des requêtes HTTP depuis la base. Les appels qui codent en dur `public.http_get(...)` et consorts échouent sur une nouvelle installation ou après un restore `pg_dump`/`pg_restore` : il faut passer à `extensions.http_get(...)` ou s'appuyer sur le search_path.",
+      "whyItMatters": "Si un de tes side projects Supabase appelle l'extension http depuis SQL ou un trigger, vérifie les références à `public.` avant ton prochain restore ou nouveau projet.",
+      "source": "supabase.com",
+      "url": "https://supabase.com/changelog/http-extension-install-extensions-schema",
+      "publishedAt": "2026-12-21"
     },
     {
       "category": "cloud",
       "tech": "Render",
       "kind": "release",
-      "title": "Shared filesystems en alpha publique pour Render Sandboxes",
-      "summary": "Plusieurs sandboxes Render peuvent maintenant monter le même shared filesystem (SFS) pour partager entrées, résultats intermédiaires et fichiers entre agents. Les données survivent au cycle de vie d'une sandbox, chaque sandbox peut monter jusqu'à quatre SFS, et les verrous fichiers sont supportés (Git, SQLite en mode journal par défaut). Le montage se fait à la création via le CLI ou le SDK, par exemple `render sandboxes create --shared-filesystem agent-data:/data` ; seules les sandboxes peuvent monter un SFS pour l'instant.",
-      "whyItMatters": "Pas d'impact direct sur tes projets, mais c'est la brique qui manquait pour chaîner des agents sur Render avec les Workflows passés en GA la veille.",
+      "title": "Node.js 26.15.1 et Bun 1.5.0 deviennent les versions par défaut",
+      "summary": "Les nouveaux services Render en Node.js ou Bun démarrent désormais sur Node 26.15.1 et Bun 1.5.0 ; les services existants gardent leur version par défaut d'origine pour éviter les régressions. Bun 1.5 (sorti le 18 décembre) apporte la compilation AOT via `bun compile`, `bun check`/`bun lint`/`bun fmt` intégrés, HTTP/2 dans `Bun.serve()` et la compatibilité Vitest dans `bun test`. Deux changements cassants à connaître : `Bun.serve()` et `bun build` passent en mode production par défaut, et les assertions async de `bun test` doivent être `await`.",
+      "whyItMatters": "Tu utilises Bun tous les jours : épingle explicitement ta version Bun (la doc Render indique comment) avant de créer un service, ou attends-toi à ces deux changements de comportement.",
       "source": "render.com",
-      "url": "https://render.com/changelog/shared-filesystems-now-in-public-alpha-for-render-sandboxes",
-      "publishedAt": "2026-12-22"
+      "url": "https://render.com/changelog/updated-default-versions-of-node-js-26-15-1-and-bun-1-5-0",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "category": "ia",
+      "tech": "OpenAI",
+      "kind": "release",
+      "title": "Voyager : un programme d'accès restreint qui démarre avec GPT-Ada",
+      "summary": "OpenAI lance Voyager, un programme qui donne à un petit groupe d'entreprises et de labos l'accès à des capacités encore non publiques, en commençant par le modèle GPT-Ada. Les partenaires pourront l'utiliser dans Codex, via l'API et sur des plateformes partenaires ; AMD, Shopify et Epic Games l'ont testé avant le lancement. OpenAI classe GPT-Ada au seuil Critical en cybersécurité dans son Preparedness Framework, d'où l'accès sur candidature uniquement, sans tarif publié.",
+      "whyItMatters": "Pas accessible pour toi : à suivre surtout comme signal que les modèles de pointe sortent désormais en accès fermé avant le grand public.",
+      "source": "openai.com",
+      "url": "https://openai.com/index/voyager/",
+      "publishedAt": "2026-12-21"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Discord : pourquoi le service Read States est passé de Go à Rust",
-      "summary": "Le problème : le service Read States (un état de lecture par utilisateur et par salon, des dizaines de millions en cache LRU devant Cassandra) avait des pics de latence et de CPU toutes les 2 minutes, causés par le GC de Go qui force une collecte au moins toutes les 2 minutes et doit scanner tout le cache. Ajuster GOGC n'y changeait rien et réduire ou partitionner le cache faisait grimper le p99 à cause des lectures en base. La solution : une réécriture en Rust sans GC, qui a supprimé les pics puis battu Go en latence, CPU et mémoire après optimisation (BTreeMap, moins de copies), avec un cache porté à 8 millions d'entrées. Le compromis : plus de contrôle sur la mémoire contre un coût de réécriture et une stack moins répandue dans l'équipe.",
-      "whyItMatters": "Pour tes services Go, retiens qu'un gros cache in-heap rempli de pointeurs coûte cher au GC et que GOMEMLIMIT (Go 1.19+), un cache sans pointeurs ou un cache externe règlent souvent le problème sans changer de langage, un argument à savoir défendre en entretien.",
-      "source": "discord.com",
-      "url": "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
-      "publishedAt": "2020-02-04"
+      "title": "Uber : les patterns de data races dans 50 millions de lignes de Go",
+      "summary": "Le problème : dans un monorepo Go d'environ 50 millions de lignes et 2 100 services, la détection dynamique de races a remonté environ 2 000 data races en six mois, dont 1 100 corrigées et analysées. Les causes récurrentes : closures de goroutines qui capturent par référence (variable de boucle, `err`, retours nommés), slices passées à une goroutine dont seul l'en-tête est copié, accès concurrents aux maps, `sync.Mutex` passé par valeur, `WaitGroup.Add` appelé dans la goroutine, et sous-tests `t.Parallel()` qui partagent un état. Le compromis : le race detector ne voit que les entrelacements réellement exécutés par les tests, donc la couverture de tests concurrents conditionne ce qu'on attrape.",
+      "whyItMatters": "Pour tes APIs Chi, retiens que Go 1.22 a réglé la capture de variable de boucle mais pas le reste : lance `go test -race` en CI (y compris sur GitLab chez Midbec) et sache citer ces patterns en entretien Senior.",
+      "source": "uber.com",
+      "url": "https://www.uber.com/blog/data-race-patterns-in-go",
+      "publishedAt": "2022-06-02"
     }
   ]
 }

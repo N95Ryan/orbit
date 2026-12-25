@@ -1,57 +1,68 @@
 {
   "version": 2,
-  "date": "2026-12-24",
-  "generatedAt": "2026-12-24T06:54:37-05:00",
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T06:54:46-05:00",
   "readingTime": 3,
   "headlines": [
-    "Supabase : l'extension http forcée dans le schéma extensions",
-    "Render : Bun 1.5.0 et Node 26.15.1 par défaut (nouveaux services)",
-    "OpenAI Voyager : GPT-Ada réservé à quelques partenaires"
+    "Claude Code : Opus 5.6 et Sonnet 5.6 par défaut, effort remis à medium",
+    "Neon : page Logs unifiée, fonctions Python et Realtime sur Postgres 19",
+    "ChatGPT et Codex : GPT-5.6 Sol et Terra retirés, API inchangée"
   ],
   "items": [
     {
-      "category": "cloud",
-      "tech": "Supabase",
+      "category": "ia",
+      "tech": "Claude Code",
       "kind": "breaking",
-      "title": "L'extension http ne s'installe plus que dans le schéma extensions",
-      "summary": "Depuis le déploiement du 22 décembre, supautils intercepte `CREATE EXTENSION http;` et place l'extension dans le schéma `extensions` au lieu de `public`. Raison : dans `public`, n'importe quel utilisateur authentifié et le rôle `anon` via PostgREST pouvaient lancer des requêtes HTTP depuis la base. Les appels qui codent en dur `public.http_get(...)` et consorts échouent sur une nouvelle installation ou après un restore `pg_dump`/`pg_restore` : il faut passer à `extensions.http_get(...)` ou s'appuyer sur le search_path.",
-      "whyItMatters": "Si un de tes side projects Supabase appelle l'extension http depuis SQL ou un trigger, vérifie les références à `public.` avant ton prochain restore ou nouveau projet.",
-      "source": "supabase.com",
-      "url": "https://supabase.com/changelog/http-extension-install-extensions-schema",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "category": "cloud",
-      "tech": "Render",
-      "kind": "release",
-      "title": "Node.js 26.15.1 et Bun 1.5.0 deviennent les versions par défaut",
-      "summary": "Les nouveaux services Render en Node.js ou Bun démarrent désormais sur Node 26.15.1 et Bun 1.5.0 ; les services existants gardent leur version par défaut d'origine pour éviter les régressions. Bun 1.5 (sorti le 18 décembre) apporte la compilation AOT via `bun compile`, `bun check`/`bun lint`/`bun fmt` intégrés, HTTP/2 dans `Bun.serve()` et la compatibilité Vitest dans `bun test`. Deux changements cassants à connaître : `Bun.serve()` et `bun build` passent en mode production par défaut, et les assertions async de `bun test` doivent être `await`.",
-      "whyItMatters": "Tu utilises Bun tous les jours : épingle explicitement ta version Bun (la doc Render indique comment) avant de créer un service, ou attends-toi à ces deux changements de comportement.",
-      "source": "render.com",
-      "url": "https://render.com/changelog/updated-default-versions-of-node-js-26-15-1-and-bun-1-5-0",
+      "title": "Claude Code 2.1.354 : Opus 5.6 et Sonnet 5.6 deviennent les modèles par défaut",
+      "summary": "Depuis la 2.1.354, `claude-opus-5-6` et `claude-sonnet-5-6` sont les modèles par défaut sur la plupart des plans et providers (contexte 1M, 4 $/20 $ et 2 $/10 $ par million de tokens). Les choix enregistrés sur Opus 5.5 ou Sonnet 5.5 basculent automatiquement en 5.6, et l'effort repart à medium : tes réglages d'effort et d'auto-compact ne sont pas repris. Le nouvel Opus par défaut exige la rétention des données sauf organisation en zero data retention ; `ANTHROPIC_DEFAULT_OPUS_MODEL` ou `/model claude-opus-5-5` permet de rester en 5.5. Sonnet 5.6 renvoie une erreur si `CLAUDE_CODE_EXTRA_BODY` désactive le thinking.",
+      "whyItMatters": "Tu utilises Claude Code tous les jours : si tes sessions semblent moins poussées, revérifie ton niveau d'effort, et retire tout `CLAUDE_CODE_EXTRA_BODY` qui coupe le thinking.",
+      "source": "github.com",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "publishedAt": "2026-12-21"
     },
     {
       "category": "ia",
       "tech": "OpenAI",
+      "kind": "breaking",
+      "title": "GPT-5.6 Sol et Terra retirés de ChatGPT et Codex",
+      "summary": "Depuis le 23 décembre, GPT-5.6 Sol n'est plus proposé dans ChatGPT, et Sol comme Terra disparaissent du mode Work pour les comptes payants concernés. GPT-5.6 Luna reste disponible. OpenAI précise que l'API n'est pas touchée.",
+      "whyItMatters": "Impact limité pour toi : seuls tes usages de Codex ou ChatGPT changent de modèle, rien à migrer côté API.",
+      "source": "help.openai.com",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "category": "cloud",
+      "tech": "Neon",
       "kind": "release",
-      "title": "Voyager : un programme d'accès restreint qui démarre avec GPT-Ada",
-      "summary": "OpenAI lance Voyager, un programme qui donne à un petit groupe d'entreprises et de labos l'accès à des capacités encore non publiques, en commençant par le modèle GPT-Ada. Les partenaires pourront l'utiliser dans Codex, via l'API et sur des plateformes partenaires ; AMD, Shopify et Epic Games l'ont testé avant le lancement. OpenAI classe GPT-Ada au seuil Critical en cybersécurité dans son Preparedness Framework, d'où l'accès sur candidature uniquement, sans tarif publié.",
-      "whyItMatters": "Pas accessible pour toi : à suivre surtout comme signal que les modèles de pointe sortent désormais en accès fermé avant le grand public.",
-      "source": "openai.com",
-      "url": "https://openai.com/index/voyager/",
-      "publishedAt": "2026-12-21"
+      "title": "Page Logs unifiée, fonctions Python et Realtime sur Postgres 19",
+      "summary": "La console Neon gagne une page Logs qui regroupe par branche les logs de Postgres, PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth et AI Gateway, avec filtres, suivi en direct et export (les logs Postgres/PgBouncer passent par la télémétrie, en bêta et gratuite pour l'instant). Les Neon Functions peuvent exécuter des apps ASGI Python 3.14 comme FastAPI via `runtime: 'python314'` dans `neon.ts` (Neon CLI 9.20.0 minimum). Realtime charge désormais seulement les lignes dont tes requêtes ont besoin et tourne sur Postgres 19 ; le nouvel éditeur de tables devient le défaut.",
+      "whyItMatters": "Pour tes side projects sur Neon, la page Logs t'évite de deviner ce qui se passe côté PgBouncer quand une connexion casse.",
+      "source": "neon.com",
+      "url": "https://neon.com/docs/changelog",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "category": "cloud",
+      "tech": "Render",
+      "kind": "release",
+      "title": "Render Sandboxes : accès SSH, réveil à la requête et grosses instances",
+      "summary": "On peut maintenant se connecter en SSH à une sandbox Render (hôte `ssh.oregon.render.com`, l'ID de la sandbox comme utilisateur) ou via un web shell dans le dashboard. Une requête sur l'URL publique d'une sandbox suspendue la réveille puis transmet la requête. Les SDK TypeScript et Python ajoutent `spawn()` avec streaming de sortie, `listdir()` et `rm()`, et de nouveaux plans montent jusqu'à 32 CPU et 128 Go de RAM ; les filesystems partagés en lecture seule sont en alpha publique. Tout tourne pour l'instant en région Oregon.",
+      "whyItMatters": "Utile seulement si tu fais tourner du code d'agent ou des tests isolés sur Render : le SSH rend le débogage d'une sandbox bien plus simple.",
+      "source": "render.com",
+      "url": "https://render.com/changelog/ssh-access-larger-instances-and-new-sdk-tools-for-render-sandboxes",
+      "publishedAt": "2026-12-23"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Uber : les patterns de data races dans 50 millions de lignes de Go",
-      "summary": "Le problème : dans un monorepo Go d'environ 50 millions de lignes et 2 100 services, la détection dynamique de races a remonté environ 2 000 data races en six mois, dont 1 100 corrigées et analysées. Les causes récurrentes : closures de goroutines qui capturent par référence (variable de boucle, `err`, retours nommés), slices passées à une goroutine dont seul l'en-tête est copié, accès concurrents aux maps, `sync.Mutex` passé par valeur, `WaitGroup.Add` appelé dans la goroutine, et sous-tests `t.Parallel()` qui partagent un état. Le compromis : le race detector ne voit que les entrelacements réellement exécutés par les tests, donc la couverture de tests concurrents conditionne ce qu'on attrape.",
-      "whyItMatters": "Pour tes APIs Chi, retiens que Go 1.22 a réglé la capture de variable de boucle mais pas le reste : lance `go test -race` en CI (y compris sur GitLab chez Midbec) et sache citer ces patterns en entretien Senior.",
-      "source": "uber.com",
-      "url": "https://www.uber.com/blog/data-race-patterns-in-go",
-      "publishedAt": "2022-06-02"
+      "title": "Stripe : concevoir des APIs robustes grâce à l'idempotence",
+      "summary": "Le problème : une connexion peut tomber après que le serveur a fait le travail mais avant que la réponse n'arrive, et un retry aveugle débite alors le client deux fois. Le design de Stripe : le client génère une clé unique envoyée dans l'en-tête `Idempotency-Key`, le serveur rattache les retries à cette clé et renvoie le résultat déjà calculé au lieu de rejouer l'opération ; côté client, retries avec backoff exponentiel et jitter pour éviter l'effet troupeau. Le compromis : le serveur doit stocker les clés et les résultats, et gérer les états partiels quand l'opération n'est pas enveloppée dans une transaction ACID.",
+      "whyItMatters": "Sur tes APIs Chi, un middleware qui stocke `Idempotency-Key` + réponse dans PostgreSQL (contrainte unique, même transaction que l'écriture) est un classique d'entretien Senior backend, et protège les POST de Flip contre les retries du réseau mobile.",
+      "source": "stripe.com",
+      "url": "https://stripe.com/blog/idempotency",
+      "publishedAt": "2017-02-22"
     }
   ]
 }

@@ -1,68 +1,45 @@
 {
   "version": 2,
-  "date": "2026-12-25",
-  "generatedAt": "2026-12-25T06:54:46-05:00",
-  "readingTime": 3,
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T06:53:37-05:00",
+  "readingTime": 2,
   "headlines": [
-    "Claude Code : Opus 5.6 et Sonnet 5.6 par défaut, effort remis à medium",
-    "Neon : page Logs unifiée, fonctions Python et Realtime sur Postgres 19",
-    "ChatGPT et Codex : GPT-5.6 Sol et Terra retirés, API inchangée"
+    "TanStack Query 5.108.10 : `combine` de useQueries corrigé",
+    "Cloudflare Workers : APIs gRPC natives, streaming bidirectionnel"
   ],
   "items": [
     {
-      "category": "ia",
-      "tech": "Claude Code",
-      "kind": "breaking",
-      "title": "Claude Code 2.1.354 : Opus 5.6 et Sonnet 5.6 deviennent les modèles par défaut",
-      "summary": "Depuis la 2.1.354, `claude-opus-5-6` et `claude-sonnet-5-6` sont les modèles par défaut sur la plupart des plans et providers (contexte 1M, 4 $/20 $ et 2 $/10 $ par million de tokens). Les choix enregistrés sur Opus 5.5 ou Sonnet 5.5 basculent automatiquement en 5.6, et l'effort repart à medium : tes réglages d'effort et d'auto-compact ne sont pas repris. Le nouvel Opus par défaut exige la rétention des données sauf organisation en zero data retention ; `ANTHROPIC_DEFAULT_OPUS_MODEL` ou `/model claude-opus-5-5` permet de rester en 5.5. Sonnet 5.6 renvoie une erreur si `CLAUDE_CODE_EXTRA_BODY` désactive le thinking.",
-      "whyItMatters": "Tu utilises Claude Code tous les jours : si tes sessions semblent moins poussées, revérifie ton niveau d'effort, et retire tout `CLAUDE_CODE_EXTRA_BODY` qui coupe le thinking.",
+      "category": "front",
+      "tech": "TanStack",
+      "kind": "release",
+      "title": "TanStack Query 5.108.10 : `combine` voit enfin des résultats à jour",
+      "summary": "Release de patch publiée le 25 décembre sur tous les adaptateurs (react-query 5.108.10, svelte-query 6.4.13). Dans query-core, les résultats des requêtes sont maintenant rafraîchis avant l'exécution de `combine` lors d'une mise à jour, et le `QueriesObserver` utilise bien le `combine` passé à son constructeur. Le reste, ce sont des mises à jour de dépendances (solid-js 1.9.21) et de config ESLint.",
+      "whyItMatters": "Si tu agrèges plusieurs requêtes avec `useQueries({ combine })` dans tes projets perso, ce patch corrige des valeurs combinées qui pouvaient être en retard d'un rendu : mise à jour sans risque.",
       "source": "github.com",
-      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "category": "ia",
-      "tech": "OpenAI",
-      "kind": "breaking",
-      "title": "GPT-5.6 Sol et Terra retirés de ChatGPT et Codex",
-      "summary": "Depuis le 23 décembre, GPT-5.6 Sol n'est plus proposé dans ChatGPT, et Sol comme Terra disparaissent du mode Work pour les comptes payants concernés. GPT-5.6 Luna reste disponible. OpenAI précise que l'API n'est pas touchée.",
-      "whyItMatters": "Impact limité pour toi : seuls tes usages de Codex ou ChatGPT changent de modèle, rien à migrer côté API.",
-      "source": "help.openai.com",
-      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
-      "publishedAt": "2026-12-23"
+      "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-25-1857",
+      "publishedAt": "2026-12-25"
     },
     {
       "category": "cloud",
-      "tech": "Neon",
+      "tech": "Cloudflare",
       "kind": "release",
-      "title": "Page Logs unifiée, fonctions Python et Realtime sur Postgres 19",
-      "summary": "La console Neon gagne une page Logs qui regroupe par branche les logs de Postgres, PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth et AI Gateway, avec filtres, suivi en direct et export (les logs Postgres/PgBouncer passent par la télémétrie, en bêta et gratuite pour l'instant). Les Neon Functions peuvent exécuter des apps ASGI Python 3.14 comme FastAPI via `runtime: 'python314'` dans `neon.ts` (Neon CLI 9.20.0 minimum). Realtime charge désormais seulement les lignes dont tes requêtes ont besoin et tourne sur Postgres 19 ; le nouvel éditeur de tables devient le défaut.",
-      "whyItMatters": "Pour tes side projects sur Neon, la page Logs t'évite de deviner ce qui se passe côté PgBouncer quand une connexion casse.",
-      "source": "neon.com",
-      "url": "https://neon.com/docs/changelog",
-      "publishedAt": "2026-12-24"
-    },
-    {
-      "category": "cloud",
-      "tech": "Render",
-      "kind": "release",
-      "title": "Render Sandboxes : accès SSH, réveil à la requête et grosses instances",
-      "summary": "On peut maintenant se connecter en SSH à une sandbox Render (hôte `ssh.oregon.render.com`, l'ID de la sandbox comme utilisateur) ou via un web shell dans le dashboard. Une requête sur l'URL publique d'une sandbox suspendue la réveille puis transmet la requête. Les SDK TypeScript et Python ajoutent `spawn()` avec streaming de sortie, `listdir()` et `rm()`, et de nouveaux plans montent jusqu'à 32 CPU et 128 Go de RAM ; les filesystems partagés en lecture seule sont en alpha publique. Tout tourne pour l'instant en région Oregon.",
-      "whyItMatters": "Utile seulement si tu fais tourner du code d'agent ou des tests isolés sur Render : le SSH rend le débogage d'une sandbox bien plus simple.",
-      "source": "render.com",
-      "url": "https://render.com/changelog/ssh-access-larger-instances-and-new-sdk-tools-for-render-sandboxes",
+      "title": "Workers peut héberger et appeler des APIs gRPC, streaming bidirectionnel compris",
+      "summary": "Un Worker peut désormais exposer une API gRPC, appeler des services gRPC existants et streamer des messages dans les deux sens sur HTTP/2. Les quatre types de méthodes gRPC sont supportés, y compris le full-duplex, et les méthodes s'implémentent dans le handler `fetch()`, sans conteneur ni Spectrum. Pour servir du gRPC natif, il faut activer gRPC sur la zone ; pour appeler un serveur gRPC natif depuis un client gRPC-Web, il faut passer `cf.grpcWeb: \"convert\"`.",
+      "whyItMatters": "Tu peux mettre un Worker en façade gRPC devant un service Go sans rien héberger de plus, une option de plus à côté de ton portfolio déjà sur Workers.",
+      "source": "developers.cloudflare.com",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-23-grpc-on-workers/",
       "publishedAt": "2026-12-23"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Stripe : concevoir des APIs robustes grâce à l'idempotence",
-      "summary": "Le problème : une connexion peut tomber après que le serveur a fait le travail mais avant que la réponse n'arrive, et un retry aveugle débite alors le client deux fois. Le design de Stripe : le client génère une clé unique envoyée dans l'en-tête `Idempotency-Key`, le serveur rattache les retries à cette clé et renvoie le résultat déjà calculé au lieu de rejouer l'opération ; côté client, retries avec backoff exponentiel et jitter pour éviter l'effet troupeau. Le compromis : le serveur doit stocker les clés et les résultats, et gérer les états partiels quand l'opération n'est pas enveloppée dans une transaction ACID.",
-      "whyItMatters": "Sur tes APIs Chi, un middleware qui stocke `Idempotency-Key` + réponse dans PostgreSQL (contrainte unique, même transaction que l'écriture) est un classique d'entretien Senior backend, et protège les POST de Flip contre les retries du réseau mobile.",
-      "source": "stripe.com",
-      "url": "https://stripe.com/blog/idempotency",
-      "publishedAt": "2017-02-22"
+      "title": "Discord : comment stocker des trillions de messages",
+      "summary": "Le problème : un cluster Cassandra de 177 nœuds où les partitions chaudes (un salon très lu sur une même tranche de temps) faisaient grimper la latence de tout le cluster, plus des pauses GC de la JVM et des retards de compaction. Le design : des « data services » en Rust, sans logique métier, entre l'API et la base, qui fusionnent les requêtes concurrentes sur une même ligne en une seule requête (request coalescing) et sont routés par hash cohérent sur l'ID du salon ; puis une migration vers ScyllaDB (72 nœuds, p99 de lecture passé de 40-125 ms à 15 ms). Le compromis : une couche de service en plus à maintenir, qui atténue les partitions chaudes sans les supprimer.",
+      "whyItMatters": "Le coalescing se fait en Go avec `golang.org/x/sync/singleflight`, et le combiner à un routage par hash cohérent est un bon réflexe à citer en entretien Senior pour protéger PostgreSQL d'une clé très demandée.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+      "publishedAt": "2023-03-06"
     }
   ]
 }

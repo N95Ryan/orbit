@@ -1,45 +1,33 @@
 {
   "version": 2,
-  "date": "2026-12-26",
-  "generatedAt": "2026-12-26T06:53:37-05:00",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T06:59:21-05:00",
   "readingTime": 2,
   "headlines": [
-    "TanStack Query 5.108.10 : `combine` de useQueries corrigé",
-    "Cloudflare Workers : APIs gRPC natives, streaming bidirectionnel"
+    "pgx v5 : faille critique TLS (verify-ca), passer en 5.14.0"
   ],
   "items": [
     {
-      "category": "front",
-      "tech": "TanStack",
-      "kind": "release",
-      "title": "TanStack Query 5.108.10 : `combine` voit enfin des résultats à jour",
-      "summary": "Release de patch publiée le 25 décembre sur tous les adaptateurs (react-query 5.108.10, svelte-query 6.4.13). Dans query-core, les résultats des requêtes sont maintenant rafraîchis avant l'exécution de `combine` lors d'une mise à jour, et le `QueriesObserver` utilise bien le `combine` passé à son constructeur. Le reste, ce sont des mises à jour de dépendances (solid-js 1.9.21) et de config ESLint.",
-      "whyItMatters": "Si tu agrèges plusieurs requêtes avec `useQueries({ combine })` dans tes projets perso, ce patch corrige des valeurs combinées qui pouvaient être en retard d'un rendu : mise à jour sans risque.",
+      "category": "back",
+      "tech": "Go",
+      "kind": "security",
+      "title": "pgx v5 : un attaquant peut se faire passer pour ton serveur PostgreSQL (CVE-2026-160082)",
+      "summary": "Le driver Go pgx, de la v5.0.0 à la v5.13.0, ne vérifie pas correctement l'hôte du certificat serveur dans `configTLS()` quand `sslmode=verify-ca` est utilisé sans certificat racine (ni `sslrootcert`, ni `PGSSLROOTCERT`, ni `~/.postgresql/root.crt`). Un attaquant en position réseau qui détient n'importe quel certificat publiquement reconnu peut alors usurper la base, récupérer les mots de passe et lire ou modifier les requêtes. Corrigé dans pgx 5.14.0, publié le 25 décembre ; CVE publiée le 26, notée 9.1 (CVSS 4.0) / 7.4 (CVSS 3.1), sans exploitation connue à ce jour.",
+      "whyItMatters": "Si l'API Go de Midbec ou de Flip passe par pgx avec `verify-ca`, monte en 5.14.0 ou passe en `sslmode=verify-full` ; avec `disable`, `require` ou `verify-full`, ce bug précis ne s'applique pas.",
       "source": "github.com",
-      "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-25-1857",
-      "publishedAt": "2026-12-25"
-    },
-    {
-      "category": "cloud",
-      "tech": "Cloudflare",
-      "kind": "release",
-      "title": "Workers peut héberger et appeler des APIs gRPC, streaming bidirectionnel compris",
-      "summary": "Un Worker peut désormais exposer une API gRPC, appeler des services gRPC existants et streamer des messages dans les deux sens sur HTTP/2. Les quatre types de méthodes gRPC sont supportés, y compris le full-duplex, et les méthodes s'implémentent dans le handler `fetch()`, sans conteneur ni Spectrum. Pour servir du gRPC natif, il faut activer gRPC sur la zone ; pour appeler un serveur gRPC natif depuis un client gRPC-Web, il faut passer `cf.grpcWeb: \"convert\"`.",
-      "whyItMatters": "Tu peux mettre un Worker en façade gRPC devant un service Go sans rien héberger de plus, une option de plus à côté de ton portfolio déjà sur Workers.",
-      "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-23-grpc-on-workers/",
-      "publishedAt": "2026-12-23"
+      "url": "https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx",
+      "publishedAt": "2026-12-26"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Discord : comment stocker des trillions de messages",
-      "summary": "Le problème : un cluster Cassandra de 177 nœuds où les partitions chaudes (un salon très lu sur une même tranche de temps) faisaient grimper la latence de tout le cluster, plus des pauses GC de la JVM et des retards de compaction. Le design : des « data services » en Rust, sans logique métier, entre l'API et la base, qui fusionnent les requêtes concurrentes sur une même ligne en une seule requête (request coalescing) et sont routés par hash cohérent sur l'ID du salon ; puis une migration vers ScyllaDB (72 nœuds, p99 de lecture passé de 40-125 ms à 15 ms). Le compromis : une couche de service en plus à maintenir, qui atténue les partitions chaudes sans les supprimer.",
-      "whyItMatters": "Le coalescing se fait en Go avec `golang.org/x/sync/singleflight`, et le combiner à un routage par hash cohérent est un bon réflexe à citer en entretien Senior pour protéger PostgreSQL d'une clé très demandée.",
-      "source": "discord.com",
-      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
-      "publishedAt": "2023-03-06"
+      "title": "Google : « The Tail at Scale », dompter la latence p99 dans les systèmes en fan-out",
+      "summary": "Le problème : quand une requête utilisateur part vers des centaines de serveurs en parallèle, la réponse attend le plus lent ; si 1 % des appels sont lents sur chaque serveur, une requête qui en touche 100 est lente dans environ 63 % des cas. Le design : plutôt que de chasser chaque cause de lenteur, rendre le système tolérant à la queue de latence, avec des hedged requests (renvoyer la même requête à une autre réplique si la première n'a pas répondu après le p95), des tied requests (les deux répliques s'annulent mutuellement dès que l'une commence), des micro-partitions et la mise en quarantaine des machines lentes. Le compromis : un peu de charge en plus (quelques pourcents de requêtes dupliquées) contre une baisse spectaculaire du p99.9.",
+      "whyItMatters": "Un hedged request se code en quelques lignes de Go avec `context.WithCancel`, un `time.After` et un `select` : à garder en tête pour tout appel en fan-out, et c'est un classique des entretiens Senior backend.",
+      "source": "research.google",
+      "url": "https://research.google/pubs/pub40801/",
+      "publishedAt": "2013-02-01"
     }
   ]
 }

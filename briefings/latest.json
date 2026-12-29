@@ -1,45 +1,23 @@
 {
   "version": 2,
-  "date": "2026-12-28",
-  "generatedAt": "2026-12-28T06:55:00-05:00",
-  "readingTime": 2,
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T06:44:00-05:00",
+  "readingTime": 1,
   "headlines": [
-    "TanStack Query 5.109 : persistance du cache fiabilisée",
-    "OpenAI ouvre un bureau à Toronto, plus de 100 postes visés"
+    "Trêve des fêtes : rien de neuf dans ta stack depuis hier",
+    "System Design : Discord, de Cassandra à ScyllaDB + data services Rust"
   ],
   "items": [
-    {
-      "category": "front",
-      "tech": "TanStack",
-      "kind": "release",
-      "title": "TanStack Query 5.109.0 : nouvelle règle ESLint et série de correctifs sur la persistance",
-      "summary": "Deux releases le 27 décembre. La 5.108.11 fait remonter les erreurs initiales de `select` jusqu'à l'error boundary (react-query et preact-query), conserve l'échéance de garbage collection lors d'un reset de query et persiste correctement l'état après des mises à jour manuelles du cache. La 5.109.0 ajoute la règle `no-unfiltered-cache-subscribe` à eslint-plugin-query, et côté persist-client garde les données de cache plus récentes lors d'une restauration, gère les rejets dans `createPersister` et continue de persister après un restore raté.",
-      "whyItMatters": "Si tu utilises `persistQueryClient` ou un `select` qui peut throw dans tes projets TanStack, monte en 5.109.0 : ces bugs touchaient des données obsolètes restaurées et des erreurs avalées.",
-      "source": "github.com",
-      "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-27-2030",
-      "publishedAt": "2026-12-27"
-    },
-    {
-      "category": "jobs",
-      "tech": "Toronto",
-      "kind": "article",
-      "title": "OpenAI annonce l'ouverture d'un bureau à Toronto",
-      "summary": "OpenAI a annoncé le 22 décembre l'ouverture d'un bureau à Toronto. Selon le Globe and Mail, cité par BetaKit, il doit accueillir plus de 100 postes, avec « plusieurs dizaines » d'embauches prévues ; les intitulés de postes ne sont pas encore publiés. OpenAI dit que le Canada fait partie de ses 10 premiers marchés pour les développeurs API et évoque aussi le pays pour de futurs data centers.",
-      "whyItMatters": "Un employeur IA de plus à Toronto avant ta recherche de mars 2027 : surveille ses offres infra et backend, souvent proches de ce qu'on demande à un Senior Go.",
-      "source": "betakit.com",
-      "url": "https://betakit.com/openai-to-open-office-in-toronto/",
-      "publishedAt": "2026-12-22"
-    },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Datadog : repenser la fiabilité après la panne de mars 2023",
-      "summary": "Le problème : une mise à jour globale non supervisée a coupé la connectivité d'environ 50 à 60 % des nœuds Kubernetes de prod ; le système n'était que partiellement en panne, mais les utilisateurs voyaient une défaillance « en créneau », tout ou rien, car les services préféraient ne rien afficher plutôt que des données incomplètes. Le design : écrire les données sur disque dès l'ingestion pour pouvoir les rejouer, prioriser les données live sur le backlog, envoyer les retries vers d'autres backends avec un backoff plus fort et des dead letter queues plus tôt, retirer des dépendances critiques (un cache Cassandra partagé), shard Vault par cluster et faire du chaos testing sur des états dégradés. Le compromis : accepter des résultats partiels ou un peu périmés pour rester utile pendant la panne, au prix de garanties de cohérence plus faibles et de plus de complexité opérationnelle.",
-      "whyItMatters": "La leçon à retenir pour une API Go : concevoir explicitement le mode dégradé (réponse partielle, cache stale, timeout par dépendance) plutôt que de tout faire échouer dès qu'un composant manque.",
-      "source": "datadoghq.com",
-      "url": "https://datadoghq.com/blog/engineering/rethinking-reliability",
-      "publishedAt": "2025-10-15"
+      "title": "Comment Discord stocke des milliers de milliards de messages",
+      "summary": "Le cluster Cassandra de Discord (177 nœuds) souffrait de partitions chaudes, de pauses GC de la JVM et de backlogs de compaction qui faisaient grimper la latence de tout le cluster. L'équipe est passée à ScyllaDB (compatible Cassandra, en C++, sans GC) et surtout a intercalé des « data services » en Rust entre l'API et la base : pas de logique métier, mais du request coalescing (plusieurs requêtes concurrentes sur la même ligne = une seule requête DB) et un routage par hachage cohérent sur l'ID du channel pour que les requêtes d'un même channel tombent sur la même instance. Résultat : 72 nœuds au lieu de 177, p99 en lecture passé de 40-125 ms à ~15 ms, migration de 9 jours à 3,2 M messages/s grâce à un migrateur maison en Rust. Le compromis assumé : les partitions chaudes ne disparaissent pas, elles sont amorties par une couche applicative qu'il faut maintenir.",
+      "whyItMatters": "Le request coalescing et le routage par clé se font très bien en Go (golang.org/x/sync/singleflight + hachage cohérent devant PostgreSQL) : c'est le genre de pattern concret à savoir expliquer en entretien Senior backend.",
+      "source": "discord.com",
+      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+      "publishedAt": "2023-03-06"
     }
   ]
 }

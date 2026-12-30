@@ -1,23 +1,23 @@
 {
   "version": 2,
-  "date": "2026-12-29",
-  "generatedAt": "2026-12-29T06:44:00-05:00",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T06:54:00-05:00",
   "readingTime": 1,
   "headlines": [
-    "Trêve des fêtes : rien de neuf dans ta stack depuis hier",
-    "System Design : Discord, de Cassandra à ScyllaDB + data services Rust"
+    "Trêve des fêtes : toujours rien de neuf dans ta stack",
+    "System Design : Figma shard Postgres derrière un proxy en Go"
   ],
   "items": [
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Comment Discord stocke des milliers de milliards de messages",
-      "summary": "Le cluster Cassandra de Discord (177 nœuds) souffrait de partitions chaudes, de pauses GC de la JVM et de backlogs de compaction qui faisaient grimper la latence de tout le cluster. L'équipe est passée à ScyllaDB (compatible Cassandra, en C++, sans GC) et surtout a intercalé des « data services » en Rust entre l'API et la base : pas de logique métier, mais du request coalescing (plusieurs requêtes concurrentes sur la même ligne = une seule requête DB) et un routage par hachage cohérent sur l'ID du channel pour que les requêtes d'un même channel tombent sur la même instance. Résultat : 72 nœuds au lieu de 177, p99 en lecture passé de 40-125 ms à ~15 ms, migration de 9 jours à 3,2 M messages/s grâce à un migrateur maison en Rust. Le compromis assumé : les partitions chaudes ne disparaissent pas, elles sont amorties par une couche applicative qu'il faut maintenir.",
-      "whyItMatters": "Le request coalescing et le routage par clé se font très bien en Go (golang.org/x/sync/singleflight + hachage cohérent devant PostgreSQL) : c'est le genre de pattern concret à savoir expliquer en entretien Senior backend.",
-      "source": "discord.com",
-      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
-      "publishedAt": "2023-03-06"
+      "title": "Comment Figma a shardé horizontalement Postgres sans quitter RDS",
+      "summary": "La base de Figma a grossi d'environ 100x depuis 2020 : malgré une douzaine de bases partitionnées verticalement, certaines tables atteignaient plusieurs To et des milliards de lignes, avec des VACUUM qui dégradaient la fiabilité et des écritures proches de la limite d'IOPS de RDS. Plutôt que migrer vers CockroachDB, Spanner ou Vitess, l'équipe a gardé Postgres et ajouté DBProxy, un service Go entre l'app et PgBouncer qui parse le SQL, route selon une clé de sharding hachée (UserID, FileID, OrgID) et regroupe les tables liées en « colos » où joins et transactions restent possibles. Astuce clé : un sharding logique d'abord, via des vues Postgres activables par pourcentage et réversibles par config, puis seulement le sharding physique (≈10 s d'indisponibilité partielle sur le premier split). Le compromis : plus de transactions atomiques cross-shard, pas de clés étrangères ni d'index uniques globaux hors clé de sharding, et un scatter-gather coûteux pour les requêtes sans clé.",
+      "whyItMatters": "Bonne leçon pour un backend Go sur PostgreSQL comme Midbec : choisir tôt une clé de partition naturelle (org, utilisateur) et séparer « routage logique » et « déplacement physique » des données rend une montée en charge réversible, un argument solide en entretien Senior.",
+      "source": "figma.com",
+      "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+      "publishedAt": "2024-03-14"
     }
   ]
 }

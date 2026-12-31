@@ -1,23 +1,23 @@
 {
   "version": 2,
-  "date": "2026-12-30",
-  "generatedAt": "2026-12-30T06:54:00-05:00",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T06:43:00-05:00",
   "readingTime": 1,
   "headlines": [
-    "Trêve des fêtes : toujours rien de neuf dans ta stack",
-    "System Design : Figma shard Postgres derrière un proxy en Go"
+    "31 décembre : rien de neuf dans ta stack, bonne fin d'année",
+    "System Design : migrer une table en prod sans downtime (Stripe)"
   ],
   "items": [
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Comment Figma a shardé horizontalement Postgres sans quitter RDS",
-      "summary": "La base de Figma a grossi d'environ 100x depuis 2020 : malgré une douzaine de bases partitionnées verticalement, certaines tables atteignaient plusieurs To et des milliards de lignes, avec des VACUUM qui dégradaient la fiabilité et des écritures proches de la limite d'IOPS de RDS. Plutôt que migrer vers CockroachDB, Spanner ou Vitess, l'équipe a gardé Postgres et ajouté DBProxy, un service Go entre l'app et PgBouncer qui parse le SQL, route selon une clé de sharding hachée (UserID, FileID, OrgID) et regroupe les tables liées en « colos » où joins et transactions restent possibles. Astuce clé : un sharding logique d'abord, via des vues Postgres activables par pourcentage et réversibles par config, puis seulement le sharding physique (≈10 s d'indisponibilité partielle sur le premier split). Le compromis : plus de transactions atomiques cross-shard, pas de clés étrangères ni d'index uniques globaux hors clé de sharding, et un scatter-gather coûteux pour les requêtes sans clé.",
-      "whyItMatters": "Bonne leçon pour un backend Go sur PostgreSQL comme Midbec : choisir tôt une clé de partition naturelle (org, utilisateur) et séparer « routage logique » et « déplacement physique » des données rend une montée en charge réversible, un argument solide en entretien Senior.",
-      "source": "figma.com",
-      "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
-      "publishedAt": "2024-03-14"
+      "title": "Online migrations at scale : comment Stripe déplace des données en production sans coupure",
+      "summary": "Stripe devait sortir des centaines de millions d'abonnements des enregistrements Customer vers leur propre table, sans fenêtre de maintenance sur une API de paiement. Le schéma en 4 étapes : écrire en double dans l'ancienne et la nouvelle table, basculer toutes les lectures vers la nouvelle, basculer toutes les écritures, puis supprimer l'ancien modèle. Le backfill passe par des jobs offline (Hadoop/Scalding) pour ne pas charger la base de prod, et la bascule des lectures est validée en comparant en production les résultats de l'ancien et du nouveau chemin (GitHub Scientist). Le compromis : une charge d'écriture supplémentaire pendant la double écriture, montée progressivement, et une migration beaucoup plus longue, faite de petits changements de quelques centaines de lignes réversibles à chaque étape.",
+      "whyItMatters": "Pour Midbec en Go + PostgreSQL, c'est le bon réflexe face à un changement de schéma risqué : découper en étapes réversibles (dual write, comparaison des lectures, bascule) plutôt qu'une migration big bang, et un classique à savoir dérouler en entretien Senior backend.",
+      "source": "stripe.com",
+      "url": "https://stripe.com/en-gb/blog/online-migrations",
+      "publishedAt": "2017-02-02"
     }
   ]
 }

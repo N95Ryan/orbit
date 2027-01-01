@@ -1,23 +1,57 @@
 {
   "version": 2,
-  "date": "2026-12-31",
-  "generatedAt": "2026-12-31T06:43:00-05:00",
-  "readingTime": 1,
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T07:00:00-05:00",
+  "readingTime": 3,
   "headlines": [
-    "31 décembre : rien de neuf dans ta stack, bonne fin d'année",
-    "System Design : migrer une table en prod sans downtime (Stripe)"
+    "RAM T1 2027 : DRAM +3 à 8 %, NAND et SSD grand public en baisse",
+    "Cloudflare Access : signature JWT post-quantique (ML-DSA-44) en bêta",
+    "Astro : le récap de décembre, Astro 7.5 et son service d'image Rust"
   ],
   "items": [
+    {
+      "category": "cloud",
+      "tech": "Cloudflare",
+      "kind": "release",
+      "title": "Cloudflare Access peut signer ses JWT avec un algorithme post-quantique (bêta)",
+      "summary": "Cloudflare Access permet désormais, application par application, de signer avec ML-DSA-44 les JWT qu'il transmet à l'origine. C'est un opt-in en bêta : le comportement par défaut ne change pas. Le changelog ne détaille pas l'impact côté validation, mais l'origine doit évidemment savoir vérifier une signature ML-DSA-44 avant qu'on active l'option.",
+      "whyItMatters": "Si un jour tu mets une app derrière Access et valides le JWT dans un backend Go, n'active pas l'option tant que ta lib JWT ne gère pas ML-DSA : sinon toutes les requêtes seront rejetées.",
+      "source": "developers.cloudflare.com",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-30-access-post-quantum-jwt-signing/",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "category": "hardware",
+      "tech": "RAM",
+      "kind": "article",
+      "title": "TrendForce T1 2027 : la hausse de la DRAM ralentit, la NAND repart à la baisse",
+      "summary": "TrendForce prévoit pour le premier trimestre 2027 une hausse des prix contractuels de la DRAM conventionnelle limitée à 3 à 8 %, contre 10 à 15 % au T4 2026. La DRAM PC ne monte presque plus : stocks élevés, ventes de PC faibles et objectifs d'expédition 2027 revus à la baisse. La NAND recule de 3 à 8 %, avec des SSD grand public en baisse et des SSD entreprise stables. En cause aussi : le durcissement des contrôles à l'export américains, qui freine la demande des clouds chinois.",
+      "whyItMatters": "Pour ta future config PC et des disques en plus pour Nimbus, le signal est clair : les SSD grand public commencent à baisser, la DDR5 se stabilise mais ne redescend pas encore.",
+      "source": "trendforce.com",
+      "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "category": "front",
+      "tech": "Astro",
+      "kind": "article",
+      "title": "What's new in Astro, décembre 2026 : le bilan du mois autour d'Astro 7.5",
+      "summary": "Le récap mensuel officiel revient sur Astro 7.5, la seule release du mois : build output portable, nouveau service d'image écrit en Rust, préfixe configurable pour la route des server islands, et drivers de stockage expérimentaux pour les content collections. Côté écosystème : des intégrations communautaires comme astro-typst, astro-flash (messages flash qui survivent à une redirection) et astro-image-rights (conserve les métadonnées de licence dans les images redimensionnées).",
+      "whyItMatters": "Le service d'image Rust et le build portable valent un test sur ryan-pina.dev et LYVATH, pour voir si tes builds destinés à Cloudflare Workers vont plus vite.",
+      "source": "astro.build",
+      "url": "https://astro.build/blog/whats-new-december-2026/",
+      "publishedAt": "2026-12-31"
+    },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Online migrations at scale : comment Stripe déplace des données en production sans coupure",
-      "summary": "Stripe devait sortir des centaines de millions d'abonnements des enregistrements Customer vers leur propre table, sans fenêtre de maintenance sur une API de paiement. Le schéma en 4 étapes : écrire en double dans l'ancienne et la nouvelle table, basculer toutes les lectures vers la nouvelle, basculer toutes les écritures, puis supprimer l'ancien modèle. Le backfill passe par des jobs offline (Hadoop/Scalding) pour ne pas charger la base de prod, et la bascule des lectures est validée en comparant en production les résultats de l'ancien et du nouveau chemin (GitHub Scientist). Le compromis : une charge d'écriture supplémentaire pendant la double écriture, montée progressivement, et une migration beaucoup plus longue, faite de petits changements de quelques centaines de lignes réversibles à chaque étape.",
-      "whyItMatters": "Pour Midbec en Go + PostgreSQL, c'est le bon réflexe face à un changement de schéma risqué : découper en étapes réversibles (dual write, comparaison des lectures, bascule) plutôt qu'une migration big bang, et un classique à savoir dérouler en entretien Senior backend.",
-      "source": "stripe.com",
-      "url": "https://stripe.com/en-gb/blog/online-migrations",
-      "publishedAt": "2017-02-02"
+      "title": "Shuffle sharding : comment Route 53 isole chaque client d'une attaque DDoS",
+      "summary": "Problème : un service DNS partagé subit des DDoS en permanence, et un seul client ciblé peut dégrader tous les autres. Avec un sharding classique en 4 groupes, une attaque touche 25 % des clients. Le shuffle sharding attribue à chaque client une combinaison unique de workers : avec 8 workers et 2 par client, on obtient 28 combinaisons, et une attaque ne touche plus qu'environ 1/28 des clients. Route 53 assigne à chaque domaine 4 serveurs de noms parmi 2 048, soit environ 730 milliards de combinaisons, et deux domaines ne partagent jamais plus de 2 serveurs. Le compromis : ça ne marche que si les clients sont tolérants aux pannes et réessaient sur un autre worker de leur shard.",
+      "whyItMatters": "Pour un backend Go multi-tenant, c'est la technique à connaître pour limiter l'impact d'un client bruyant sans multiplier l'infra, à condition d'avoir des clients qui réessaient intelligemment (retries avec backoff et jitter) : un classique des entretiens Senior sur l'isolation des pannes.",
+      "source": "aws.amazon.com",
+      "url": "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding",
+      "publishedAt": "2019-12-05"
     }
   ]
 }

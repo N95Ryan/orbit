@@ -1,57 +1,45 @@
 {
   "version": 2,
-  "date": "2027-01-01",
-  "generatedAt": "2027-01-01T07:00:00-05:00",
-  "readingTime": 3,
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T06:45:00-05:00",
+  "readingTime": 2,
   "headlines": [
-    "RAM T1 2027 : DRAM +3 à 8 %, NAND et SSD grand public en baisse",
-    "Cloudflare Access : signature JWT post-quantique (ML-DSA-44) en bêta",
-    "Astro : le récap de décembre, Astro 7.5 et son service d'image Rust"
+    "Go 1.28 RC1 : builds ~20 % plus rapides, int→string devient une erreur",
+    "Gleam 1.20 : fini les paquets v0 sur Hex, SemVer vérifié au publish"
   ],
   "items": [
     {
-      "category": "cloud",
-      "tech": "Cloudflare",
-      "kind": "release",
-      "title": "Cloudflare Access peut signer ses JWT avec un algorithme post-quantique (bêta)",
-      "summary": "Cloudflare Access permet désormais, application par application, de signer avec ML-DSA-44 les JWT qu'il transmet à l'origine. C'est un opt-in en bêta : le comportement par défaut ne change pas. Le changelog ne détaille pas l'impact côté validation, mais l'origine doit évidemment savoir vérifier une signature ML-DSA-44 avant qu'on active l'option.",
-      "whyItMatters": "Si un jour tu mets une app derrière Access et valides le JWT dans un backend Go, n'active pas l'option tant que ta lib JWT ne gère pas ML-DSA : sinon toutes les requêtes seront rejetées.",
-      "source": "developers.cloudflare.com",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-30-access-post-quantum-jwt-signing/",
-      "publishedAt": "2026-12-30"
-    },
-    {
-      "category": "hardware",
-      "tech": "RAM",
+      "category": "back",
+      "tech": "Go",
       "kind": "article",
-      "title": "TrendForce T1 2027 : la hausse de la DRAM ralentit, la NAND repart à la baisse",
-      "summary": "TrendForce prévoit pour le premier trimestre 2027 une hausse des prix contractuels de la DRAM conventionnelle limitée à 3 à 8 %, contre 10 à 15 % au T4 2026. La DRAM PC ne monte presque plus : stocks élevés, ventes de PC faibles et objectifs d'expédition 2027 revus à la baisse. La NAND recule de 3 à 8 %, avec des SSD grand public en baisse et des SSD entreprise stables. En cause aussi : le durcissement des contrôles à l'export américains, qui freine la demande des clouds chinois.",
-      "whyItMatters": "Pour ta future config PC et des disques en plus pour Nimbus, le signal est clair : les SSD grand public commencent à baisser, la DDR5 se stabilise mais ne redescend pas encore.",
-      "source": "trendforce.com",
-      "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
-      "publishedAt": "2026-12-29"
-    },
-    {
-      "category": "front",
-      "tech": "Astro",
-      "kind": "article",
-      "title": "What's new in Astro, décembre 2026 : le bilan du mois autour d'Astro 7.5",
-      "summary": "Le récap mensuel officiel revient sur Astro 7.5, la seule release du mois : build output portable, nouveau service d'image écrit en Rust, préfixe configurable pour la route des server islands, et drivers de stockage expérimentaux pour les content collections. Côté écosystème : des intégrations communautaires comme astro-typst, astro-flash (messages flash qui survivent à une redirection) et astro-image-rights (conserve les métadonnées de licence dans les images redimensionnées).",
-      "whyItMatters": "Le service d'image Rust et le build portable valent un test sur ryan-pina.dev et LYVATH, pour voir si tes builds destinés à Cloudflare Workers vont plus vite.",
-      "source": "astro.build",
-      "url": "https://astro.build/blog/whats-new-december-2026/",
+      "title": "Go 1.28 RC1 : builds plus rapides, littéraux composites sans type et quelques pièges",
+      "summary": "La RC1 de Go 1.28 est sortie le 17 décembre, version finale attendue en février. Les notes de version annoncent des builds environ 20 % plus rapides, la possibilité d'omettre le type d'un littéral composite quand il peut être inféré, et la suppression de la conversion d'un entier quelconque en string. Côté stdlib : nouveaux paquets simd et simd/archsimd, un sync.Counter contre la contention, un pool de connexions net/http.Transport réécrit avec des limites cohérentes entre HTTP/1 et HTTP/2, et la vérification de sum.golang.org exige désormais aussi une signature ML-DSA-44.",
+      "whyItMatters": "Le pool HTTP réécrit et la fin de string(int) touchent directement les APIs Chi de Midbec et Flip : teste la RC en CI avant de passer le go.mod en 1.28.",
+      "source": "tech-insider.org",
+      "url": "https://tech-insider.org/go-1-28-rc1-20-percent-faster-builds-composite-literals-final-due-february/",
       "publishedAt": "2026-12-31"
+    },
+    {
+      "category": "back",
+      "tech": "Gleam",
+      "kind": "breaking",
+      "title": "Gleam 1.20 interdit la publication de paquets v0 et vérifie le SemVer",
+      "summary": "Gleam v1.20 refuse désormais la publication de paquets en version 0.x : tout paquet publié doit être en v1 ou plus et suivre SemVer, les prototypes restant utilisables comme dépendances git. Au moment du gleam publish, l'outil compare l'API publique avec la version précédente et avertit si le bump (majeur, mineur, patch) ne correspond pas aux changements. La release ajoute aussi une commande gleam audit qui signale les dépendances avec avis de sécurité ou retirées (code de sortie non nul, pratique en CI), et de nouvelles actions de code dans le language server.",
+      "whyItMatters": "Si tu comptes publier un bout de ton pendu Gleam sur Hex, il faudra partir directement en 1.0.0 ; et gleam audit s'ajoute en une ligne à ta CI.",
+      "source": "gleam.run",
+      "url": "https://gleam.run/news/banning-zerover-and-verifying-semver",
+      "publishedAt": "2026-12-30"
     },
     {
       "category": "system-design",
       "tech": "System Design",
       "kind": "article",
-      "title": "Shuffle sharding : comment Route 53 isole chaque client d'une attaque DDoS",
-      "summary": "Problème : un service DNS partagé subit des DDoS en permanence, et un seul client ciblé peut dégrader tous les autres. Avec un sharding classique en 4 groupes, une attaque touche 25 % des clients. Le shuffle sharding attribue à chaque client une combinaison unique de workers : avec 8 workers et 2 par client, on obtient 28 combinaisons, et une attaque ne touche plus qu'environ 1/28 des clients. Route 53 assigne à chaque domaine 4 serveurs de noms parmi 2 048, soit environ 730 milliards de combinaisons, et deux domaines ne partagent jamais plus de 2 serveurs. Le compromis : ça ne marche que si les clients sont tolérants aux pannes et réessaient sur un autre worker de leur shard.",
-      "whyItMatters": "Pour un backend Go multi-tenant, c'est la technique à connaître pour limiter l'impact d'un client bruyant sans multiplier l'infra, à condition d'avoir des clients qui réessaient intelligemment (retries avec backoff et jitter) : un classique des entretiens Senior sur l'isolation des pannes.",
-      "source": "aws.amazon.com",
-      "url": "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding",
-      "publishedAt": "2019-12-05"
+      "title": "Figma LiveGraph 100x : du temps réel par invalidation plutôt que par ordre global",
+      "summary": "LiveGraph, le service de données temps réel de Figma, reposait sur un cache en mémoire alimenté par un seul flux de réplication Postgres ; le sharding vertical de la base a cassé l'ordre global des mises à jour. La refonte, écrite en Go, sépare trois services : des edges qui gèrent les abonnements clients, un cache read-through shardé par hash de requête (indépendant de la topologie de la base), et des invalidateurs stateless qui lisent le flux de réplication de chaque shard et calculent les requêtes touchées à partir de « formes » de requêtes dérivées du schéma. Le compromis : accepter quelques re-requêtes en trop (et sur-invalider les requêtes à filtre de plage) en échange de ne plus dépendre d'un ordre global.",
+      "whyItMatters": "Leçon à retenir pour tes backends Go : découpler le cache de la topologie de la base et invalider plutôt que rejouer les mutations, c'est ce qui permet de sharder Postgres sans réécrire la couche temps réel.",
+      "source": "figma.com",
+      "url": "https://www.figma.com/blog/livegraph-real-time-data-at-scale/",
+      "publishedAt": "2026-04-21"
     }
   ]
 }
